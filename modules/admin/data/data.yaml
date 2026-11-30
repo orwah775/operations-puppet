@@ -41,7 +41,7 @@ groups:
               joelyrookewmde, resquito, iflorez, auglnkv, sguebo, chandra-wmde, nettrom, wmdecyn,
               akosiaris, mobrovac, hokwelum, zoe, derick, bvibber, kgraessle, hmonroy, dmaza, ksiebert,
               atieno, harroyo-wmf, niharika29, suecarmol, kindrobot, jynus, jmoore111, andreawest,
-              dimakoushha, cmadeo, swfrench, elukey, ppenloglou, antonkokhwmde, cdobbins]
+              dimakoushha, cmadeo, swfrench, elukey, ppenloglou, antonkokhwmde, cdobbins, anakanishi]
   absent_ldap:
     description: meta group for absented users which had privileged LDAP access in the past, an automatic check verifies it has been really removed from the LDAP (but removal has to be handled separatelly)
     members: [adavenport, siddharth11, albe, audiohazel, tbolliger, jmatazzoni, pbj, nirzar,
@@ -84,7 +84,7 @@ groups:
               brett, fnegri, cgoubert, eevans, kamila,
               fabfur, taavi, arnaudb, brouberol, tappof,
               jasmine, fceratto, dpogorzelski, blake, atsuko, cwilliams,
-              dkertesz, lizf]  # WARNING: read the comment above the "members" stanza.
+              dkertesz, lizf, lucian]  # WARNING: read the comment above the "members" stanza.
     privileges: ['ALL = (ALL) NOPASSWD: ALL']
     require_fido: true
     approval:
@@ -136,7 +136,7 @@ groups:
     # with the extra tools that we allow.
     gid: 724
     description: 'Used for SREs without full root privileges'
-    members: &ops_limited [*datacenter_ops, otto, matthieulec, lucian]
+    members: &ops_limited [*datacenter_ops, otto, matthieulec]
     privileges: ['ALL = NOPASSWD: /usr/sbin/dmidecode',
                  'ALL = NOPASSWD: /usr/bin/dmesg *',
                  'ALL = NOPASSWD: /usr/sbin/lldpctl *',
@@ -307,7 +307,7 @@ groups:
     description: people who upload mediawiki releases
     members: [catrope, hashar, reedy, thcipriani, brennen,
               jforrester, mah, arlolra, mbsantos,
-              matmarex, ariel, jgiannelos]
+              matmarex, ariel, jgiannelos, osleger]
     privileges: ['ALL = (jenkins) NOPASSWD: ALL',
                  'ALL = NOPASSWD: /usr/sbin/service jenkins *']
     approval:
@@ -481,7 +481,7 @@ groups:
               dani, bgwiki, alinebruenger, sgrabarczuk,
               soworu-01, trokhymovych, siko, wubwubwub, pfischer, ttaylor,
               cmyrick, gjg, lucaswerkmeister-wmde, hshaikh, ptiwary,
-              damilare, isaranto, anakanishi, gkyziridis,
+              damilare, isaranto, gkyziridis,
               ryasmeen, abartov, wfan219, eileen, ifrahkh,
               ollieshotton, abhas, santhosh, dmartin, mvolz,
               ksarabia, jgiannelos, sfaci, fnavas-foundation, trizek, andrewtavis-wmde, sg912,
@@ -508,11 +508,11 @@ groups:
               catherinekelsey, mcollins, apdube, bliviero, echukwukere, mahmoud-abdelsattar, chudson,
               laurabarluzzi, monathierse, rscout, mbsantos, zsinger, aramirezwmf, lwatson, eniroomand,
               ilanberker, eamedina, mkrolik-wmf, kamila, jaleman-vdr-wmf, cklimas, anilk, volker-e, derenrich, hany, ashhan, segt,
-              dkertesz, cscott, ssastry, brookecamarda]
+              dkertesz, cscott, ssastry, brookecamarda, daimona, mtozzi, gaiarajan, dhardy, dpislaru]
 
     privileges: ['ALL = (analytics-privatedata) NOPASSWD: ALL']
     system_members: [analytics-search, analytics, analytics-privatedata, analytics-product,
-              analytics-research, analytics-platform-eng, analytics-wmde, spark, analytics-ml, analytics-wikidata, growthbook, analytics-sre, analytics-fr-tech]
+              analytics-research, analytics-platform-eng, analytics-wmde, spark, analytics-ml, analytics-wikidata, growthbook, analytics-sre, analytics-fr-tech, analytics-experiment]
     # NOTE:
     # Explicit approval is not required for WMF or WMDE Staff.
     # Any Wikimedia Foundation or Wikimedia Deutchland staff that has fulfilled
@@ -1056,11 +1056,11 @@ groups:
     gid: 952
     description: Group owning wikidata-related data in HDFS
     # analytics-admins are members so that they can deploy the airflow instance of this team.
-    members: [*analytics_admins_members, &analytics_wikidata_users_members [gmodena, lerickson, trueg]]
+    members: [*analytics_admins_members, &analytics_wikidata_users_members [gmodena, lerickson, trueg, mtozzi]]
     system_members: [analytics-wikidata]
     privileges: ['ALL = (analytics-wikidata) NOPASSWD: ALL']
     approval:
-      - Gabriele Modena
+      - Garry Turkington
   analytics-fr-tech-users:
     gid: 782
     description: Group owning fr-tech-related data in HDFS
@@ -1181,7 +1181,7 @@ groups:
   #   system: true
   #   members: []
   # Placeholder to reserve the uid/gid.
-  # This service system user is managed by puppet in profile::doc::user
+  # This service system user is managed by puppet in profile::doc
   # The 'doc' configuration requires rsync. More info in T319477.
   # doc-uploader:
   #   gid: 922
@@ -1233,7 +1233,7 @@ groups:
   cassandra-staging-devs:
     gid: 717
     description: People who can run the CQL shell in Cassandra staging.
-    members: [jgiannelos, xcollazo, sg912, milimetric, amastilovic, dr0ptp4kt, akhatun]
+    members: [jgiannelos, xcollazo, sg912, milimetric, amastilovic, dr0ptp4kt, akhatun, ebysans]
     privileges: ['ALL = (cassandra_devel) NOPASSWD: /usr/bin/cqlsh *']
     approval:
       - Kwaku Addo Ofori
@@ -1603,7 +1603,6 @@ users:
     name: robh
     realname: Rob Halsell
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDHYjWVcfMAcmolF1a7NiXSMm7klfbacJ5QJyCTppbuG robh@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIEUt88SQKWGr+gxOnWOyFsEsXLh+UplG8FyaWI4gcVSiAAAABHNzaDo= wmf_prod_yubikey
     uid: 2007
     email: rhalsell@wikimedia.org
@@ -1631,7 +1630,7 @@ users:
     name: jgreen
     realname: Jeff Green
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIw6iakXVxId/0TdjHDkKpIsOwjI9vRDyo5x5Tbv25+4 jgreen@wikimedia.org
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINt0nd5zKu2i2vQJbJ6nCaMPUDwKqzIlyA6+L0RuYjtWAAAABHNzaDo= jgreen_yubikey5_wmf_prod
     uid: 2074
     email: jgreen@wikimedia.org
   gage:
@@ -1721,7 +1720,6 @@ users:
     name: aaron
     realname: Aaron Schulz
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICbkUdkdNfnufBSoAQbtZKJ2n+WFYjiZPm6+fY+5PXeZ aschulz@encrypted-usb
       - ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBIJFojS5ZK7QN0MR9Ev2eHM4Ca5cH4UfCokvsN0Jx/s0TBINvxAv/K4LP55zlhn3XwTL7IZVtKV5uwC3MCuCMKptMeWU8q7KPY+O+w9iLCKkDpQCLG/w2HffZATQgsxk9Q== aschulz@yubikey-4
       - ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBKamm3DYoDu3G4YaK1WDvB3ze3vbSj95tuWXbsEJeKuarkdC5YJ/1xl+FD4YZeWkLFNG+ImjOe+w8HykRlBL0iwqn0n2SanKBctV0nGUVJOAkZfvXi9ttsFvxF4SWRsbAA== aschulz@yubikey-5c
       - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDn/Y3cKWbwPc8g0sJ45fkFWlKIyiu3u+1rOFDgqvp8qhJTWwXNYaR2ykv4mRbD5kv2JZT1XD72LbhSTx8bn3hoTh02IWoRdjuhcrvPWe+9Cz4otKpeDXJoYll/eNgX3dW0hHBBc2YSuYnj3DROswg0gcgST40GoIqECgD3zDdJEl723q178mjlRDboM7JXQNStPvbi+JS1ebmj17J/p3CGIvLnvGEReUDFpJSRI+nAkzOCITF4cXn8K3RKJaaQHUVGGqcNs3zqxNxfeeUCoTiGq+5q2eUdZuWkSlMtLnDirMukRBZy0KJ/63sFucoTN/+AFcTYWXcUzR8ikgCqu6hl aschulz@yubi-neo
@@ -1757,8 +1755,7 @@ users:
     gid: 500
     name: aude
     realname: Katie Filbert
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOnFEsuAmnSGptFVlneYi1AAdX47eibWCoBUv/m7sJEF katie@Katies-MacBook-Air.local
+    ssh_keys: []
     uid: 1185
     email: kfilbert@wikimedia.org
   awight:
@@ -1785,6 +1782,7 @@ users:
     realname: Bryan Davis
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICoFwz1zbnU/TkZBo1PIEoqHu0smcgnGGzddsm05piTRAAAADHNzaDp3bWYtcHJvZA== bd808@yubi5cnfc
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPiT8V5NwtqcX2VORMeiBE0uOPmWKyjfMSzpGMxji19oAAAADHNzaDp3bWYtcHJvZA== bd808@yubi5nano
     uid: 3518
     email: bdavis@wikimedia.org
     krb: present
@@ -1826,7 +1824,8 @@ users:
     gid: 500
     name: conniecc1
     realname: Connie Chen
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEHczFxbYi0V0VwQ/vuMKUBRx818RZh8dOQCdxXiUL1D cchen@wikimedia.org]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICfW0lhJRad7upieBOwvpQqqGHa5mTwUJYUan9mcB8gyAAAABHNzaDo= yubikey
     uid: 21734
     email: cchen@wikimedia.org
     krb: present
@@ -1856,8 +1855,7 @@ users:
     gid: 500
     name: ebernhardson
     realname: Erik Bernhardson
-    ssh_keys: [ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCq5sClypKI1N1T1ZfR2ZZPbWH6gXPrQ9a3HRiFgWpcp+W4YIYT4taNNqd+gFO6aF7UyAS9148ROxivCksSK+MmfULsIz0cD4l8R6haR939kfK5MRC2yONusy8IUkQgPvkBWkIvOhrURNs2sPkxYVwEyHIOUX3Izf1cLjVZenz4lhRqPtstHMZQaa3TGAoCFcymOln/64j5vq9W8MljLBsEWpPdeUwmf6mD0EHb5LUA+2aVB1JwfmViY5Dm77FBh5CDHqdvMWa8ZF0ZybtUAuL0wpcO0h/H1WDhqS5j1Q4AemxtOeRnBJoCsh5Wlf4J4sZptMM2hvdNYnqWXb+3Dto7
-        ebernhardson@wikimedia.org]
+    ssh_keys: []
     uid: 3088
     email: ebernhardson@wikimedia.org
     krb: present
@@ -1892,7 +1890,8 @@ users:
     name: gjg
     realname: Greg Grossmeier
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPul+urK7qgLY7UucRRj9SljZFB/DWpMKZ1KMragNGbc greg@carbon12
+      - sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBBnmolnoUYeNr+jKeX4ojL6hRrShBw5MpluYSQKtmU1cR7z43V60Re1aWqqZXxECwsFLBzsxaKE8IMhD3FAgnZoAAAAEc3NoOg== WMFYubiKey4
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIK5uNglHhhdwpcX0X60A0WcDhO0CblmWG66NEajxjOwCAAAABHNzaDo= WMFYubiKey5
     uid: 2890
     email: ggrossmeier@wikimedia.org
   halfak:
@@ -1909,8 +1908,7 @@ users:
     name: hashar
     realname: Antoine Musso
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCnt2jjOD9gZC0zH4N305VE9Z/9M5wNXt1qwW8lxshF4JZ/8ArOK6DbHMaWwEdQO773C3+LXtnoYvYvCr3rco/ZF2hw+5UPooN+cKinv5EtQJ11WIcDz1Tr2WqKbkJtPZ1ckcVGYlAUcmG9rGG/2snag0wX4ozv21NzGIBSEbO8E53slFcLCDAeadz1f+86ClLn+xGQdR4UVrZXWPvsX6jH0vCQQWvKg0nbe2YgPCXg6njtwBNNx3Q3v7Z5q4VIkHXle85R8ugDME+5Z/A8/BxCkOfNs0yI7LwTuezjJnF5C0ZxZsup54zVQ3nD130CAhDeAWAUomzdrMI9/9zOU44b hashar@postwater_wmf
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDQ1Wsgsz66ap9MPJwb+VzfcME4b6BSqbT2PGVLt6qdTxVKsO8m/RYXPTjX5TeSNJq3WZNZpQja5u92+AAy15cOD0Zo0Gr8mEqz++uN4ciE5g4ys77C1M1nDltxuyBPQ7cBq41bgytGqxOJA1+c0SOmGnnX4QQ4tn+kg0L/HS4m+9AHMr8TUZwa+3Mw5NQWECL0L4hGLaVzXN/FuKbHEB2un4P7lWSZhcYtibmT73UH9rbeqePRlH8vCsOYzJoWmWdeGn5E6XFQxjsM5tlXQ7MR0Wiz1zfHDct2DOwM9goxYkWTGX8zUNF5UWA14p3hVrxwLc6NWu6DNen3mX80ow0l hashar@femto-wmf
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJgjJpZoGRAWwBNq6Ityr+ATOLeFT1ZsxSgZyCH9a9UOAAAABHNzaDo= hashar@yubikey-wmf
     uid: 1010
     email: amusso@wikimedia.org
   hoo:
@@ -1936,7 +1934,6 @@ users:
     name: kartik
     realname: Kartik Mistry
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIErKefnWsbPD1t2X4A7K2dZgiebzZekqznWJB7YTh4oI kartik@wmf
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIA9kXJHxZgqVHi8l/A3+hmQQQQ7LwX8pR9ROoTIu32XDAAAABHNzaDo= yubi-primary
     uid: 3033
     email: kmistry@wikimedia.org
@@ -1954,14 +1951,15 @@ users:
     gid: 500
     realname: Komla Sapaty
     email: ssapaty@wikimedia.org
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAs5NKeBkraiJmfOVa36lmFXUEpgCvOsQE+tqTQrKDnC ssapaty@wikimedia.org]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPdrixGRifTVF37EERRm1qFqrpSC1OEcraBUrgtRdriqAAAABHNzaDo= komla_primary_ykey_5_nfc
   krinkle:
     ensure: present
     gid: 500
     name: krinkle
     realname: Timo Tijhof
-    ssh_keys: [ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDftk5lndsGU70RXMNRlwGOT2qr/SSBQZog07fs4F5wBL5Uevf0bZkwFokissYOO02cgYy2q6SyN64SppfnWXjOJtX7uv1gasfxmufNMx1c/JIl3m+DUodkGzXsECM66ykHSmaIjLvdpsqS5FJ7FzmkAOQsQVvnzK+Ltb7XyOd1zf6y90SB6wo03RHalLoAXEP0GmKPyv0Tzvad3wjSxS6FxTAFji7wtdSdwOxd4xOQ606h4H7J/JRHWJrmGX9yn8BLPDXXB/3a1lBasaZXEyhd+a2RXvnMgPdqfRSpQRD6gRsaMoj6UiKG1+RoUlttXaKb4COI8llG+Q3tVzWm6IJr
-        krinkle @ krinkle-mbp003]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHgFO7L0cEkbMn8PT9SQ/PnF0GsyTVK4kirnm2tYWU9jAAAABHNzaDo= yubi5c_26
     uid: 2008
     email: ttijhof@wikimedia.org
     krb: present
@@ -2002,8 +2000,6 @@ users:
     name: milimetric
     realname: Dan Andreescu
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC5BDWG/6bvsz87yKBkFf1ryKSbF2/CNzxTJn1Ux135/ALq6xcr5/+zS4KA6g7D/P80hfvTq9+oaPVVLVX+ANGomCv/kqvyClDvEnU8r4TEAPkZBrOWHAaexn/6oJkY7xoWbm+ElTPTDJfedWFYPKJx82dWt5CBtij5jpZ5CE2/Lt+i4gTH1G8n3Mo9gCnA8AlhMDTr18XssfqAS0aylmCwd24TJQJE3d/2NYdoytKfTebg87lJ0hbFJcxHVsS1/ivT5+in2wSfLXOIQiJPI/ykagoD9z2FSVOiMcdnrL44Xb373QaS7bEAxpjBJrCUQzeJfEvS4nbPpOpJfSN1+7Kp
-        dandreescu@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILbHBnPa2JOteNJy8X9rJ8RXMfsHICJLjKM8nOX1xyECAAAABHNzaDo= yubi_a_phoenix
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMWFNGuIM57mCwX3U663xTRQYB3VujyZ8kfsWzJgVQBjAAAABHNzaDo= yubi_raven
     uid: 2543
@@ -2043,7 +2039,7 @@ users:
     name: nikerabbit
     realname: Niklas Laxstrom
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHPybnUrplx28laA9Mg+FrXMj1fnAnkvsNiGJ750jsvY jadekukka
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHC/1qLYDrhlh2BcJ7A5rxkS7OEL8IWRaWBoA+E8KkQmAAAABHNzaDo= yubi1
     uid: 1008
     email: nlaxstrom@wikimedia.org
   nimishg:
@@ -2069,7 +2065,9 @@ users:
     gid: 500
     name: reedy
     realname: Sam Reed
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnEjA0oe02knj1brNjdKUOLU1RT+1fspeoa/K59r2zQ reedy@Sams-MacBook-Pro.local]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIF+hpzUI1D3r894t9cEq1+gBDl20ICFVKmvFhkFsS9QAAAAABHNzaDo= YubiKey_5_NFC_USB-A_1
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAHeOzwgrToz/TsoZXYseeOJnZ2B85UfbxboIluTLOvqAAAABHNzaDo= YubiKey_5_NFC_USB-A_2
     uid: 1226
     email: sreed@wikimedia.org
     krb: present
@@ -2154,7 +2152,8 @@ users:
     gid: 500
     name: arlolra
     realname: Arlo Breault
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIImYlnKtaCrYcjzkfqJKrTgtXz8JO1Es0EvzSdA0pTPr]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIP5EV6176P9AYDnOntXOU1os9NMABnwK/jgT6PyBe7HCAAAABHNzaDo= yubikey-wmf
     uid: 3381
     email: abreault@wikimedia.org
   cscott:
@@ -2162,8 +2161,8 @@ users:
     gid: 500
     name: cscott
     realname: C. Scott Ananian
-    ssh_keys: [ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCwkZUO+LKFVZwpsBS32b9AxTxW3N8kxbIc7Fo526Eorz+x85KmoivftU48OiC7+3SzLH7Vwxvu/VSu4i6eEKZps3WeC9ixhHexuqoTsqJ0FajaAf1LVKUbkSR+tpfq3+eFYqw10AoKO2m0NC4U2DPFtDsGgyWgDZI/of7HDdVB/CCcuvPyQY1Jv1vjOcpxZszWWVvrCeXIhu91wfEJ2LxcgfIIPCFIZQBJpcW51qBMbB/WDqwO4ormFvphfNiShNvB27g1UufWivXlgePXZf9kEHM05wqTlMjyUMM7ZG+roH2240ViwF8TwzK2uHanp5Vgi1U+kqk0Kx3Dxw2bxPvV
-        cananian@skiffserv]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGd7rzNujKx3mLkVQ7EUJ1TwUYEs+WB/UNDbP7jsyssnAAAABHNzaDo= cscott_wmf_fido
     uid: 2880
     email: cananian@wikimedia.org
   daniel:
@@ -2173,7 +2172,6 @@ users:
     realname: Daniel Kinzler
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINOj91gatULMfCaGrSO9XDd3J8cv4eHIy1BpfBVHnTatAAAABHNzaDo= wmf_deployment
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCv3VlykbJEOoH6PnTzWpT+FqrHe/sxWBZ+s63KgQVbzHkstUbFvyYKOphV7kCdsr/gUQ2QZ1SuGEOXVxJpQeMDGlzGVryXvQCfP8qizGHHSbPETUbV8GhYGwiKoLMSPVEpce5bvB1ky07rZYq+EnY9FxhNSCBmsq6u94Gl01hhl/RP+bnH5Qx/LRhhECIkEtKxsWG2SE2mLr8M29Dd14yz4siiB6nLsm4WiMHC9u23gy3Z6AS+BcW2yCOmP4x7NGTzSjMkVgULW7FYJzntbn8wGD9bs8jSfUZDZ07rsndNnbH4kE9tK1sUi0apdPBu+8kbX3HsOlgTdAJR+4BCvCmQvr/5oXVr0oe5/x9ShMMQdFRGts44LAr+KQe5GjEZyK6qBjjG9zxwfzQ7/JrmYOgrSFuS7wz/DeKEV4to4BI6Hrv4pERKZOxsyRDCUviZwq5X1IJquRTsdbEicmmulRUvydQXvRjMMr3D77+8o3dvDLXJnXRxV9YjYPneTHcbgTIW8kgYMvh3EoUhIVYWNkB2eEjD/7yeTaxfDNMPubn9htb2C68FnPL5B64l7mgQ3ZOmw2nX/c9UA+lPnHPsHGdCJnofok/nOJ+zm3Z9xHUumvsmHDNAic85k/EOTK4aN65xUbN6ASQSzh69mkR8myI40PsPXaS/tJ4q+4DgCAsRGQ== daki@C159
     uid: 545
     email: dkinzler@wikimedia.org
     krb: present
@@ -2278,7 +2276,7 @@ users:
     gid: 500
     name: leizi
     realname: Leila Zia
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPnKMMpXEX5hRWvuy591pfgtdezDUE+ZHJf/RCf/PbX root@maracuja]
+    ssh_keys: []
     uid: 15808
     email: lzia@wikimedia.org
     krb: present
@@ -2398,7 +2396,7 @@ users:
     gid: 500
     name: mah
     realname: Mark Hershberger
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDxsWf0h3IWL8we3b2WynSYIn4xJMu+tP1/e4GHxVnGf]
+    ssh_keys: []
     uid: 1232
     email: mah@nichework.com
   kleduc:
@@ -2509,8 +2507,6 @@ users:
     name: ejegg
     realname: Elliott Eggleston
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSbcCuTyzTLxzVvPIVTXHL+FJ4Kj/LIPZmaOJ0I0IbTpJYUBxvLpq5uXcb41bC4DmSr/Wdd74PLoJCLN0Kew5OKpf52L78eddbFUHPcHiFfdsXOAn7Exm1T3oJRSFYLK9Aryy8JFbmKsIrlPIJ0caJIckcUrnQW3ZnttxQy459kFi6SGK8D/zWIuzN6845YkyH8H9bHdU/AhNNn8Mw0o4S5U8USvQXW6+7WL+kVncVHLiZYiJuDkyI6AGHiJe5ur/tTV7jOOf7zQ94vgA4uaIqHMC9OTnOQ8DawovirdkILQYnsG8THIfLb9O1O4njyeudJG7ZzhqDcwvFc1uMKj79
-        eeggleston@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIEORN1nRKSCNanGf6clAElpkBsdv/k8I34QzAaiuRlANAAAABHNzaDo= deployment
     uid: 3649
     email: eeggleston@wikimedia.org
@@ -2717,8 +2713,8 @@ users:
     realname: Marielle Volz
     email: mvolz@wikimedia.org
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKynyl6NqNr/+mz1p1RFkE4KLXr+gZQrisj56XtNjYOA marielle@dull
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIO1F+OZ4fsJ5uGVbMTzPJt0H7tXe6CGDYObcewzzxoceAAAABHNzaDo= deploy
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHg37BSB5tghut+pZcIxtDX2s4v3eOSzuuMDHFJJfsTQAAAABHNzaDo= usba
     uid: 4724
   eevans:
     ensure: present
@@ -2808,7 +2804,9 @@ users:
     gid: 500
     name: nshahquinn-wmf
     realname: Neil Shah-Quinn
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFvdgZSS9FVp+GTF29K3OmkaOgtLAMjBROeZ/3KpuBoX nshahquinn@wikimedia.org_Wikimedia_production]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHSx+wq4gluoF7mdtSALmMutpflx9QCspjDK9FSEvqmuAAAABHNzaDo= wikimedia_production_yubi_spare
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDXCiHRMHCWNwDt/bC484D7L8Dy/f6GMJIeXPE942wUOAAAABHNzaDo= wikimedia_production_yubi_main
     uid: 44437
     email: nshahquinn@wikimedia.org
     krb: present
@@ -2849,6 +2847,7 @@ users:
     realname: Andre Klapper
     ssh_keys:
       - sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBAXHcaADzJEVcJT28WJ4mSPlY4aGgXHbxtPNBUcJfYPdXxmz7aSpYdDNDDbIPQtNSNw5SyPBCZMQnVmMlpPFsKMAAAAEc3NoOg== aklapper-wmf202512
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIKlzSIWw29rH59r+k5vPZgw0Lrggynt7MfOT8WHUEQrHAAAABHNzaDo= yubicbackup202611
     uid: 2377
     email: aklapper@wikimedia.org
     krb: present
@@ -2866,6 +2865,7 @@ users:
     realname: David Causse
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBDDK8j91rXzwdeIF+H2GuX6D6eUZeuPmDhtfZ4V7NyrAAAABHNzaDo= one
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBH3kPwkDC7a5hhII3GHUwQ0cPszu44gU/kcTHbKlAunAAAABHNzaDo= two
     uid: 12338
     email: dcausse@wikimedia.org
     krb: present
@@ -2893,7 +2893,8 @@ users:
     gid: 500
     name: tjones
     realname: Trey Jones
-    ssh_keys: [ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDFBwfxSdeDwBy5ypWAfsfnmwqJ3R2ks+T9wbnqq30zPyOvZjzequ6vA5JzboCce6OqZ5+mLg3LPQqczlTXbJakWJTjGz7a1Wjhhb6m1/UWWXWjBbSzRwk6Mit77Vq0zlEm06//rFzsukMIMliwmjZcVrIP8Wyb74pABfpM1NvgDXFYjzbbBxY+LugiIk7sl9quDYWUTR6SETnTGOIET7ONZuZfFAHQltyvhUZkLmV9VbNZXxspoWRLyKJZjMkhHvnIeA55IrDBIdJ0VsruFjEn7wvZodjXAjS4xWvIH68vIiXiL3LTCmZjBk0pNEjfpAjvZ5MX8/bgR4ab2/7H6Voj tjones@wikimedia.org]
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPN4tycnRhS0CIkoEzmlYwe13oFVb9M58GYSTFvgDiSiAAAABHNzaDo= black_yubikey
     uid: 12510
     email: tjones@wikimedia.org
     krb: present
@@ -3060,7 +3061,6 @@ users:
     name: jdrewniak
     realname: Jan Drewniak
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDpY8H5wj5hwRngoX6xScBN9RTPvnpKoxq7lqXj7QjTXNyEA20XhXfpp46KA7XwokHx3lepXOn8JLnJ98jCwLxMNL2AlpflN46JAgC+f+Zk53+ImXYKCUaLEyhgonUoaLhpEr0cukFMosDgDDw3PRD7Y/ph2O+WXNeOkXAlhxp/eKsHEwLbf+LTATApT69hT7lAjR3WLAiW8ENM6dmyiztjBLW122RjJv/Lp21caK7ttIf2TIGKrbYSFwVvlrEPVUk4QIqRgOrn8KV4FpgJ+4QI4DrTAVBMzVu2dFd/dcNaR8HjsTsWz+eTwGbcz797BSZ9M+1mXjXQERF8w95dgG+criSqJDh1Yjm1F8w+vQbBatSmoTSrQ1+NtL+FovB+GVtHmsAu6dEIcx4q59oe79iK0xPZCpRg40DIpdLwSeXsPUBroGQmu6i5wFnEABwqwwN5q7KcV0BDbmIksJp6BYy6YIfcfiAxPuvESCN17BgusLUrPitCgpohbtiiRMl2/92UfyB8n/gJpAEQUAa7WhvEUTvFcFH0u8dhyBt6QOUuLftxO7ou27jXApn/8YYucofl34lX+BTNWYBWFiib90sVO/Azb7cpMmESagN0Nn4x4qg8gcmq/frtd8N4QF21WjxT1MxLDPc+ux02KVHE/qNggEDn03nZxBFrm3811Z2H6w== jdrewniak@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJT54sP6NBHS5bhRx+NFBgQK8/d8xUZkIdnkPsxv6BjWAAAABHNzaDo= wikimedia-prod
     uid: 13379
     email: jdrewniak@wikimedia.org
@@ -3175,7 +3175,6 @@ users:
     name: foks
     realname: Joe Sutherland
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID9QjS1Gqd+d6fIq95HqLFkP5U5fWU01wuNiw1vsQxZt jsutherland@wmf2368
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIEyutIaRegawnqDpd/1ey9Dlk5rW6ACnra6WlvD59PdBAAAABHNzaDo= yubikey-usb-c
     uid: 14124
     email: jsutherland@wikimedia.org
@@ -3250,8 +3249,7 @@ users:
     gid: 500
     name: ovasileva
     realname: Olga Vasileva
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQD3yvsX9fUZX7B14Rzko/VbDfdrDZvHUBP/SmKM9oxKI5bcCaIa6u7l+faDjEfAte+SgMSj+jl1azOZYtJ/+fdRVrIRAkS0heL9DDNSdJxuOcWdY3QCOWu6CmcAPWNfo2DxR4FZit0CbFtyH0s6CTOoiG0reF8uiQR+Oyt4mZKSecfk8zX1N5B50hkvbUArrNUg1fLNED1SuJxtBVo73+tEWUOaYyDovy5D0UU8LH0hFp0pKwDeYnlRJxHTV4h+AQ2SqECQ2wg+k5WX8Kd7MYO/7hVuZMkoD9wlHnPMgTSthy4AzGcliO3mNHa0mfHlZtcf/ck0bm75mZhyrXlUewKD ovasileva@wmf1395.corp.wikimedia.org
+    ssh_keys: []
     uid: 15207
     email: ovasileva@wikimedia.org
   slaporte:
@@ -3259,8 +3257,7 @@ users:
     gid: 500
     name: slaporte
     realname: Stephen LaPorte
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDiyWuq/7N/dkVnEbiwfhmHjuSdMf3c1RxI0RwR3GGOW3mkLhQh4+EYPvsD81Eu2rdMujb6MLA2casflxUJc6CQmYat5cXocyAGwZzVYaysuRTEsY2oTS0ERHvuPT7swfXUsKirs6tulEYdX4bkf5qv7dUkddEw6h6QT10dKF4qgo/F4VcRJU7DMegsC9+ew3EbAs96LQMiDxRWtv1SFJuHjoFLNTV4FIJm+unfBrqnEyHRTR9shcR1Q0JIM0UH0R8K6opXOQsVYoExklxnTcuPIbvs7Fy36UEqYRyQP5Qpv5pgRUMVddAhs5YjvzaGTraApIb2/3HN7hRjHehpXYw9dlICz7NVhdQU8YWlI4yO83WvI3zVdrsogNx9Pg4EVLs9/ZBLp1wQTiDW8iitjZ7pwrng5CWao7PbUiA5SyBS9FZcjGgBCzTs1Og3Mydv6oHI7TbjhJlR1OoTEQApoF9OzL3NKDOkHxBxd5knDdPEzwh/o7VlPgnmKSnW/Yof+jIeaG4lsMmO1KFhXwQzNwSVX7Tm0nr/2dFOklXUcjTFxKAOwp0EYQ8u6BsuBPZkBVhigMxNCcUUHl7mLxKKtrGbWi8hxRxfHrrtD/m/PL7ZilQdZv/MzLUXSglvhJt9Hsb3SRBZ3YMrs99ahYpnAZu/tIHBMTbyf+bT9erq+M0Y9w== slaporte@wikimedia.org
+    ssh_keys: []
     uid: 2409
     email: slaporte@wikimedia.org
   jiji:
@@ -3393,8 +3390,7 @@ users:
     gid: 500
     name: volker-e
     realname: Volker Eckl
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPs0jrh5qqtxlk0vyWmYmzb4TETGdYpOQ10ywanU0KsS
+    ssh_keys: []
     uid: 12186
     email: veckl@wikimedia.org
     krb: present
@@ -3404,7 +3400,8 @@ users:
     name: pmiazga
     realname: Piotr Miazga
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCsS1WgYh+EeHalBKDkWmlvhzfoWPFQcg6OYWKkWhraOd6mhGjDfaF6vst9xC4PCtvudDBMImNIrzLAT3uWoZxuLUIpsGLvIfPLk/vRtfQFN/L//ItSaOshFRVmVfEvVeNbmQKrgcfLvp2rmuJvf/1qJXNAgGIZK54xw3xjriZ/uem8xBZOJ9a7jcyUYlD8fk0rNcv2vpzQIY6ZiFJq8lYf8bja70IuBTPb93gmlCnE6r6wCb6PAWByL3zZJVffFi+A+DEMSNZ6bjEu6iQA1iQCcIPxXS8DTr0Zj+J1TeyqYUvuXmzqJb+xmOqv74fAqPu8A7YxX89LCExj5AzP+0Xr raynor@DellE6540
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFJ8sFIFJU5YFwsz9orJVl4yn8/3AANhrEpg0bCwsoKUAAAABHNzaDo= yubi_main
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIOGPk/bRDkWCCjLrNrS7Ec13Ixiiwl5GZJ3xSbswNIGUAAAABHNzaDo= yubi_spare
     uid: 15700
     email: pmiazga@wikimedia.org
   zareen:
@@ -3457,7 +3454,7 @@ users:
     name: musikanimal
     realname: Leon Ziemba
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC5jAvhIngD3svnIyBaHkhZTPEJc80jM363NfWUaFNcdi7n/VudTa3t8vL9jb1OZBUWnL/gfIW4VeLU4rKsfQkcpw6BpL9Qmr50Ewex9eU2pN3/tu1JN9OGNoJry8q81ZaxpH2wJD0JmCC4nlL84Ie7YjZQdcDpeDp4NL/eqEN30DilejVc34cMFpxcH2UYtJnoHGgSPBNsRvftrSniENKlWBrNF+Gjeg+awidUnlpTfGA0q8AGa5Fo69GkHxAzUymgNgeCY6w2H/HqgFcKT53YWgkViBZC0vi3Y0X0EDxnTgYbbKmSij7JU7Z4qJzzd+Tscd/xcO20hPsAYXcW/nF5 musikanimal@wikimedia.org
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHRpixIS7bmqn4EOPHDr0G5UXQ34bHJ8DIo4WcVducQHAAAABHNzaDo= yubikey_primary
     uid: 11106
     email: lziemba@wikimedia.org
     krb: present
@@ -3467,7 +3464,6 @@ users:
     name: samtar
     realname: Sammy Fox
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILvhdG381YRtB7eyRf04bnH6dSYz1+6JF84mpY3yh9K0 sam@theresnotime.co.uk
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIInOdsS4TNNXrelqtpRtD8o57rfg7hOMx1LG453nr7nCAAAABHNzaDo= yubikey-c-212-wm-prod
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICelCq27HO9faBuiamgwQFcH/F3UNQnSatCxDxJAqPmRAAAABHNzaDo= Yubikey-USB-C
     uid: 12744
@@ -3517,7 +3513,6 @@ users:
     name: herron
     realname: Keith Herron
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDjuVAhEH0j3RgCiVI8iWK0TIx7wR1ITXQbb92WizSNS7bufl6LksGS87u2fJc0QmfMQMvNYgTfj6ie9wnekARRJ/shIVLx2C44PXV8/veg5yZtOt07vRfqGmE0rdU/7GKB2h3688yB3uecNYkTatqVUH9hG2Z4C/zC3XRWJ6SWXy2FUhBqAsUXKvpfoQgx1jNLm1TWKBbbKYT2VjAYuXbtRhAhTXfz4oCHDZeNnOKg57rIEnen+FKXr4cMpL8pJMQNAk+jSDOJyyBdmDN3fnNY0Rdp7eFn3l6PhoTEqDUicVj6OH+zye+q5oK6S0EoGocCV1nHsP8t1ZFLkXY7oWMzKlbj9G7eG/Tf/p+xgRYL3F9wegLGwyBb6g5btS1CRb4FPE8OF1AZOU+9B9c+qL+Q33rAC3XfUb0Dqzv1OInZYFkkKoWpblpAiG6S9y1KaKOIeFYGJioCvs0dI89hjjxGZWR5EMIfclyvpdrWVitoLcZ6iVvVF73CsR0OpiHNwBGXX3fOw6IlP5T0lXOoPQImPEqlAZoaChvrH+GMCAmW6bEgMvW4iwsE8ajKKT/2riql2ZtTdUwiQCcSYCjAzhQCgsn43K0o/P5RME8dQTiprKC1rqQYYZSJryqZ7cUoBeE5nB+p3wpF4jPqcrKXuCrAuRvXEmWPX1y0e0qBZJNjlQ== kherron@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIOidsqsK5AaanOt4dc7laWSsEpUgC2lmLtd8LzyPgURBAAAABHNzaDo= Yubikey-USB-C
       - ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGpnYTTqqhxMFBvHT2Muj3vXUhASg32ybeGx/Cs9AUTRI/bDBppKhpUktVrjno9NM3fwvi3Gq0kZXmkCmr7s8wU= roygbiv-enclave
     uid: 17187
@@ -3553,7 +3548,8 @@ users:
     name: cooltey
     realname: Cooltey Feng
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDOSdiGDEXz5PRdVupp9TadJE8zpHLboyFgZL8MkJfohDLbDHCSq7Dj9T2bEckR8F2AihmMSkSvYOgGuzvjGgzsQHejB5O2acK++c5D4fXBUdHAX+25tQgPf/OX55ljvMtAvphlc79yz72Ldnvd2lYRCk2SyxgbSiT5L8ufX8V0hVc7SMDsVaQc1nR1IhKLU4j5XuH6sqqNbsiu+GUp5y4ZQx6VRzmBaRxyCWoBh8dRAphrJb1QHqvp0OJjD56jQglP42lEwMH+L+gpyMPlgiNjapphspS3Igkl/HOhiWmOtDMS6FEOvzEDppU8ax5OawPVlFO4ITMal/COT4mPC8c5 cfeng@wikimedia.org
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAR+ionJykNX7o83fVAejJ7Byoe8x5AhtMGPd2vqG08EAAAABHNzaDo= wikiyubikey
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIE0gDSy09w7vhs+aYtd9ukz3Gq8Ip4SyVR7CdEaP77vUAAAABHNzaDo= wikiyubikey-2
     uid: 17764
     email: cfeng@wikimedia.org
   sharvaniharan:
@@ -3576,7 +3572,7 @@ users:
     name: rho
     realname: Rita Ho
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHuPUUK0SGl+S/G6jiCd1UWOZ/abghr4qEqNepM06kpV rho@Ritas-MBP
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDtwHqwob5Spa3TStzhNhV7EbXxtlhEkJgxgZcRWFxNuAAAABHNzaDo= yubi_primary
     uid: 14485
     email: rho@wikimedia.org
   cicalese:
@@ -3591,8 +3587,7 @@ users:
     gid: 500
     name: mirrys
     realname: Miriam Redi
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDeOMOSO3ikwLFsjLLdXCeeHmewcb/ioL37EPSiEr2vzRvTxKjiCTEO3/SKae26oCzYDfFM3KPtDBwoUf5Bd/qZOzBOQ8JDiU484e/fnDKOgCvRRDRynKGrfHp4CudbX5PhMvt2p8PpCoRjf6x9okoonkvCEqIIrRkdrkt4rPVTxMB44Iq4vzZ0iNMnnV75kNbkY1zh5xJFx0iZart/3lGl8NUnXh3bzSZno9P0jSx8XVsNoh5OUE7Ynvz2rlLyp+4R0uyaslPfuiHwQEcxzp5FfygJiOGJ095tOUYgk+Br05XL7UVeeQhfMNAknz5YsCTjMLG6HuDTCudZjRG3ZBwh0rRTYV9Y03PYNyT+RAfA5R9X2FZw1GqC7zs8n2mpbWwPLyLwcVH9c72mg9HYB+Is9GjIUvISGJeSA7WlfrtuxrIYZNzfWMHQd+ZuCz00lkxlfsYfqXdZiuu+rtY3bsON/SiIvW5ZaqHcMuJAdJjEscx+1TRMhgs2LFmaZNyhzJYw9TeKfsfx+5cipy1z4o/tmjDLCxbe1C+wacFRmOv48/R5JiptUXWBbw3CC3d6TqcSxynntmiEB0wPGTSkKexRiq/+wVSrQnZCQMgQPvfqqTPcDoKrqB+Pve6XLhL+N1X0rT7mRYwkZ+a0+g6774i+KZPumx3hVYP5MhW0CXOAEw== miriam@miriam-WMF
+    ssh_keys: []
     uid: 18005
     email: mredi@wikimedia.org
     krb: present
@@ -3623,8 +3618,7 @@ users:
     gid: 500
     name: phedenskog
     realname: Peter Hedenskog
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHFenFHbdZElD9PNg2qoarmoFd17Q8rfYqaXMDZCr5Bs peter@Peters-MBP-2
+    ssh_keys: []
     uid: 12719
     email: phedenskog@wikimedia.org
     krb: present
@@ -3671,8 +3665,7 @@ users:
     gid: 500
     name: mneisler
     realname: Megan Neisler
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCyCPFZyyNoNnyQH0dk/+XYmVpnxri8Z5nOg1vW6r82UAPjtquqAp79a6XEs28F5yRDob9z3wtqK1U9seVt6wf3t5+4k4B0cBR8oplLPBfI/CTAKdqugI0XwvjYxEp3KV77sF9SVOfFexhs1vOD5WRnJnQ3WpBkCo9bW7X/xq+oMchz8knCvHQ7NqAe+poJLHjMjJnaRSnZviQn5RSyset13c0kzevxDzvE7BugYR3p329ZrKpp17wPVOt4lnoXnokItZF9WqY4/nLaZIAieCuXLrA8rNIvsciNvKeMuWhaPd1v5UdFMG/jQ2jaHA74Sxxds7VgCrhJK9YHtyXV4JYmbiDGbh4nIsgpSd3w8dnRM/6TcxWMmnLkePS1uzYOfaTp/SONFoNqwPrF3hsm9Pg9O4f4vdSxoZ/3B7hO7yD/BlYrYVU7UDOgwuxjBTX2JhnZpCgmAX9P9sNMprHrcGDrLpeqGBH6E6Vx/z6QwBpatf/Q8WVJJU2Q5wqBvqEibl5rmDE8b+Eyw/k1gRoxNYp7bV81e5ht4e7hLbXkFVdn64JCavKur6mXCbGFPlklgCA/svpJLUl7dcdm+s67V615r8CzIyDwl7e8sGc+586X4zM1Uqvy84xL5l/ASLTObSkU5p3xgNWyEWYm+fTu0l0PdgoOxtEFg8nM89N/XdAFHw== mneisler@wikimedia.org
+    ssh_keys: []
     uid: 18650
     email: mneisler@wikimedia.org
     krb: present
@@ -3735,8 +3728,7 @@ users:
     gid: 500
     name: samwilson
     realname: Sam Wilson
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMoKvEnqjEQ1oanSYN/p+7Qx5tVOgRoVawGIu4Lo57+f samwilson
+    ssh_keys: []
     uid: 3205
     email: swilson@wikimedia.org
   mepps:
@@ -3761,8 +3753,7 @@ users:
     realname: Joseph Seddon
     name: seddon
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICJX8nNOvcicRL7rIGGps1PDIlXNFHRjOgl+aJKAUIeA jseddon@wikimedia.org
+    ssh_keys: []
     uid: 16261
     email: jseddon@wikimedia.org
     krb: present
@@ -3771,8 +3762,7 @@ users:
     realname: Mateus Batista Santos
     name: mbsantos
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDNASXlpQe9lamZ5WvX2bvZvI65edok3MjgmhIvMgUfh7GU1v1/PNEieICsaWfZe0LEl5khZrpSRJi9eCif78pjzGOBjNMhD4diC8Drhgp/mUBYw3UECwD2QeWOP1hrgfSo3cvfAE0MmRixyQAI2G+6+sCNXpmme+fqYQvUB+myJ++XBqk6W+D/x+5E8ApBc0HETw1SZvgrR8mknnj8kic+2YIOYl9qQFCJoDwYy6ILif/f8jJB9u9GNoe239delNTsGpFvO+xP6hkzbXodFBsseSl/H2IixoreSUbsXR0A/rjKhbAuIGD4FJ4utdvg4+muCeYi+FnvaPThMObZU8IH msantos@wikimedia.org
+    ssh_keys: []
     uid: 19579
     email: msantos@wikimedia.org
   pirroh:
@@ -3809,7 +3799,6 @@ users:
     name: karen
     gid: 500
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCz6Ss50GAQIsZbDpozgesLo60A6feQ3RvOI4JNgy03HgyesPjCWARWuqqKfIxWSpdqCs5euNmGgHMRK2GT4k5Vrnf+Jp+0VV2oR6fMEbgBQ9+JGIErk4HfzOinEKlQ0pHCMVqnVYExwE77O0PYeKXvc/mO23z9160z5uliDP+6mFCm/girCiPQFVKXvsFaP5xGF+hrpa6Y/sSXSXlkdC7jGsrN2vdvJQqpZ6AJLrQrRbfwOuTm6JwPoXOvvNIt9lLAfsTkAaGreLjhDj28lBz8TM0tm1lAoE1hXjt02ydUuMOEgcktm0sqohnXTd5nctcKEaKu3wlqvuai41qbf7t4c/+ndNbdr+MKjvqIzGmhWix5JNrCqAvrsc/O7JtyUl5E/lGWILNEPI4j7JVbSwRo7fFKDjHkAlzRWItDyiKNkuglsDEUVAbbNkCS/rbip5kH+LGgDK/RnZNkPnJEyb/ojvdFqQAg++4vmQGci8Odk7QYp+NnyVGbL0RqHd0Vha7atkABCAKSkfoTBp2Bny2vgyUQQfc6C3BHAyCbxtYiAu9ZQRVUGI65R8h6W9cNHuxBRRpNrDIn84oFdbgp67haxUaJnfKl+CXdkTuXjl+KbQPMWlsaZc2jNWcfx+xOOUBwiYaX8qiJENV3HeD+fKHTb/tyy7UdGbsCGg/20ZdLOQ== kbrown@wikimedia.org
       - sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBMpkUCK/Bs+/Z1Oc5nbZbWWq7dEWDaYxi7GN/cJUo/G/VkG4Hl1LuCNTJLpyydwmm/oJEZlQEOeVR7E4Y9/Aj3IAAAAEc3NoOg== yubikey
     uid: 19963
     email: kbrown@wikimedia.org
@@ -3826,7 +3815,7 @@ users:
     name: bpirkle
     gid: 500
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDbltutX5diB3UPRq+rUBdWmK/wgjq7gQASlWAJLXqNDfV3gLSZ9SlneE6fEx91RlodXMgRC7PuPxzCj+39pNS+mtX+53+pf7gHO8vtb1Bsqa4+EaWxBgEvybmdOpFOmmhevZSBRtV882RhppOwSw62YannwT9eMOUKKDixZHaXA94gFVTIAjASY7bSI2+VwSFCKskjC+qHSIzh9AkkkKONMuU+meCFSqR/V47t5lVm/DjIPfZq7cSnlemvV/p1+hgLiCGIA3DufUYnTxiyoNPaAHJRyXmFwTxChogwMBJnMVyXqabsN75hIf1DdyTmT0TB+Wn3cu+Mqjz1E7GUaDJAhmWTBjM1ulvQgrMiPxsxU1QiAfqwgmtC56D/oajCniiDbCqV1+9SwtsdEAQUIO142+n5sR4he5Z/3t3Z6NUaowbKHwxgRyjSOaS7REXzC5jzk+1RmZ24vdViWXxodFqDXZz2JjzPNR1IsSsZusvwjMOIezHRZxp1EnH6g3o01zJedYqvA717He1ONDXW+FfisZwxe2Tejmqb6xGhhvfQgLIslxeXKPGGaQwruN6L9+ijpatsjXaVCY6odhmR3D6WG1mUcZg2stngKUNMKZqovruTBJK3cbPBdKCCXs3M/52v7qq2fykwii1kN9CVVv4YoYDyukZ2UqxMW1yMNqirhw== bpirkle@wikimedia.org
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIKXMdQTOnkMBxien3gjPpTXBLb2QWiIHvvu755eQBJ6dAAAABHNzaDo= wmf-primary-key
     uid: 19714
     email: bpirkle@wikimedia.org
     krb: present
@@ -3875,8 +3864,7 @@ users:
     realname: Gabriel Birke
     name: gbirke
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDUGwDQt0/RIZ0YhzjVHZL8YqRF1I6lKxJIhNOFq/rlZiQ0Lvt6awwzAVn/uDSizANiv2tiWbVoyBPhX46MBPzMBBTKbSLL3uUYS3tG4kC1DiawzOcumr3oIVoFrJf3vX4m51P6vySMFCmmwG8N10YFHj0YFYJ5tPSMNk0KqYTflzw7gFbObhpbopUDarOdF3p3jpprEIdZetVfSLIWgeT8H9COR8+TbygyB6vKYon8M+2+M+bdC3wNTVHfY6UoYQJaL+ptoO26qSbyFoQJtzu8bfpvFBT+gl1wCWoG+Ygho7QcqxQtHIjCC0gKX2m7huMfpbbscNBF6BbKCGbzmTViV6e3Q9hacCMfUhN579u16ryU6wr1zeCjTZL5UqrcztFgPWEGOnAF4QH4gi4cAl2728ptJ0fKt2Gyfj1QmOc+HTWeYE4BRww8CS/JUjhElTx98hAYtBk/Rsv0/QOYW/Gr0lpdFaJfWb5a5MGnuXv5XiEpR0R566bVcc2aK0b5walIHPg19cT0gwPvadgnjNzys2HXwrdDfEFAjlJWH0BvTeXQpXQT1+7YccsPRH65p9TW3shYZOWrUgWsyC6r5DN5ChW7jpvQyVtdCycYNlrH87KRDM179gqX6msBuRaIWhW2i00CzZ5D3PCn8O0ISPAgc2OelSCm38b8KR2Gr4GVuQ== gabriel.birke@wikimedia.de
+    ssh_keys: []
     uid: 12490
     email: gabriel.birke@wikimedia.de
     krb: present
@@ -3925,8 +3913,7 @@ users:
     realname: Isaac Johnson
     name: isaacj
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCgr5UbpFYwSX418pV4Py2Ii6z48JSnsVwjX31BdpjHHbMNe12klSabux4xBwFrkTzx3qDOIJcdMNRCR0If2EPE4NRTa86U1X2aZ4/TdveTvRsfpk6gMVH2EqEwwLVDhEGFg2mCeUrw+75BiDFjUfqQVSPp2GupGHMdByekWQlmJKH7CXJlNQ6zlurbzTOenaqdCBaxANgfgSfK2OAAdCIqSinOXvJb9+nn0k2hDYDNxqvPXopISa+oxXclk2cuGkDz/GJWkOgzgkhSlMPNU3sZ+3g2nJnZ7Q/apVHK0sjS6u6HWdK7KTlFm0GtWCtQuu1JCcF8m2xGw9PzBCZN54gtpW0OMZZ8nc7w1aiB6kZVPbE0wMOFKCOdvQcD25p2l8rBvLbXLJWWEBqaNz8OLmulkGPsvAmmVh/P1O3MmT5H/dRjfQCqyN5Eu/iY34Q7f2+JRG0GqLL3VIhpDgf+Dglsun/Nr/XrPXW7E6Y0azuwZg8MGMphbchgZqIJXtNtMZVvHzuSHLO8eSw0PASIozK7DpcmfZxHkdprsF1mH9aBXD8D/tmzFwxQ1GSenE21+gyx5leSPs2PcDdIjAaHTlyhkOG88jzByfoqWvu/5b2RanAuA4nu/j/zasEFILupfD48nu7FbWBx6ukrWaxjo94Vf3SHMk7MJuFqgPCR2vsuiQ== ijohnson@isaacwmf.lan
+    ssh_keys: []
     uid: 20171
     email: ijohnson@wikimedia.org
   liw:
@@ -3944,7 +3931,6 @@ users:
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICk/5zFxSUNRoXSKqP/KvH6QuwNnW9maWi0AZDGxPA/uAAAABHNzaDo= wmprod
       - sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBBL7HtXwg1y02+JTIWRVbHz9whDtA9EVwGtj9nK202dJdrSJL57s7jlwYtL9GycUUlqRfu1aqsr5dQLEP9KCKXUAAAAEc3NoOg== wmprod_bak
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII+sxoeXf+6EkBRb/NKz2L0nDWtA2Rq0Fo8aEP/n0CNW sbassett@wikimedia.org
     uid: 20088
     email: sbassett@wikimedia.org
     krb: present
@@ -3981,7 +3967,7 @@ users:
     name: jhuneidi
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICqyqaNOZBSTQyIKQTLWpU4nI75ilgK78R7Rs7z26/SH jhuneidi@Jeenas-MacBook-Pro.local
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGhKuEa0BBzHPaAK1zpO6nWCFlPnK48p/kx7QfEiwwUZAAAABHNzaDo= jhuneidi@wikimedia.org primary
     uid: 20526
     email: jhuneidi@wikimedia.org
   ryanmax:
@@ -4003,8 +3989,7 @@ users:
     realname: Jack Gleeson
     name: jgleeson
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC/4WyLSPS/Kd/QQQXZOWomOKl+JrW1Av6+hjbWqHWopg3/nxN0ugNYuA4f2pVNPHJf5NB9Ch2OEeu/45SMvXboGnrM+V1OGIGpPYhlVb0hz5kERDzpwft9jH6FkAy3UWrFKygxlSgLjfpIrjyiNmFDlTgxFbs1IBjvWKp2bkEsy59P57le1LtNu+kq4v0y/3TSLaLmEg1+VsjlCsiVX13ybXRecCMPsoTM0McKbOH7h+d3I+cYe+XfdRkmZ/Gc42XX8vAr6Z3MpzR1pfh1796TuPv2vN2QT0VM+ExqCr6/7nqJNwL1XWoVMiNkIwNaR/84+h2R3jZ+2uWzuiu7uF1QYX+DjJicDWkn7sDHHqzuHXnpW2/h/qMwmf1NoDJhmKP8Q7/DEKoNp9exzoGAVWcKTnOBpD80JsoDMG9d/T+y+EX69WvF13pl2BuqvWEOxNqR5Cr/5QwATGjmttgEwlGBS2o1awo6S1nnHMqLa14V1JHGWxZ3O/wvEj+Us3afYZ1N4E0IMvbvRehBB3waLnsMKWriGiNVPwNeHsX6oVintHXOSzX51XugNujtb8DcgJnrRT13y05vqSqcP2gIcdvj3umF2vCoccHjD8NaVNSTnxvQJZdDcOX0f+lcoF3VuA0LmGoIpSY4gVGOeLQdfmM1NEA/gYghT1PvHdKW5BcYOQ== jgleeson@wikimedia.org
+    ssh_keys: []
     uid: 18145
     email: jgleeson@wikimedia.org
   toddleroux:
@@ -4028,8 +4013,7 @@ users:
     gid: 500
     name: srishakatux
     realname: Srishti Sethi
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDTbsoRC1ieQ6+ru0TU7RistfbwsH7MqGYRy5fYNJtc0/MorLs+85LZ0YbgaaKeoUI9XwUk5ZN4DtHrki3X9vCKNu0ss4KKVD7O3XfVbTR8Oztbg11zhGGlUf/zU9mhIUVyqrk5TQFF8GfwfzImaXoBhkB6RtwaODVb2r+ZwKWQYseAVDBVrHHD2vCKjarQpDhJdPjuNw0bbwFk3QBKgAdKU0GBJHHR91WhTsB5tXSkZW8II83M9w+0tHIKUHMiMihuKRy61OgTvkZdYE3cvAJHB310Rl5KPEeihV3/2eqCW2BW6qRB+iMpaO72dh8QSn1CGR7UxUYJKULhr4fOi/K3 ssethi@wmf1699.local
+    ssh_keys: []
     uid: 15861
     email: ssethi@wikimedia.org
   dsharpe:
@@ -4072,8 +4056,7 @@ users:
     gid: 500
     name: wpao
     realname: Willy Pao
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDWLuC4OYjtqt3meBmMk9aipLH4h3xiFxaGgY1iy2ZYKRD/+bHnvGkrsfTePV+1qENBv8Hn6BahmISN2OMr9VzIv4CdCmhg7nGu2TeNTjv8js2tn6Zbcp3E6XwffqI6a9mRI0ENT7w0N3sQ1KbeNw5vlq99W2II6XVtdyvP7HcuDPN+ftSjscp2x4n5B0/14iBi9JDMzMV7Q/h6k+O4q8v9nb+0+xECwFHz+H8pHL7x8wYy5nYHoOqLdxLtmgh3gglLDnaUiMg6G2tx5cJDN+Mp2wuTlOCZj4aHIJH9/pbY5pLXm/QqgvrULrzMChKrBD/JNflsttKgnh57tMhUkKOz2cZ8b51d+P3kCh3qyPlhY2KblyTwcDYaW3s4L3Wo0uFAEqJmF3pGk/zBqq2lj6rFeImr7FseoDdNjVaAnBGSidoSZqU9/DhDYsZ+oWPj/Asa6aqpthuV3GlhjTF74Q1kyCRHXpa+60ABzfKxsjS1KPmjFoan4uQn8o8wLhKfdjtX3jDcUTqq+GFgZ4RypIvqh+I1soQz433aGS2rL9HROPoAKjckOh9/agohtsMRbNqJzj1Qh143hgSB8FCy1uG9StStg2FTJNcB4vBJ0i3tk+FIY+puXY8zf/qOTeJERPb4Rp8AVbSqDREjFltfcW+QQaE/9jpDUyEwzDcHIQjYFw== wpao@Willys-MBP.westell.com
+    ssh_keys: []
     uid: 21258
     email: wpao@wikimedia.org
     krb: present
@@ -4140,7 +4123,7 @@ users:
     gid: 500
     name: mayakpwiki
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILW2QuFPljt+26a3ZnhCFVMpcZVR8dalHSJjjvKEevfU wmfloaner@LoanerWMF1767
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGl6ty1RUiP7uL654auMI2oob8f3n55kWSqqzXSdsyKjAAAABHNzaDo= yubi_primary
     realname: Maya Kampurath
     uid: 21686
     email: mkampurath@wikimedia.org
@@ -4163,8 +4146,7 @@ users:
     gid: 500
     name: jclark
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAT4FRcxa8eUFu4TTi0Xr258p6OYrbAFYvz6xyZuh79P jclark@wmf1953
+    ssh_keys: []
   abi:
     ensure: present
     realname: Abijeet Patro
@@ -4172,8 +4154,7 @@ users:
     uid: 21104
     gid: 500
     name: abi
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJa8gs0Zxg2bChGzYxzykXT23BU2ntUEmdaklx699Tk apatro@wikimedia.org
+    ssh_keys: []
   mgerlach:
     ensure: present
     realname: Martin Gerlach
@@ -4183,6 +4164,7 @@ users:
     name: mgerlach
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBPyQNHc+NQO3mV56laIj/Rg2KIwpbWG5doACDxuet0OAAAABHNzaDo= yubi_main
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAAidFdKrAnZTAsMm0GBCxlX2ava9KiEDuLULxytwWdEAAAABHNzaDo= yubi_backup
     krb: present
   jkumalah:
     ensure: absent
@@ -4244,8 +4226,7 @@ users:
     uid: 21149
     gid: 500
     name: cohi
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCq57fv655bFwQ7Z/YRa8VD+ngXJ1adSYmZY9BiFLUIkJbLi8u1VaZgOPP05fehVkhlPPrPiN13ilMZTw/p5GADdWi7uBHGZuNAzsk4DZOKME4MaR9V+M8tY+i/uPGu5yyG8a8JrB2bO+h9wW/vV/Yf9ap2azbatAf318/ADI/oYt6nyvnqE06JUMfS318nWhKwbd+P2Ah0GSM71gV2omXsevKzgeepHCz2+w7GZX4dEwSpHWuTyxJx2agjYboths+kQcH9Cs1nI0KkKhkdvIkYmsACx8pWkh2iqayOHmCS21WTTXC1jZam/qzcST/5cbW0C72H3Lm3gNYYXYRFSZVWbW1CqKfVrKhlJMucKy4C29N5sXUH3kbQf2MKM6//AtPQBey2I0u+DjjI2MAkT1QwOtR7EEoEmHuZakoECoQE6YO69HEZqijSweBQk8Tz6EHJ0mPCT3B+YDKeMvOPp9ICC5Eo1+qWaRb1dLEXABisfQfE7anoBe3toMJjTZTQDeU5ZUY39uRgFYOrwiXLFFZtXRDVb+GWb91+hZmte0d0w5EQ4ZWV/98f94BOxvEpMEYhQfi/q+zzlMrVMTAmSlSbGwj7ldPCuT77waHO6ahnNRsWuTUHZhIRhjqCT4eE865EHk/wsJwRXZr6cnU8BX+OW1pw84I3hOG7ZIzBtAL3bQ== corinna.hillebrand@wikimedia.de
+    ssh_keys: []
     krb: present
   gsingers:
     ensure: absent
@@ -4288,8 +4269,7 @@ users:
     gid: 500
     name: kzeta
     krb: present
-    ssh_keys:
-        - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHlwvyeFJgd0P0+GDMCEwvr6MxEXN5ayUN0z+r2UpELf kzimmerman@wikimedia.org
+    ssh_keys: []
   snowick:
     ensure: present
     realname: Shay Nowick
@@ -4305,8 +4285,7 @@ users:
     email: arora.akhilcs@gmail.com
     uid: 22764
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDMnomWTASEzJqGKtpCqUA8g+Wcz4RmcpD5qRbuiXurptrXPQaoogl2U/RfnyInPZQAoc4QgM3JGLvjaNfIGIkCNPq8H3oWc4DeUE+OTfbH3/L8UvvB8CQ8KEOC92C9GBCDAfva5hY94CziKeFZvFEFLpxVRLWkdZcXVzQGZmVX09Rf+KANf/9/XH8WtlLvtfT7e0d5f4aTYNJ96VtLih5BneA+CYlRM/xXzDiH5Am31ffPduKAeFfMMdDYRJAVHayVGqAaGHo+T38mHNibtt9hZFVWr/nnbOnNo2EIE1JVtoUHR6p4Jzr+XR/d6rgJWmvn7gfdewzfCMHNSPPSTeiuOPnnvJeF1OeiASu7FeHOndeB3VKQyUGcAr+6luAs4Wg4CoAz+zzEOvUYPoK7DZKuvyUeXoVjBWb1UkW6OizYjqiTxjNM8HPQ6vCtkM0sV3dAPfGJqDCy9rtmgCwfdeKch54Cw4QdKBkoMa/C2ciJFqHemo3YvGrsghRgekfObo5euOUVSf1pVqr2igmNtaSiEMXs0/06fzdn88ojQgBSHW/XSIQ+Yi47ZLIGE5R7Ht+9LH9pIDlujR81bxvrGoLICeZbTg1lZPMhAcFuNa84lpiKKgPxONC7cxqtizclghZW/KtGA2gfszazg1uyGI7xFEhGhfWi3NwQ9zqOxrGg6Q== aarora@tsf-452-wpa-3-166.epfl.ch
+    ssh_keys: []
     expiry_date: "2027-05-10"
     expiry_contact: mgerlach@wikimedia.org
     krb: present
@@ -4330,8 +4309,7 @@ users:
     email: kai.nissen@wikimedia.de
     uid: 2197
     gid: 500
-    ssh_keys:
-     - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDc58bfUYS6EsCKBZOxmQLpLsZp+Juyjgvl6tlG/TPR/ kani@C107
+    ssh_keys: []
     krb: present
   jiawang:
     ensure: present
@@ -4372,8 +4350,8 @@ users:
     uid: 12934
     gid: 500
     ssh_keys:
-     - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM64I8i5LL4GiPuMuVDMSoxOmIFG3T/ttc5Z/VZCgozG thalia@thalia-ThinkPad-T16-Gen-1'
      - 'sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIKBxDzzNhvhfvd9NadhowvmH8v8KtIoXzfAPsY7HonM5AAAABHNzaDo= yubikey-usba'
+     - 'sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAII/HQTBk6TyrYPqe/JTprnnr2XsaQGofU/7iNDqwNp+cAAAABHNzaDo= yubikey-usbc'
     krb: present
   wikigit:
     ensure: present
@@ -4381,8 +4359,7 @@ users:
     email: mschottlender@wikimedia.org
     uid: 3135
     gid: 500
-    ssh_keys:
-     - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOiHafWCjGy8aC+Xvq1YoqGHkOnEz4HjMhw+Bpo/4pkK moriel@mowmf'
+    ssh_keys: []
     krb: present
   sbailey:
     ensure: absent
@@ -4437,7 +4414,6 @@ users:
     uid: 100869
     gid: 500
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILMTZtCl65B9gxq1N+Cwy1helfc9DXVaaB1RhPSnmOQ8 dawid@wmf3749'
       - 'sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJVhOwG5790CCRaYa+Sw0eLQXQ3kPMAI4YvO9BS1APMKAAAABHNzaDo= dawid@wmf3749'
     krb: present
   jmads:
@@ -4483,7 +4459,8 @@ users:
     uid: 14304
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFLrpbK99cmNng3y8t1qYOvTKksI4TZKtQSTsF9RZ1pC maxbinder@Maxs-MacBook-Air.local
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIONoTpDMU3taEYDKKm0+sJE0WqAwG1jmjA09920Q0x8uAAAABHNzaDo= yubikey5c
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDrkWj68+UGfOM3YsMhivyvS/B0KnQsWur8z3+MaL64OAAAABHNzaDo= yubikey5c-backup
   lulu:
     ensure: absent
     realname: Yi-Ju Lu
@@ -4519,8 +4496,7 @@ users:
     email: calbon@wikimedia.org
     uid: 24996
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM4wHtKZtWhit4TLLznj74wTYg3mmCPlA1NG608zOdLd chrisalbon@deeplearning
+    ssh_keys: []
     krb: present
   jgiannelos:
     ensure: present
@@ -4563,8 +4539,7 @@ users:
     email: proticom-ctr@wikimedia.org
     uid: 21586
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEdflcuMhIJ5BVKdg2C4/3VqM9jeSoGnJoclTEXyPHp1 edward@Edwards-MacBook-Pro.local
+    ssh_keys: []
     krb: present
     expiry_date: "2027-06-30"
     expiry_contact: lferreira@wikimedia.org
@@ -4573,8 +4548,7 @@ users:
     gid: 500
     name: dvrandecic
     realname: Denny Vrandecic
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMRihE3zB2bsCukBf66hsrAldxQ19HfcXQKbXlSbFIr8 dvrandecic@wikimedia.org
+    ssh_keys: []
     uid: 25198
     email: dvrandecic@wikimedia.org
     krb: present
@@ -4600,8 +4574,7 @@ users:
     email: atomasevich@wikimedia.org
     uid: 21849
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHtQi5VrwcytnPjlukPutI/vj1eqmflB2JPcTTEgWcYq atomasevich@wmf2441
+    ssh_keys: []
   dcaro:
     ensure: present
     name: dcaro
@@ -4644,7 +4617,7 @@ users:
     uid: 3720
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKIp5RxtQOU35h+P/B+MgpSarZJnr73c8aIMBGEaZnT9 janstee@wmf2682
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIL3LryfxR8GLhxIqC+rRvd7F5Q1ct1DQ2mYYLePnqZe3AAAABHNzaDo= yubi_primary
     krb: present
   rmurthy:
     ensure: present
@@ -4715,8 +4688,7 @@ users:
     uid: 26748
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDdBF7Hz7C9dQY9aGovFU4f6wq5lnglrRh0AJ1JIj3b9qSr02UJWp4SqG1ApA+095jRwGfQxj09YeiT60tMo5ceNoxT+DVYtE75a4EWBv7TMyrRWArGeN5YlT4rpqmIonUGTnbSIacSZW51mC+gUyVvm32m0LgeI//Ay365atMarI1CYsMK2KiPmZPybUgRtrIaqk6kbvV5Mt/KABMjMResx69JcgABJh7mCleCWrhj2WXmTNfZxVytHbGe5kEMjIpImqcjoxbawBEAlLQQLrR4QRyilrmtn+0cegUqP/gndOriRWbbbsvoqZ0z1EnwLnMj5jyOPIpGLjzrKE33IrwVIH/G+swEyTE09AJWo2Z15Ecr8mi98+KE9GWSzTztvQc1lisdH5C53I+NWhwWp0BN/eauOSwrsn6fYJsLtKYSecRBKtZn3sktQHDjKwcjWFcdmdAF25p7svYl5N19ez7RJmNJ4wjyRPvP5/TUdEGhV8NBodUZ2iA7DE5FPF/lHKIW9PPp78JubrdngudXwmHQ+C+rtynHvm0dpok6ZY5ek1o7WckPrVUOhTFKs4tEK5PIPNcZHSEK/ki5zznzLHvq2LxMDJDNMR+P8g2o7LedL0Qbn/jxI+JFD6Zua37fOsuTwFgMEIykK//9+vTbnZ4hg4eHMd91WzXZcToxwKU6Bw==
+    ssh_keys: []
   ppel:
     ensure: present
     realname: Peter Pelberg
@@ -4752,8 +4724,8 @@ users:
     uid: 29872
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMxm5+ggosgP8vUBpRjwOvwl2d3/lclYkuryLz1hmPrO paragon@lenovo
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIK9VoaViAtKMp1QpNJNtRD8Lv4alZrXKaMEEu4+g9320AAAABHNzaDo= yubi_primary
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAp5LpVDSuUxYfXbEx2Mm77OT+GABOIu3+nNPYDfnzlwAAAABHNzaDo= yubi_nano
     krb: present
   christinedk:
     ensure: absent
@@ -4831,8 +4803,7 @@ users:
     uid: 29132
     gid: 500
     krb: present
-    ssh_keys:
-      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKzA1ewi1fQ84InkuuC1GI9Y86LRTXVWX82rh634abpv cory@chaldea"
+    ssh_keys: []
   il:
     ensure: absent
     realname: Igor L
@@ -4863,7 +4834,6 @@ users:
     gid: 500
     krb: present
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMBW/WxTMs2Av61WpDjnX0rSDxn1aDbvpR6+AwKL63LR akhatun@wmf3775'
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHescnhdoNUFDSyPdvXmXxSy881E+4HkxVBYohPN0xOCAAAABHNzaDo= fido_key_v1
   mmandere:
     ensure: absent
@@ -4909,8 +4879,7 @@ users:
     email: egardner@wikimedia.org
     uid: 20909
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJoWmCHXYuC9R6RitTH0foWVly74G9LneFjt8phVZkmS egardner@wikimedia.org
+    ssh_keys: []
   kaywong:
     ensure: absent
     gid: 500
@@ -4990,7 +4959,7 @@ users:
     uid: 30696
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDJJGt9nfuMyGmJ+5rKqMifH9+qpVHxe3ltaerpfofVk cjming-M4-max
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBjkj9mGoZMUt3o/lcKVidRIxoXLRFA7uUXxeL/QXCqKAAAABHNzaDo= yubiwmf
     krb: present
   jabrams:
     ensure: present
@@ -4998,8 +4967,7 @@ users:
     email: jabrams@wikimedia.org
     uid: 33086
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDJ+js62h6LyDg5S/yttaIIxn7lJzIQl4kSTaNLtALUEtIhS6OpR6lbrUPWJPhZtClqOagotBfwsqgoR7G5CcpNVyD8ekM0exqCk1SOa8yB4FSHWG1pQZ8486KUGIpmdnf32b6Nuhxka3I+uN6fP3lP38PqYl5b4OnpZF4PYFUAIhD/LYw4WG1rf1g/Ab8Emy+tYxnHU3IYZzXQkFxIE6KdFqx1T5SMxNXDAX1nbJ2oV5KOh9XU2CC4DwBZC8SPmIe82D0scS44qZ2xVymFGhu0ZfLlagCrSsvw7IHLKZR+lbsu6G47eqZNi9dTTAfL9s4b0KtFVOSNgB7/kPiRulGXaWffQG9zB67NAF0eYddvR5RrRSNqftutnc95StSjVZkPG8MqqdZ2dxXVieH+7bh+Xs3i/3H0/0+irTv5bJzVLSzDsApfz6gxTH2L1tChgYDrH98el8ACD59QlE/JGoOYwiTHBgc+D5syJKRSi+uttd1tKjN32oFeoMg4hF3RGdGt8E5gs81xnESvZq1lHUw2hRXfrAdFe4JNVGFKVh01jIDppj1L4mblf/StzSh4fvGJouMPi7Wiu3tEWVcWWvzAs9O2FFo6JURc2kSREI7UJMxHmlnWjDVtTNvgTwhMDH8tTDuiuGwLj4gK8AsfpUwHffTZHURQMS7FgSruPycugQ==
+    ssh_keys: []
     krb: present
   toberto:
     ensure: absent
@@ -5021,14 +4989,12 @@ users:
     email: dat.nguyen@wikimedia.de
     uid: 32183
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICnlB6UtmPKPJZOXl/2fkAC88ccb9dn15upi0SsifFg5 dang@C353
+    ssh_keys: []
   jm:
     ensure: present
     gid: 500
     realname: Joseph Mando
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMhRXJiQz3jMGbDfCY5VO8CZJQHMwfq6FQsBGUhHjXTs josephmando@wmf2938
+    ssh_keys: []
     uid: 33218
     email: jmando@wikimedia.org
     krb: present
@@ -5037,7 +5003,7 @@ users:
     gid: 500
     realname: Nathan Forrester
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDdxggtJm+mTopKHAWfpRmj0sN3+Lph1/fulIfYEts7S7xXciz4W2dFCh6BvImpKcG+F82fqrDDMPEupd22pRY+49STXBHXjI81wIgT5+vrexy5VlXUyMYbp+tz35C4JucdpBJUTNKtTnFVxPzxxr4+JAzF1col1orJiWn9pQjeUFyBckDHRzSjx3XVxO5yj0riWW5jb8p20f6y7E+0CkHt4GUeqIF20QFLJdUmZxOWy19v3SMbGL+S8yln245/wjudOdCnoG1Somi/2mvKgRPqx7ia720X8BWd//5i44fryN/N2OoeF6azuUpBmLX+D8Ho/VLKuSvtjwyZu7ddZKO3ADpPuUly68nM6wR83mRTkWskvnBC3MUnViyYDj3H0ky3BA6FwxP5caE2ArPD1qeq4AL6irHkKObj5tUjx5y4xHlHEVawAcyZ3yyAXhGCsvmxzaV36tqf+HC0ljc6cSiUCSJQCWwAHHEkB3oxtakgR8m6H6eXrauoJuSZpyqwAHwVXJM921tcTo7AGoWyWFb+8DHY4bGnLAqh9O7cJPbEOScHctelFsl7qLUpMPj+duUgLEdV8Pfm1wR6cYe2FfuM1lgNK6EBmsPAb++duiaKj/s6kSGKsN5lmA/hD0EBvTM8XzLYgTKjib3Yntan+NlLNNqIOz8mScI/YPx8q8SMbw== .
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJeOv+wXU8gt6hg9QcS5jY9Yj8sO2+nF9neCCodvi3hPAAAABHNzaDo= yubikey
     uid: 33650
     comment: Trust and Safety
     email: nforrester@wikimedia.org
@@ -5046,8 +5012,7 @@ users:
     ensure: present
     gid: 500
     realname: Kate Levan
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDsriWHRqsnwYuPFQvTiXHa1KNwrFYvRRnq1QQpEkpdmCxBbq+EQTKL4S9oTi8XjjCyDVt1lwswPQUTe2iBgMWrmGL3Ez+b9G1RY4MWWTw1IWP0ExSsOEQDZK8hzYbKA82eNpfW7N+jY8qv3WyPuVG6q4gbbc7LoRDZ3VRWBC6hkQlfVTMDVDiEE4Sl1VjDpbtJfxRSBrVcx5BK4ZLH1otYJxaP6DAWOzYrgTdA5+2naxiiTH9e7HEZy5JmlwW7OcJUU2M2doJth035ElEWQ4malB6zxALH6vnGWZTgpwQpGpZUPBlcuN2u/abRt/YzDsYkdH71D4DgcrruHulhD8T3VydLFujK6/8juvjVhyyxqE9SYZdoy95A8Qtvixy7jiSzbYpvxxGunQPbRdt2t9uvmisozvx80zN8MWucQk9ycamJnuHDbkaiZkistwh+Kr/2TPAmNaBEzKFC9Pe20NYl4+8rS/SwsfmH6Ce7ylBtGo9+5PZoc3Oarj79PKO+nCu2+obUIaRndVYbSStfsUjcLQ+VpTEEGwFJz4Q9fZBqS8qQ5PpGmXrq1coeMuzhHYIFY5dJeFzSEY1Pse+GLnR8RdBuofK0UioW+Rp0o3DJmBuasOf0YDI0+xvoOVXumIyZhfQnJFv4G1TWYkDdHpovXl4aZ9g9RlVfTbHw/uu4ew== klevan
+    ssh_keys: []
     uid: 33653
     comment: Trust and Safety
     email: klevan@wikimedia.org
@@ -5057,7 +5022,7 @@ users:
     gid: 500
     realname: Chmielko Maslak
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDRJxqMSX8mBEXwkSfmPligqsfmilDYiip+D4V3+b+sP+Kw2i0+Ti+CQzRxiw8k5wREXoRafMJw302m2/7bvZGcgy5WCG08btYO8OGoINYXbOphTZGmSiHMAjbM9pMfj4A1keJ01qoImQl6keoH37bhXaFbTv9Yi0Voq0ZeipsrtsW+D7DXiilzC43PyVAEouLN7wjVIzcXR9IYSQUlfbIbwOiVu7T4tsTRyDh2Q2g0/phMLoYeTRE6DqdI21XWcqHr1RGjQp+D1q0F59gWwc6/z+aR5Tfasujrd4RRbA01sYu8H4ATPCZUkjIVm+bgBARsFyBoUyUXcjTL9jdjmVT9mMvQz+mDzoFXSdBlbbLN6d/K0QwWw0l5E3iTo7Jcsr1/P1TfBoKT829p9/HhZiW/MlRk9TB6hezSXgwS2X9otUDXKDEOn9v6eJqwUI2cL0KA3NSw0bycDbLYc+n6jv/ogQZyID60va8RRE8qi6MixHZYbW0RMGpN7LwmVuXXan/GHl7gT0DMLXBIM8i5+PVxr4H4UnzF5MwuT3EMO8UB6x42TlHeg5nqzURp2AK+SbsySWob58O2p3VArTbf+rNeQoWG1dFstB5hT9lHNibHVFgcIQAhyHhagiHqaO9nhkdatAU5NoxBfnP6s8qmO4M9+9uEeb9T8ChE2jE7p2BATQ== .
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIN0SENsJoHVUbhv2dEKfb0TT+HpckBP8h0hjz23mN8kMAAAABHNzaDo= yubikey
     uid: 33648
     comment: Trust and Safety
     email: cmaslak@wikimedia.org
@@ -5073,8 +5038,7 @@ users:
     ensure: present
     gid: 500
     realname: Michael Raish
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOU1XSmIK51sFOSDgWLTcJDjtfqb5nYfTCnTGrdmjt9c mraish@wikimedia.org
+    ssh_keys: []
     uid: 30902
     email: mraish@wikimedia.org
     krb: present
@@ -5091,8 +5055,7 @@ users:
     realname: Sai Suman Cherukuwada
     email: scherukuwada@wikimedia.org
     uid: 34007
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEQxRR4Wt7HJsEYRiWrHGwBPK4L8xbFC6IDy4dOPFahk
+    ssh_keys: []
   swak:
     ensure: absent
     gid: 500
@@ -5144,6 +5107,7 @@ users:
     krb: present
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILlrub1xqOL5x2VMPprKuSLeOm9tjiEFqhZQNW/6YXHTAAAABHNzaDo= yubic-long
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINMNMQ+SqKPIKcOJGIUOM6GgnVOZlwWZYn82CZVrgu/PAAAABHNzaDo= yubic-nano
   hshaikh:
     ensure: present
     realname: Haroon Shaikh
@@ -5151,16 +5115,14 @@ users:
     uid: 41932
     email: hshaikh@wikimedia.org
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII36+d2cbZCDz92VnEHh6JmciuNe8D2bvd3FnhuO14zm haroonshaikh@wmf3024
+    ssh_keys: []
   ptiwary:
     ensure: present
     realname: Prabhat Tiwary
     gid: 500
     uid: 41933
     email: ptiwary@wikimedia.org
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGPg+TlpaWrxIYNnT016BqZm/kBUhup9nOUfkdmdz/tQ ptiwary wmf production key
+    ssh_keys: []
     krb: present
   mnz:
     ensure: absent
@@ -5243,8 +5205,7 @@ users:
     ensure: present
     gid: 500
     realname: Rosalie Perside
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFhtzgtkM7gSFryQSznJ3HF68JJrf25Mdt7K/GOSB3bI pero@C303
+    ssh_keys: []
     uid: 21251
     email: perside.rosalie@wikimedia.de
   tillmletzko-wmde:
@@ -5269,7 +5230,6 @@ users:
     uid: 35749
     gid: 500
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQD3MDrcsdZnKKsWTXJ8rU4wa3AZnkb8ngd0eyAkt0u9q4Uvs7xhIlnEawD59Vf0GBtRSs384Zyms4beV/W5R4kVfE2xelZITbwYggFpz1xAHu1mwz9Kw1oUad+G/GFkTgxy4kGbHDkjASzM6fCLxBlhq3aviLh7VhANHtjIBHOVL3c1h5/4cD0/faZxrR3ZmuHKf6BmjBxFLPz8XrKgvlsZ7B6V25GiuQqDBt/AA43ei9pX0I4Pu3dggZGkEP3YzE/zoAd+VjhTStHOHI3LTC+GiaxkrHOHxhnOCFHP84PkS0Di81V6Ug47bTquSZQxJ/NiHefZrz2PLTAtxlIUJeAm2CA5XrK0ZH/qvLXTEaxR05nN9RLO3EdKl8AZPXYO89TLhC9NB8CL54MV/FjZWbLWi8vO1b46qWXnzSeJ7EkHHuFFHg+8dx+4KBCQ6R3kmCxanqX2NgrRoBhyswEUtBBmSt7+4TRwwXi7FUmWvRGl+Km5gZW463MQkwncVB6JVMZxzwRyphZhp3vF6iHCK9+i2T9D++fFquDyK1dAHv06JY4GIKs9OcBFPdL5gvnFkWL0WKM2mHnczHrElKEdEx8g2qqJMhm6QyBNK2RfTWMuxlwYanZ1cnL6XCizHr8Pk3hFkYuueA5mZHhdHz6ooCd4cxBJFPukfNa8ToGm2F9Ipw== mmartorana@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIE2X3OGZ8IA+104kWilqxEqy43OFRLVRNndq9hLbIVjPAAAABHNzaDo= yubikey-usb-c
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJ1oXe/wAxkWAouuuGYu7GVo43askJFeuLmi6UfSJusQAAAABHNzaDo= yubikey-usb-a
   dbad2021:
@@ -5384,7 +5344,6 @@ users:
     realname: Tanja Anđić
     email: tandic@wikimedia.org
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJm0oOnGgg1SsbjZtELh5aR97Y4fE2E/qtaK2lRcGCMV tandic@wmf3526
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFlF7aF1l3eP046CgDyTWEIctkUSSDyQaVM2wfbToLunAAAABHNzaDo= yubi_primary
     krb: present
   dannyh:
@@ -5399,8 +5358,7 @@ users:
     uid: 30831
     gid: 500
     email: bwang@wikimedia.org
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDGtXuZDl5axMRtOYQE0LKb68neuEObpZpqrfatTFgo3RZ9cTrxHKhtDMF7GzdtcWA2tJUAduP35R8R5GhAR1lkv5KjfDqjG5l8YczhTVMYSwXuWt0J4MiPP7pEaG7OFGSOq/t2+5Y8fwbGJVK/j6sgZdlR/ncPM6d/nWO0C8RTtX1srK3WfYNprPRY+9ueWJ0/woTL4nxqkFkGvFSSYzyN0StlReBZci4TYe3LoAnkA1TJIztl8h818sIOg/J9ZIbTnWVo1iJowyRVvDy8sndQq0h8aGuK5MfWvitSDVNzrvgTdnHsxrdJObzg/+IjcnBtdMVSr4Lz1Ur97mvFEJ5NkoYhT2tf5vvYnHfKv9D0dxR0k9K7tG5dYiHpIB33JZpQ+i+s5rqfKs+AxxLTAXsdZvXUQhkv1v1RGahfhuPmCDa37fYhNX/ot/P0G0lusw5wWdAfBn09pMvPkAxRy77+76iiWth1uMCRA8wKXpV9bkCuzQQMd5o+1gfFeNwcf6HNkUkMG5/7s1RHnpfegHeGK0yCC6vlDgjQ8Lg1yInuDLcGTknGRQp5sIPOanyrQdo9hOWN3p37niFvovLpiXTzrA4y2ezW9qZFW7YqajL9EsbltG+iKf+egarMG4unnVxZz/fh+8ExcRBFcAm1cpBTUsEyCdfFDR1ws8CQzLjL3w== bernardwang@wmf2866
+    ssh_keys: []
   auglnkv:
     ensure: absent
     uid: 37151
@@ -5569,8 +5527,7 @@ users:
     email: tsevener@wikimedia.org
     uid: 21065
     gid: 500
-    ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAkjnbs4HB51M6dc1RvfKTNQuKcz19u023Pmo0XfX8L7 tonisevener@wmf3283'
+    ssh_keys: []
   bscarone:
     ensure: absent
     realname: Bruno Scarone
@@ -5592,7 +5549,7 @@ users:
     uid: 39446
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJm5/TPBrE72w+0hfHp5W/HPPdKhJL43UQ/+nVFsJJ81 xcollazo@wikimedia.org
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICtPeArvafC4O15KkmSb4C1x/EusfCKubFtZMN/XTTqmAAAABHNzaDo= xcollazo_yubikey_wmf
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIF37iKupzLnS8n5Lbjryh+JaW2Zimpfpbaf3/ubcf+/3AAAABHNzaDo= xcollazo_yubikey_personal
     krb: present
   ricby:
@@ -5609,8 +5566,7 @@ users:
     gid: 500
     expiry_date: "2026-12-31"
     expiry_contact: bgerdemann@wikimedia.org
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdz7yeGq3MZf/MYLZBTB/b/skfmaaunWLSf16vL8Zmz dan@wmf-cluster
+    ssh_keys: []
   bgwiki:
     ensure: present
     realname: Bethany Gerdemann
@@ -5618,8 +5574,7 @@ users:
     uid: 21764
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJsjWB2dshlaxCaUyAqSpLXdUQLvadC0xeFH06ZO4llL
+    ssh_keys: []
   fnegri:
     ensure: present
     realname: Francesco Negri
@@ -5643,6 +5598,7 @@ users:
     gid: 500
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIK/YeywCih+MvJ+kwhqId7usYP6YgNtPVG8WRDsQy85kAAAABHNzaDo= wmcs-yubikey-raymond-m2
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDjhaFat4AxD0PUr10pJ8xVlDGn/nrrBKLTGjeB8YLHJAAAABHNzaDo= wmcs-yubikey-spare-raymond-m2
   alinebruenger:
     ensure: present
     realname: Aline Bruenger
@@ -5650,8 +5606,7 @@ users:
     uid: 39897
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHbQGL1igCVJX2DHnV2KZIfVstXXNAD9bTR2SAN6KzRc aline.bruenger@wikimedia.de
+    ssh_keys: []
   sgrabarczuk:
     ensure: present
     realname: Szymon Grabarczuk
@@ -5695,7 +5650,8 @@ users:
     gid: 500
     krb: present
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFCyl+eu4X9cI/XT6nCSvud+X6LJyVV7Rcr1g4MnP2xf trokhymovych.mykola@gmail.com'
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIOEl4tBfjj0Q43fIBEOBHY8K/NI04+W0wN6ac6Fvi2uRAAAABHNzaDo= yubi_primary
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIIYP5vYxzWyzqCZh+Gr5xND4cNNFv603dw7CKJva0yStAAAABHNzaDo= yubi_spare
     expiry_date: "2027-06-30"
     expiry_contact: mredi@wikimedia.org
   siko:
@@ -5705,8 +5661,7 @@ users:
     uid: 40604
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINLpdkL1vgV1PzQQUPHrY6LpkhqTuZ4nhK+dm9pAg0Eg siko@C399
+    ssh_keys: []
   wubwubwub:
     ensure: present
     realname: Amanda Bittaker
@@ -5720,7 +5675,7 @@ users:
     email: pfischer@wikimedia.org
     uid: 41223
     gid: 500
-    ssh_keys: [ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFjit1wuGOgmJNp2JMHRcy6LyfJWXwjacns04JXyXyLA pfischer production]
+    ssh_keys: []
   ttaylor:
     ensure: present
     realname: Tajh Taylor
@@ -5783,6 +5738,7 @@ users:
     gid: 500
     ssh_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINp+37QZ5TDaWV5QXXmCf0VPECZ4F7EOe40SMMtgZxuSAAAABHNzaDo= yubi_primary
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICAkHGr3Rqsinc43qQUdXXptsZITRyyIF0I57HVcv+erAAAABHNzaDo= yubi_spare
   ilooremeta:
     ensure: absent
     krb: absent
@@ -5839,8 +5795,7 @@ users:
     email: wfan@wikimedia.org
     uid: 37145
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICf71X/hBMDxo3qA5zUpuD4SF+MWMlHIFCP65wie376Z wiki
+    ssh_keys: []
   xihua:
     ensure: absent
     realname: Hua Xi
@@ -5875,7 +5830,7 @@ users:
     uid: 42729
     gid: 500
     ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC8RA5WEBD39qRNv6/910me3BfWfMTxvTq52IA8mq3EkFqX9bYgxtNQngbAg9QvIj2tyP6/WyRRn578limzjDcD7m2oquRKi4prSCZdZAdxd8Sgs/0OaTV54FJ7MFjABoD/wAOjXsE7MRnSf2JY/NCjAsnFbWRXgz+aKGhjF99oPxNegv6orxFng46rz3gq3I9yW334VmQgYRG8PhkMW86W8YO+XmR4DV3/BxcVy8/S3RnJybspj4otjjfPK1NGz7gRabdNhKNFTKUDL0Bmlno9VTn561gRcxSEZ82ZAysf5jtH7oM65v4Wws1Jnx5dAl0PZS7VOwa6Nj/z/sk8Yuwb wmf-production-12-05-2022
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIEuNWKXoQgpERCqF44DhM2pcsqBlIyneBhv9MUZXm68yAAAABHNzaDo= yubiPrime
   jebe:
     ensure: absent
     realname: Jennifer Ebe
@@ -5889,8 +5844,7 @@ users:
     email: oliver.shotton@wikimedia.de
     uid: 35963
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINuFg5jOB9ORSV/yG2rq+ZY/q7HNKGK7vJx2Bz0hB4Wh oliver.shotton@wikimedia.de
+    ssh_keys: []
     krb: present
   muja:
     ensure: absent
@@ -5910,8 +5864,7 @@ users:
     email: atripathi@wikimedia.org
     uid: 42530
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM/UXerh39d7MLuBg/tSVk/W3FbqxIbSl5VE03IvahKI atripathi@wikimedia.org
+    ssh_keys: []
     krb: present
   nfraison:
     ensure: absent
@@ -5938,7 +5891,6 @@ users:
     name: aranyap
     realname: Aranya Prum
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOXdWYmddta1VReNU34UtJWq1zP+kkJ9pP9fLrYE+vAz aprum@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIIk/2bICCtJx1vCapmcc6J7vzJv3xLKXWnGKzX2qcDOJAAAABHNzaDo= primary
     uid: 43621
     email: aprum@wikimedia.org
@@ -5957,16 +5909,14 @@ users:
     uid: 35429
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM1Qf6popZxXwLuBlDJfIeBlAHJDl2Y1hqUKV1VoU1IP dmartin@wikimedia.org
+    ssh_keys: []
   ksarabia:
     ensure: present
     realname: Kimberly Sarabia
     email: ksarabia@wikimedia.org
     uid: 43160
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJTFZ4c6AYiyWAdkZtPWQmrv+RKJxX0ki9ELSri415qL ksarabia@wmf3281
+    ssh_keys: []
   kamila:
     ensure: present
     realname: Kamila Součková
@@ -6036,8 +5986,7 @@ users:
     email: hasan.akguen@wikimedia.de
     uid: 41336
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINotvxyY6suyJrtLkYJxLVt1AuRmMchAutAnwTAU5cJ+ haak@C341
+    ssh_keys: []
   erayfield:
     ensure: absent
     realname: Ellen Rayfield
@@ -6056,8 +6005,7 @@ users:
     email: sgupta@wikimedia.org
     uid: 41194
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINsJtxy4d6MLxnenfKeQXDlteYjhm+wRGKKYQpP4GZLj
+    ssh_keys: []
     krb: present
   fabfur:
     ensure: present
@@ -6076,8 +6024,7 @@ users:
     email: ggalarzaheredero@wikimedia.org
     uid: 28325
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG+gpsvUfDGDcdWnSuKxPPwZflAsuftXM25lb4TRDtfL ggalarzaheredero@wikimedia.org
+    ssh_keys: []
   cec:
     ensure: absent
     realname: Carrie Coxwell
@@ -6104,8 +6051,7 @@ users:
     email: adee.ritman@wikimedia.de
     uid: 44245
     gid: 500
-    ssh_keys:
-      - 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCmVc8Y223An0SXqBfCHgahdqd4OWfFqKYgtkjmbOAjo2x80gLIH1NWqAiNus0WphTQ7Vca6gt5duFFlFRg3Cc9ntFtYBaHbkxr4Z0CFh47OTsb8SKThy9teqqYKgCo0x0Fzmvqf/18tyJnXnmeBqZCyOvQHUqlNk07HKx9z3+Gzm8oRYk2rCHcT/DYEly8cYojwX3QKEY7joia5jXIbMIWQM80eCQBTnjwE/OYVF3B1UpwJwZIC1AAYgwBZwVhq4QEPhp0tblF0R6FM2r6QjRPm7vvbOixFXOMkatwH+SgL5CCxL8C0CC2X8QkI3jBVCOeNHPIBuPnJkDj7K3466/gib8CPbhnn7IlI/m9VgfqUG3yqxfMZ08Vxvz/K62s7lTmhWNflAi5pF8za1LB71camB6AyTbaoUj+lzugGLWiwU5rnkqXtwAcu4674L+Z19kE/lbc/DW4ziRSiP7SRBX0arWcquiLhGcM78YZEd0ZMWwW6P5/TVsneyQ0zmXXUG0= adee.ritman@wikimedia.de'
+    ssh_keys: []
   darthmon:
     ensure: present
     realname: Monica Pinedo
@@ -6125,8 +6071,7 @@ users:
     email: kara.payne@wikimedia.de
     uid: 32212
     gid: 500
-    ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN2rcD7HPKDRY5qREx2jQ7ls4McLYYCEiWS94r/GeF70 kapa@C363'
+    ssh_keys: []
   osefu:
     ensure: present
     realname: Omari Sefu
@@ -6135,7 +6080,7 @@ users:
     gid: 500
     krb: present
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP3p3IF96m0/MLPgxWxgEbo6QyGZEMc8fj6bn3H8lag6'
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAID99UPDKwqExnVt3ubIHkHEEHidmzEQWuzG9ix1aGlM2AAAABHNzaDo= yubi_primary
   rickijay:
     ensure: present
     realname: Ricki Jay
@@ -6143,8 +6088,7 @@ users:
     uid: 44914
     gid: 500
     krb: present
-    ssh_keys:
-      - 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDZMvLWML3HYfq2Tc1TvfUFInGtmN8DS01pcdYDetuiCklmTUFuRwYfeIhevlpwFKxauefEDs04YH/i0aupTfrGfORRtS/qLhn8lSQY3z73c/XlMOYwozfHeojc5eBUhEQXSPMbhm5cCZyBjubj933HFwA1FSA2gMju4m53ehQPJEH5U8CG2br4iSNcRDNn+YmLvXcmXGl8ehw0dSVyFJwaakbbP+Xux2c0mQnmjafBWoxEz8ExyIC/8EgZqRIMcPJYswobp73h+eI2A58MClPQnuJz7n4p0NxzUFJW88dfwLjk5d1o7prCisp2NpI7CKhwsd409zTbWGsqSMcqW4vLP1ZWltJISOSUrxU1byrJJW5u5Z3sWuOtOjjAU6ZBFxjEuK/LtPeLMa813CpKfMEwVHV+6/0u7ymsGFN+7eoOOT7CGwe/Fjhym9zyUqkNtFKPo2I/Ib6HDOpYsAjuNupND7+7L7D3XzWWTduvTlWJo3vJ8F6pJGYZqFyaT4Q1GTk= ricki.jay@wikimedia.de'
+    ssh_keys: []
   mabualruz:
     ensure: absent
     realname: Moh'd Abualruz
@@ -6167,7 +6111,7 @@ users:
     uid: 44998
     gid: 500
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKek6E2VVl5ZvPgoP/w7HHmKJl/7Xbaibz8iZRzGWWty'
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIKgsYVPjtqf7+mNACeT7tvSyfWD5plWHFkcq01XU4rHwAAAABHNzaDo= Yubi1
   acooper:
     ensure: absent
     uid: 43904
@@ -6180,15 +6124,15 @@ users:
     uid: 45162
     gid: 500
     krb: present
-    ssh_keys:
-      - 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDMPHBC2pHhz+O20hwTYOU/fnSWTIKS0V5o6Pg8ZU3boAX3OC8yUNE/xJXAa2G1kp3hWYNTBYHUDd73dr4lbUgTTPc4axRejfj6b80JSGulHd+JBzvu2AhjNZO8DiEvMbjVlOJh9L6dtFknZ6KWEDM8I2WQIljCmSD4VZApRZOOwoSo1ZzjBGKzfrqbeFBtXohO3JVi8s6ieBxYWrk6ImCGO2ti1LDjs97fPUd72CTlOc8EBQeSH5kvpqtPDOJk8OLeKd+oG5NIW06M7W3vUOGNi72X8y4sfMMXXlukzLup829Vl7PBbfjSvFI7cDhrWIcZXZCSRZAjglmm43pK7VGIAVCgcP8PI3JlQV88KzZ7NPPukN+Vi1FWiNTIPxMCGOcYg7uAZNnsFQwIKLrzHbw88Eo1579bt6kh/x9X2ffpTb5a31ezv3lsdu/g67e5PqGa2bde7oKyesIkMWW62N6tCAmXSpgrhAieQWkAavYP0ww6Csawl27ctzJrJjyTmNKJb0o+JPxvg8PNW0VuM0llj5vy3Mm42Y4OojCcglZonNPO1UERRck+Rs5YhG0kS8rL7R0G5jckYHqzXIZTDrVmMHQDtECvz4OBIpqUrtGjVtESS2FgnwX61EF4/dLKdXvHFExKfyOfQxFKePTDQDtLJdl429p9GzLZ9Y2ltgIoLw== ahoelzl@wikimedia.org'
+    ssh_keys: []
   nathillard:
     ensure: present
     realname: Nat Hillard
     email: nhillard@wikimedia.org
     uid: 19179
     gid: 500
-    ssh_keys: []  # Added with no SSH access, for membership in analytics-privatedata-users.
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIBvPQQoT7KE5SCRz1EgHRjOZM7QJKzNLevRu549D/cm/AAAABHNzaDo= nathillard-ubikey-token
   amyt:
     ensure: present
     realname: Amy Tsay
@@ -6227,13 +6171,12 @@ users:
     gid: 500
     ssh_keys: []  # Added with no SSH access, for membership in analytics-privatedata-users.
   anakanishi:
-    ensure: present
+    ensure: absent
     realname: Aki Nakanishi
     email: anakanishi@wikimedia.org
     uid: 45720
     gid: 500
-    ssh_keys:
-      - 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC4zw34NTTT9pZBUL0m+kjk2PkPqtLrVGFsun7e3Bl8QAvq9Z6KU2keYfF/RjR/yOjSQhkgEwGkVyvzh7zlKiKDq9BpvIqNANcCHHi+C0ZZmuwHYmrLV+9aUMHtaVvYCCcu2flCPhIq3sHevRaUn4Xux8hbcrgq4G7gZ0Ko2keVlAy2lkZYmAwmyNN+rTnHBY3L7nbBWQ7kfAnNysP7oBq0vrcdSqufQebj1ArDUPnKduNCpYhIiH2BNpl9O+NkogGt9iM7UTRT5z/zaDOaiqQVl44Rw6MWDigM5+fhofBTeHh9kPIP23OSAqgV2CuQn4X743ep6JdKkhAPkZ4Kk4uq+eMskZhXpE0caqn1QYaUgqGdSIj55NEANFV/ks2OBtL/BondRYcawJN/zQeRY5QCK2efQayfsK3uFuqo2Sdma2ouWOkv3jWb9V8OmLBnjIOI3kTlhgkfXLVWsp9+CDMC83Z67IgNtj6RWHw9CF3aKXq8Y4oxFRakYbmBX6XKi7Mr8ipnbHCT4MCsJ7Ury/oUG/Dj5mfoeWnPmX01LTUigTvl4z8T6zSz9eAnE19hmWFRRMDdjWsjmYk3Xzcxy/ZXR5+aDrS20Ert4DzITaMB2py33VmEk3PtnGQGKiu8hrYtA0h3MxuUBuZHNrWTElsrluRnjaQhqAo1px/GEQZ7Vw== anakanishi@wmf2997'
+    ssh_keys: []  # shell access no longer needed per T442756
   sandeeps:
     ensure: absent
     realname: Sandeep Singh
@@ -6246,8 +6189,7 @@ users:
     email: rkhan@wikimedia.org
     uid: 45721
     gid: 500
-    ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBjIZkSdeLazqXirTQHxSNyZa0EBa5Fb/G0qjrSb85SN riddy@edelgard'
+    ssh_keys: []
   dreamyjazz:
     ensure: present
     realname: William Brown
@@ -6278,7 +6220,7 @@ users:
     uid: 45917
     gid: 500
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIsd4Zgq408Qz1f88Kdn7sV3iYn4yCzRMzliiL7f94my'
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIG6JX/36V1dH93lOzZv64S7VMejolbfW8STy+Gi3SR8UAAAABHNzaDo= yubi_primary
     krb: present
   amastilovic:
     ensure: present
@@ -6343,8 +6285,7 @@ users:
     email: gmikesell-ctr@wikimedia.org
     uid: 42733
     gid: 500
-    ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOnm+TGg4lLdOeDMaeB+X8Gtkjn84OJvzX4FRkjTUvnm gmikesell-ctr@wikimedia.org'
+    ssh_keys: []
     krb: present
     expiry_date: "2027-06-30"
     expiry_contact: lferreira@wikimedia.org
@@ -6355,7 +6296,8 @@ users:
     uid: 45587
     gid: 500
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILPzNLzxzF0+Sjy80bIrbKyCyoDqcEB95X9z0fWh3F7x toyofuku@wmf3417'
+      - sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBLOw8kg7I0TjTL1+/xGruvBRdOasIiiYcVw53h6JX24nVuDCDLcd2pjs/CyHdkgKyY4xRkabxfGGNnrqfnundzAAAAAEc3NoOg== yubi_4_nano_primary
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIE0Gbf0tJ+5tz6WcX2OnoAYZXqcfHDFxrinzTK8fGnMLAAAABHNzaDo= yubi_5_secondary
   jsn:
     ensure: present
     realname: Jason Sherman
@@ -6378,8 +6320,7 @@ users:
     email: yliou@wikimedia.org
     uid: 35756
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDHv0OBzB/Md0WJ/7l9MB3G44yy0ReWnOREm48PnUXCR yu-mingliou@wmf3034
+    ssh_keys: []
     krb: present
   ceec:
     ensure: present
@@ -6387,8 +6328,7 @@ users:
     email: cstone@wikimedia.org
     uid: 20611
     gid: 500
-    ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB5p15G/QYTPNw+VhcJOK6GospIZ4fO/sCyUU2AQpPjU cc@shiny'
+    ssh_keys: []
   derenrich:
     ensure: present
     realname: Daniel Erenrich
@@ -6396,7 +6336,8 @@ users:
     uid: 46587
     gid: 500
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF66vmTGSCShUC1HkopdFG8dtfPFOJQz+P6PVRypvDqV derenrich@wmf3489'
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIA19e1odKW0/sH0lQT+LksMZtsgnP7V11rwtuNBKHIO5AAAABHNzaDo= tiny-c
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMW+NEhX4M/s9gAfsMkRgamXf2wTOnoLF+eDrOcS6rhPAAAABHNzaDo= wide-c
     krb: present
   sperry-wmf:
     ensure: present
@@ -6412,8 +6353,7 @@ users:
     email: mareike.heuer@wikimedia.de
     uid: 44484
     gid: 500
-    ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHItdDrEyoB+LxAcKWQHfLRiqyzPHnOMKiBkaak5VBMP mareike.heuer@wmde-102987'
+    ssh_keys: []
   hnordeen:
     ensure: present
     realname: Haley Nordeen
@@ -6459,7 +6399,7 @@ users:
     uid: 47056
     gid: 500
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBiD9svJWVmi4Irs402yAnNxaMrF/R1QRHt6tY5LjrKz daphne@wmf3518'
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIOYqhgHfR/ySDdHylIMwefxQI8n/3+9WgI+t0jS2Y3rZAAAABHNzaDo= yubikey_for_wmf_prod_daphnesmit
   cwylo:
     ensure: present
     realname: Claudia Lo
@@ -6541,8 +6481,7 @@ users:
     uid: 40557
     realname: Cyndy Simiyu
     email: csimiyu@wikimedia.org
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM3Tex6HM+R0rT7rHFpM78bSS05YbrEC1Cg+/dOG59IF csimiyu@wikimedia.org
+    ssh_keys: []
     krb: present
   zoe:
     ensure: absent
@@ -6566,7 +6505,7 @@ users:
     email: kadeemkhan@wikimedia.org
     krb: present
     ssh_keys:
-      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEFkrUgMVVji39VP3BbWWZAP5/w2HJmfK5oKUfK21Ozj wmf3032@WMF3032s-MBP'
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIF8VbnvFszgb1pHFiq6PLRmuEs0MIJEmegsuhMjTIPE0AAAABHNzaDo= kk_primary_key
   jly:
     ensure: absent
     gid: 500
@@ -6580,8 +6519,7 @@ users:
     uid: 47922
     realname: Suzanne Wood
     email: suzanne.wood@wikimedia.de
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCkX6IhK8zoFeF6vfRhyVVsVcH96roTN2OPiudgUdKt0zLSJvbU//0z5XU1jwodPSbd3T8e0gOp0iM5E63Bb9Ym1Eupn35QYvwKBP8/YGMqCNGXwuAwezEyJuV87SkaBfArUqfK9kRfmXvvKcLUK1sLBOW10zNdlMnimzui2pqw4nut5QJvljcy398dkGbgVoDOiSqhk8aACsPDzKhHFaac/9XvqqBwNBeWM5NrC644cmJkAvPUrfFHRH1mJD4oGXwc1NvD7hNrXmF5uSkF1rM5yrTAcfxsdxF7tF5PooUxU7qGSu6x6wJmLDcl282yseUBNM4c7MQk+wakQGWDuUwlHJe6jYgRkzJs1HfRidTCH4CN463YSYBeLtCHs8hwjB8TEcV9Fu2VvIEcs+DXfUQ2FIfvyx9Cj/4lYW0LG/l/XqnAIBLo/l7B6eJW1kWlcBrP308v2ynEQP7lSi8ZeMLooI8w1MUElDTMR63rSx4u7DPfFAv99SXb3QiWqji2vXuqfAdILnS86KmXh7mhNRUEYP4u9rl3sPxxJY2m+hQarblOgkAe5XL032vttFYXPoh72vKzDTPoK0ZDaFk6sJQ5mnbcGmmG/zJGqt0GiCdw11m5vb9P7qESLAuMlNsaLLc5jJKRCNdU+hBHK3rYtD/e87l7whVVr0WgwLb+Ef0k4w== cardno:20_557_051
+    ssh_keys: []
   ammarpad:
     ensure: present
     gid: 500
@@ -6589,8 +6527,7 @@ users:
     realname: Ammar Abdulhamid
     email: ammarpad@yahoo.com
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEUsjsFllP6LCfrNJ2dWH+Mpb0xtCMhMpXJrgzqc+d7Q ammarpad@wmf_prod
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDW3Iwwnw0bAw8MzSCT1dFsqgfH7sApXVmZ/ItxdKzDq ammarpad@wmf_m4
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICpOFavhN6CRos1THTH4hhZ8hMZVPPV2RLUO5Q0WAojQAAAABHNzaDo= yubikey
   fceratto:
     ensure: present
     gid: 500
@@ -6608,7 +6545,6 @@ users:
     uid: 48310
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK/VTec0mSJN6slnNsIVI7Z4j79Wti5TxAMXr5iqqWz4 george@mac.home
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFddtSBPL7dF5EQJ7AfbnkV80iGefR5J2LixqS9GYb3BAAAABHNzaDo= gktokenyubikey
     krb: present
   melos:
@@ -6618,7 +6554,7 @@ users:
     uid: 3390
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMJOqAV3Mi5jkhn1PBT7Eih/MrlD3D0zLS2tMC/tFyd8 melos stewm
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIA4/by26jkHcPWQSkK5VNZD5nWWuFzJwh9y75YaNxTm4AAAABHNzaDo= yubikeywikiserv
   ep1c:
     ensure: present
     realname: EP1C
@@ -6626,7 +6562,6 @@ users:
     uid: 46200
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICA7MPnkrIUcaVBhtaOH6beJjFq9n6iTo3OPODGg1Lmk
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGviBYVIluVawPyvuzYXwkGBVLdzi3GgY/uUOmEhZJi7AAAABHNzaDo= epicyubikey
   harroyo-wmf:
     ensure: absent
@@ -6647,8 +6582,7 @@ users:
     email: hcoplin@wikimedia.org
     uid: 47474
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMwgD+PdgKHIaAMsln0PzH9G/43cbgzcXILzzAUBrWFF hcoplin@wmf3552
+    ssh_keys: []
     krb: present
   wrai:
     ensure: present
@@ -6657,7 +6591,7 @@ users:
     uid: 47706
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIb2cTHSPFutTXSU82ZwG861RUcJ++TPDb+S4Se6OpHN
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAw7U3UExQ5VsPfaq/ZjFZ+AksySuaEmiZDNJngnOlluAAAABHNzaDo= defense_yubi
   benbuchenau:
     ensure: present
     realname: Ben Buchenau
@@ -6665,7 +6599,7 @@ users:
     uid: 48678
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPQjaDWJMKcyaX9lVpEZM2l4DfU1ZEMoEwtGYWPqE3Qo
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFXY+pkVGL6SUi3uaSDLgxKYqF9YDRyQJmc2HC6V+5a4AAAABHNzaDo= yubi_primary
     krb: present
   dsantamaria:
     ensure: present
@@ -6681,8 +6615,7 @@ users:
     email: cpetrillo@wikimedia.org
     uid: 45466
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC0Kxa5UOVXHgNBcJCNtcXvH0lc/gvN2/uk2L7CyMs4DUjc6Q1OyNoLt76tlqTHy3Vmr/OaqqIP542X2uYs+VNAqVXala2keFBA2JyQrYhZinQvAPDiTqJyciM7iZvg41bbv1gft02HCVplcSR0KIGWGwRbubkrpTekIUgmWpX6c8xygrfY8wTgPJpOsGc03yOIfzAdiji4JqPjKrE9yrgHsxpx903lx8FfMDoFO7zh2IQbEDyTzS5pOVijtJKObRm7EUqkrv/p1wl1C4u0amDAt6pBvB0jSWVLpY10yV/+i29+l+3Te63LbWYqhnev1o439V3PcbfToZlbV/pZ/9cx/c/iHyyGIo2uSHdpN53STRmJnaCCtnSvqg7htFr8vpO9dUxIVPdHgi3j/dztikPTAoTscOCW7ViGHnbBNtphe5JlScq31qk4Ikud00Lc80EXntmjrnkOHOeIl6O56Xn8Q4t3cNBvGMWGk7cpgPkWVJjiiryMMPJWpHmcNCWwqNEVaM/x+9iq4l5dcDRu8sR9Dbza3ZdbTMC9VFSUVpOmdSCW9NbBB5PyMCKb8gTxKcEdQEZOLYzm7Ceoq9Vo5dV9dqX2gEyNyTjat4z+FMKq4LY0Ab6S6fEmb93ZFmUoHGECyyCm6gmcDgzYe0uJdyKOhRcPCaJWjP/C64wkM1mZow== christopherpetrillo@wmf3408
+    ssh_keys: []
     krb: present
   ozge:
     ensure: present
@@ -6750,8 +6683,7 @@ users:
     email: neslihan.turan@wikimedia.de
     uid: 17901
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDB4bZ0rHL3fE0Oo6DkrESNV9X0dSH/85XToTyYA3cpjpOD650/kZgcSphma/1Kt+AnOgOfpDiX1w8nF2jRuukpot47Fh4DwgwWCe39sBScNsaPnhWzuYpAR8umt2ptzGNMqwt1Z45zizG4yoquM1Aan79QLocgm661g/4fkzteVcQNg9JXXj7dqY9Jiw/pY1LWrdZ1cR8/plEO5NMBOccaNRczYmgitg0R3O78+BL/H3PK8kaw5tlhLKCJxZBtjcnwr0zI6gjHw2YuB4ccurTjSLJJmsS2zJ0F7CUSTgNuFKX4WwSCMs94C/SF9uxPjDBMcmHJyCNKibhH77MRHMVUvVYD4tzOw3MIShrLpbCbCffeZ9+BA7C3sEnCLI1WcJoMkJt3y9+PPOmAyrMGQ/GeQsMol4Khel9WYggLZZsD+yi0hQgYK/IiwVTG8uN8OJ5xJuJDi16yXSeLqvWHutbmbZWJgrCzW8sgjHtrOP9Ra082EMjtDVn7zNbfWaieCpOf/34clLqBnWkbIalK/gMmCllxYwfc4jXEtnW5uF8fU12su+cYkWjiQzuOz9TI6eXc6Jj6hxfYXbYKkTb3b72p3/NaLWQ2GnB354iUAqIYR+2TuILPtdS5UGVk6MgSGmwS6w0c8VApfO7CP06TcdDOyjsJVWWt+Lt70vPKq3xr+Q== cardno:20_560_913
+    ssh_keys: []
   corvus:
     ensure: absent
     realname: James Blair
@@ -6772,7 +6704,7 @@ users:
     uid: 49293
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAlmHJrM3b5ma68tu6shrbodHYHi6uiba+bVvZ7FFz4t guilherme@wikimedia.org
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIIvDHhRgBG8GbP2GHJogkrHAPlsVs2XI1f9c3LCEzAPNAAAABHNzaDo= prod
     krb: present
   cmelo:
     ensure: present
@@ -6780,8 +6712,7 @@ users:
     email: cmelo@wikimedia.org
     uid: 35344
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICB5a7B3Lik8aSZpI3TOgV6uBExCmrkmn8FE/3PHmClG claudiomelo@wmf3041
+    ssh_keys: []
     krb: present
   antonkokhwmde:
     ensure: absent
@@ -6797,8 +6728,7 @@ users:
     email: okryva@wikimedia.org
     uid: 100041
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPqCnFysS5bVbJ2DwN9TCEOVk71rGsaKLkKZsiSho0KA olliekryva@Ollies-MacBook-Pro.local
+    ssh_keys: []
     krb: present
   resquito:
     ensure: absent
@@ -6824,8 +6754,7 @@ users:
     email: osleger@wikimedia.org
     uid: 49599
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHSfjkdaISfy9jfx5/Zfl+yDeyZGkp1o07773K50XmLT osleger@wmf3705
+    ssh_keys: []
   dimakoushha:
     ensure: absent
     realname: Dima Koushha
@@ -6884,8 +6813,7 @@ users:
     email: ebomani@wikimedia.org
     uid: 46191
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPPm+X7zmSj7autqFb+l7jH9cb9UbHdX+zPCK88ODrrH esuvatbomani@wmf3566
+    ssh_keys: []
   tais-lessa:
     ensure: present
     realname: Tais Lessa
@@ -6921,7 +6849,7 @@ users:
     expiry_date: "2026-12-30"
     expiry_contact: jsutherland@wikimedia.org
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINOApNEgBO915epHU0AfPf7e+Frvk9qzlnfqDyTTdhNr aramilferaxa@WMF
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFg7PJcsxMbZQq1oqld7wJ3FIHWIo9LvJX1jCdB/wt+PAAAABHNzaDo= yubi
   marialechnerwmde:
     ensure: present
     realname: Maria Lechner
@@ -6935,8 +6863,7 @@ users:
     email: lsandergreen@wikimedia.org
     uid: 100377
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdjKB/Y0ltDDhRVxHSzcEuXuB6LqIZ2cc+YJGmEfqt1 lsandergreen@wikimedia.org
+    ssh_keys: []
   vicaplet-wmde:
     ensure: present
     realname: Virginie Caplet
@@ -6958,7 +6885,7 @@ users:
     uid: 100769
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKFp06a9dgJr3jKhReAR18W+NGdMPAGjtUw523bJ3nef
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPXaggEDkq93aZnyFWvGe3iZyCnK5fOrJF0JiNzr9HLFAAAABHNzaDo= yubi_primary
     krb: present
   sherryyang:
     ensure: present
@@ -6983,7 +6910,7 @@ users:
     realname: Matthieu Lec'hvien
     email: matthieulec@wikimedia.org
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBEtcvfehyDQInzRgH1/kb7B0MGiGYhm1hKImpuXFNQV matthieulec@wmf3759
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIK01piAs67BsHQ+5YaL6KiTtm0LD1xMD8NftTyHQ6VHuAAAABHNzaDo= yubikey
   arbo:
     ensure: present
     gid: 500
@@ -6997,7 +6924,7 @@ users:
     realname: Ankita Maity
     email: ankita97531@gmail.com
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICYpWhDZM5kNJ9jkv38pha6SQQBMdT9ZGKlvAmFagudr ankita@Ankita-M.local
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMcWVBR1q4pT3la+VRDIxn49XLRjxS/ZBgvy+vxmbCXoAAAABHNzaDo= yubi5c
     uid: 100997
     expiry_date: "2027-05-10"
     expiry_contact: mgerlach@wikimedia.org
@@ -7024,8 +6951,7 @@ users:
     email: cmedelius@wikimedia.org
     uid: 100242
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAbbmEfRM12l9Ii5cVi9v9cMeUcwvgVIov2d+b1mgQgQ cmedeli@wmf3715
+    ssh_keys: []
   rsilvola:
     ensure: present
     realname: Riku Silvola
@@ -7088,15 +7014,14 @@ users:
     uid: 101081
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICvJas91rhXxHZ6IARopnBVWfWdyf9AH4xV1MiZG2Psk
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDnmzjZefMDgeug+UzYsLjgZ1TbidiUFwgPfk6U3qRbLAAAABHNzaDo= wmf-yubikey1
   pham:
     ensure: present
     realname: Kim Pham
     email: kim.pham@wikimedia.de
     uid: 101371
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBI32mUvVy41VnzSfZq3z/dLmGXN7saWm2LNWD5MRqnS prod-superset
+    ssh_keys: []
     krb: present
   ssalgaonkar-wmf:
     ensure: present
@@ -7138,7 +7063,6 @@ users:
     uid: 101617
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9qaZVGD+h/aKD+oXIUZAtev1JQvsykTa9y6q6vXN3g nicholus.muwonge@wikimedia.de
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHElvz4bdSiGL/74FiAKVsR3u4L+S7YGe7ZyyF6oAwDFAAAABHNzaDo= wmf_yubi
     krb: present
   ajaved-wmf:
@@ -7174,7 +7098,7 @@ users:
     expiry_date: "2026-12-31"
     expiry_contact: kadeemkhan@wikimedia.org
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKOnXaorvT6RAntmeg17rQ282mK2TXiF4jQjxxBRJ1uz wiki@Danielles-MBP-2
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHKGpSi5V6nK10v7qf2TeINRIzrBRE0zyF+C0h9x6dbJAAAABHNzaDo= yubi-primary
     krb: present
   suecarmol:
     ensure: absent
@@ -7197,8 +7121,7 @@ users:
     email: annie.kim@wikimedia.de
     uid: 102058
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINOsnzVZCMYg8cEFmb6/CZt9RgeOmj0GuDxiXgx4+0e8 anki@103010
+    ssh_keys: []
     krb: present
   dariawmde:
     ensure: present
@@ -7244,8 +7167,7 @@ users:
     email: eenabulele@wikimedia.org
     uid: 46466
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMxdqx+/zwmNH1VO3nWyAwNZG9Df7T7uGFDBNpeh9STa ehienabs@wmf3346
+    ssh_keys: []
     krb: present
   wmf-ldlulisa:
     ensure: present
@@ -7253,8 +7175,7 @@ users:
     email: ldlulisa@wikimedia.org
     uid: 46469
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHYyrHgfVH5J5ahLjEzuGEbP7Yq0afDvZUDNuKEuYf9J luvodlulisa@wmf3275
+    ssh_keys: []
     krb: present
   renilthomas:
     ensure: present
@@ -7262,8 +7183,7 @@ users:
     email: rthomas@wikimedia.org
     uid: 46470
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL76bwPsXV9eWW5BxW36BUKRK/BJ31Q1z37VMjR/BQ/6 renilthomas@wmf3444
+    ssh_keys: []
     krb: present
   kmontalva-wmf:
     ensure: present
@@ -7272,7 +7192,7 @@ users:
     uid: 48125
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFCkMETFiCAjGEJHg9QAu0mGe895sC69PyVAU584J4/P kevmon@wmf3607
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJKy4syLmYpb+8yBqTdMASa5Ich/DrCN1eSliDZGD/pTAAAABHNzaDo= yubi5
     krb: present
   kmusiolek:
     ensure: present
@@ -7322,16 +7242,14 @@ users:
     email: mahmoud.abdelsattar@wikimedia.de
     uid: 100472
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMn9aWOfv0T62u3dJWTpCZhvqcC9zxqWBi6xhoVkUPwb mahmoud.abdelsattar@wmde-103632.gs.wikimedia.de
+    ssh_keys: []
   audreypenven:
     ensure: present
     realname: Audrey Penven
     email: audrey.penven@wikimedia.de
     uid: 22668
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFvgN9WiaeSyl71BKfij6ujRpx5ijmIMhn7TH/DvK2sV audrey.penven@wmde-103197.gs.wikimedia.de
+    ssh_keys: []
   apdube:
     ensure: present
     realname: Amba Priya Dube
@@ -7345,8 +7263,7 @@ users:
     email: bliviero@wikimedia.org
     uid: 102006
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINFjmJMWuojIpxYZc2lixwMi6AVpnA/b/7iYwSmavRTV belinda liviero@BLX11
+    ssh_keys: []
   echukwukere:
     ensure: present
     realname: Emeka Chukwukere
@@ -7367,16 +7284,14 @@ users:
     email: lbarluzzi@wikimedia.org
     uid: 102665
     gid: 500
-    ssh_keys:
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDVvZBUnDvQeReySygp0EcwTgZm1vSgNGmEJQM8Dwx/mGV4W59nYugqrgkkkxJ9adfT25bJlllwSHhQ1GrpZBausLJtdGueL2A4F5sAtfI+LamcNx4W1rVJH8Cvm7XTMe3+/SY/XdfEqDxrJAR1cAJDdNTJPrkRPeYoVXTsjtVP6VSVv0PJL5pRHSUDfnjNtzR3+zlTA3bhOf5UqDBUtrizFc8qAv0hJdk51sMGGkRlZmSnO4m1ZMB3sF7HLsSk2SvZio+XR4hQ9rT/t1td9KUg0Xgs3zZOK0DPjL21RQdnZpGz7ENRCAVpAzF6oq7t3d8B76IqwS16D7wDnu7DYimKtKBhiJZ0ZKG4t4uiHKRqQ6xManmSTMZ1GKHOVgScalKrIm3ws5SE+ITtA7XUKHMuanTpPjyOce16aIPpMsn5i4XTK2/KQEq/dEa/jcbo7Gcp4lb99/zLFRvLEX+w4jHDWxvTaJ/0E0y/UEMziMOf6f5cgNefO0V9mpQ0yWXWNdFPII+DU+vWZNttor4NKcj+/Y9FNdJ2QakTG4N4GDqu64TzkM6ESt6FJJuKtUOaIY6W4NkBLnHCY1p9r/pfF859+rQslLenZ77NDPp5s3HdA2uY2DffQjvmrSJjVgtCjBtR3HQNO+kd2BHblVjilVcNw4NAM2a1AgJUYlkcgd4kqw== laurabarluzzi@Lauras-MBP.homenet.telecomitalia.it
+    ssh_keys: []
   monathierse:
     ensure: present
     realname: Mona Thierse
     email: thiersemona@gmail.com
     uid: 102732
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH2Id6GZk+rFndSB7QE9pKBs99sFUQgX1ZzhcPjqZa/L mona@fedora
+    ssh_keys: []
   rscout:
     ensure: present
     realname: Randall Scout
@@ -7393,7 +7308,6 @@ users:
     uid: 102779
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJgg7M6BQh/eqnvVStcK578/90yrJSPe5jgg4B7MgYb/ tlepage@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIOD6DLslncxJJ+D5Dc+FjJ7L5qWt52SKPZHK8bp7UZKaAAAABHNzaDo= tlepage+keyring@wikimedia.org
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFLrfkGDNTicKBBxQz0pVlXQHB6VhmFTL3373foNRMmgAAAABHNzaDo= tlepage+desktop@wikimedia.org
   zsinger:
@@ -7416,16 +7330,14 @@ users:
     email: pwangai@wikimedia.org
     uid: 39318
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINRw4zb+BA6iB6CO3PvbJbKLQDzPKEUfEP55jxr7u+/n
+    ssh_keys: []
   ealbizzati:
     ensure: present
     realname: Erika Albizzati
     email: ealbizzati@wikimedia.org
     uid: 102950
     gid: 500
-    ssh_keys:
-    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKi+8aRLWM5T6mjYxbkpRP78MWnl84RcjwyoTForbWbo ealbizzati@wikimedia.org
+    ssh_keys: []
   ilanberker:
     ensure: present
     realname: Ilan Berker
@@ -7456,8 +7368,7 @@ users:
     uid: 102600
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP66TG9QXjmQLnwGN+BWnj8lDVi0q4z9txXPkxX6REET mkrolik@wikimedia.org
+    ssh_keys: []
   jaleman-vdr-wmf:
     ensure: present
     realname: Jose Aleman
@@ -7465,8 +7376,7 @@ users:
     uid: 100566
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFIAKhddvXS/pLaEu7vMXzCgWSMWCmvnhdQ5rx5AlVNl jaleman-vdr@wikimedia.org
+    ssh_keys: []
   dkertesz:
     ensure: present
     uid: 103213
@@ -7484,8 +7394,7 @@ users:
     email: lpetty@wikimedia.org
     uid: 102833
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIILQUEPfMJKRqg6mqlgBxfnwSZoD8HdiwtjvKMZfhT8e lpetty@wikimedia.org
+    ssh_keys: []
   cklimas:
     ensure: present
     realname: Chris Klimas
@@ -7517,7 +7426,7 @@ users:
     gid: 500
     krb: present
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB+j1/ZliCUx2ujWrqq6p3IFumWgNLefjl29c/WgrZJ2 ash@wmf3912
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPnIq/iHsBeCnpsK5vH2s1nrg3wo4ZD1WR4UuiTdSGSxAAAABHNzaDo= yellow
   segt:
     ensure: present
     realname: Silvia Gutiérrez
@@ -7525,8 +7434,7 @@ users:
     uid: 44721
     gid: 500
     krb: present
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE34VHG5VIaiwlE8gsc4VfC8gY/TOkTO9W4AyMBJv59O silviaegt@wikimedia.org
+    ssh_keys: []
   dpislaru:
     ensure: present
     realname: Diana Pislaru
@@ -7534,7 +7442,8 @@ users:
     uid: 103272
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJxvrlVa0zTyPNUU4yhq4e1rhOkhmsp4WlE6ia/z8kbV diana@Dianas-MBP-2
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIB2Os9lPVF5K2qxFwgFEWWf5PDU7FZyBN87t0Q/+vs6rAAAABHNzaDo= yubikey
+    krb: present
   lizf:
     ensure: present
     realname: Liz Frost
@@ -7550,8 +7459,7 @@ users:
     email: lwatson@wikimedia.org
     uid: 43639
     gid: 500
-    ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJkmW2vrw4GazYKDFOWNRxp2OLalWchlix8f9C79rsx0 lwatson@wikimedia.org
+    ssh_keys: []
   eniroomand:
     ensure: present
     realname: Eva Niroomand
@@ -7559,7 +7467,6 @@ users:
     uid: 103344
     gid: 500
     ssh_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB2EK58YdiL/DUw78JTsR8ug6GyH8WRlLELuS1/BwF8Q eva-maria niroomand@EvaWork
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHzPY45kJvKFt0mjHC6KzVIPwAqnhCp4qser0RAOua1uAAAABHNzaDo= yubi_primary
   greyolson:
     ensure: present
@@ -7568,7 +7475,6 @@ users:
     uid: 47481
     gid: 500
     ssh_keys:
-    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHS1w+9rRFLmEcY5GkLzcgiCXpT93o99KT+PQENDw+Lx deployment
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMu09rwlYscP7bV+GiHofWwkRbjhdf+dlAwq5lD+03NdAAAABHNzaDo= yubikeytoken
   dhardy:
     ensure: present
@@ -7576,8 +7482,10 @@ users:
     email: dhardy@wikimedia.org
     uid: 48636
     gid: 500
+    krb: present
     ssh_keys:
-    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC3LdiIKfz4GZGGs9HB1XLPTH8a8UPLmOa3HITfOuBvz dhardy@wikimedia.org
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICaNmrVopSiWg6ArpK4ai4uMYrUOLrTFxgyOumpsWgJJAAAABHNzaDo= dhardy-prod-primary
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILCY/akLDVkeCQRT79QcEuqstvw8Fh0U97LfZLtORDlaAAAABHNzaDo= dhardy-prod-spare
   obenhmida:
     ensure: present
     realname: Oussama Benhmida
@@ -7595,7 +7503,7 @@ users:
     gid: 500
     krb: present
     ssh_keys:
-    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOaNOQXcEWCQElbs/W6UX6prjQx6aimhfUUbxJ8iwcQl corbinfoster@wmf3930
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPvNNzTzPlUe8r+nSp8UOY3DZ8q90ZpUKrQDR5g+E5tpAAAABHNzaDo= cfoster_wmfdata_ssh
   brookecamarda:
     ensure: present
     realname: Brooke Camarda
@@ -7619,6 +7527,24 @@ users:
     gid: 500
     ssh_keys:
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIOKQBlVVmJZd0/qJlGY2nqgd+XOb01G3yhJ68uouWdROAAAABHNzaDo= lucian-prod-sk
+  mtozzi:
+    ensure: present
+    realname: Mark Tozzi
+    email: mtozzi@wikimedia.org
+    uid: 103725
+    gid: 500
+    krb: present
+    ssh_keys:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJ68H2ISVMt7CH61r+XTV9nUO9CNiTaSDi4Vt7MS4P9UAAAABHNzaDo= mtozzi@wikimedia.org (yubikey-blue)
+  gaiarajan:
+    ensure: present
+    realname: Gaia Rajan
+    email: grajan@wikimedia.org
+    uid: 103067
+    gid: 500
+    krb: present
+    ssh_keys:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIF9VbKS/IegBFxgQpRSmtgGkHKgF0k3qkPNRdQVNzWR5AAAABHNzaDo= yubikey-primary
 
 ldap_only_users:
   adavenport:
@@ -8175,7 +8101,7 @@ ldap_only_users:
   hartman:
     ensure: present
     realname: Derk-Jan Hartman
-    email: hartman.wiki@gmail.com
+    email: djhartman@wikimedia.org
   vyuen:
     ensure: absent
     realname: Vanessa Yuen
@@ -8582,18 +8508,10 @@ ldap_only_users:
     ensure: present
     realname: Alvaro Sanchez
     email: sancheza@wikimedia.org
-  gaiarajan:
-    ensure: present
-    realname: Gaia Rajan
-    email: grajan@wikimedia.org
   somerandomdeveloper:
     ensure: present
     realname: (known to Legal)
     email: thisisnotmyname275@gmail.com
-  mtozzi:
-    ensure: present
-    realname: Mark Tozzi
-    email: mtozzi@wikimedia.org
   ppenloglou:
     ensure: present
     realname: Panagiotis Penloglou
@@ -8605,4 +8523,16 @@ ldap_only_users:
   fsesini:
     ensure: present
     realname: Florencia Sesini
-    email: fsesini@wikimedia.de
+    email: fsesini@wikimedia.org
+  aoditdp:
+    ensure: present
+    realname: Astuthi Odit
+    email: aodit@wikimedia.org
+  monrac5:
+    ensure: present
+    realname: Mona Thierse
+    email: thiersemona@gmail.com
+  anakanishi:
+    ensure: present
+    realname: Aki Nakanishi
+    email: anakanishi@wikimedia.org

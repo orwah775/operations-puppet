@@ -3,7 +3,6 @@
 # lets shells users publish their own files (apache2, mod_userdir)
 # e.g. https://people.wikimedia.org/~username/
 class profile::microsites::peopleweb (
-    Stdlib::Host     $deployment_server = lookup('deployment_server'),
     Stdlib::Host     $sitename          = lookup('profile::microsites::peopleweb::sitename'),
     Stdlib::Unixpath $docroot           = lookup('profile::microsites::peopleweb::docroot'),
     Stdlib::Host     $rsync_src_host    = lookup('profile::microsites::peopleweb::rsync_src_host'),
@@ -93,7 +92,6 @@ class profile::microsites::peopleweb (
       service { 'rsync': ensure => stopped }
     }
 
-
     motd::script { 'people-motd':
         ensure  => present,
         content => $motd_content,
@@ -104,7 +102,6 @@ class profile::microsites::peopleweb (
     backup::set {'srv-org-wikimedia': }
 
     # allow copying /home from one server to another for migrations
-    stdlib::ensure_packages(['rsync'])
     rsync::quickdatacopy { 'people-home':
         ensure      => present,
         auto_sync   => false,
@@ -143,6 +140,4 @@ class profile::microsites::peopleweb (
         command         => '/usr/local/bin/home_size_warning',
         interval        => {'start' => 'OnCalendar', 'interval' => '*-*-* 02:00:00'},
     }
-
-
 }

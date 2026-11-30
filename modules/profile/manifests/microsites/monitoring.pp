@@ -70,15 +70,16 @@ class profile::microsites::monitoring {
         body_regex_matches => ['Wikimedia Foundation Product Safety and Integrity'],
     }
 
-    prometheus::blackbox::check::http { 'status.wikimedia.org':
-        body_regex_matches => ['wikimediastatus'],
-    }
     prometheus::blackbox::check::http { 'query.wikidata.org':
         body_regex_matches => ['Wikidata_Query'],
     }
 
     prometheus::blackbox::check::http { 'attribution.wikimedia.org':
         body_regex_matches => ['Attribution Framework'],
+    }
+
+    prometheus::blackbox::check::http { 'apps.wikipedia.org':
+        body_regex_matches => ['Wikipedia Apps'],
     }
 
     prometheus::blackbox::check::http { 'os-reports.wikimedia.org':

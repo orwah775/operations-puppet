@@ -329,6 +329,16 @@ node /^clouddumps100[12]\.wikimedia\./ {
     role(dumps::distribution::server)
 }
 
+# Following setup, the following
+# nodes will pull data periodically
+# from the Analytics Hadoop cluster. Every new
+# host needs a kerberos keytab generated,
+# according to the details outlined in the
+# role's hiera configuration.
+node /^dumps100[123]\.wikimedia\./ {
+    role(insetup::data_platform_ferm)
+}
+
 # All gerrit servers (swap master status in hiera)
 node /^gerrit(1003|2002|2003)\.wikimedia\./ {
     role(gerrit)
@@ -377,19 +387,19 @@ node /^(contint1003|contint2003)\.wikimedia\./ {
     role(jenkins)
 }
 
-node /^cp11(0[0123468]|1[024])\.eqiad\./ {
+node /^cp11(0[01234568]|1[024])\.eqiad\./ {
     role(cache::text)
 }
 
-node /^cp11(0[579]|1[135])\.eqiad\./ {
+node /^cp11(0[79]|1[135])\.eqiad\./ {
     role(cache::upload)
 }
 
-node /^cp20(4[345679]|5[13579])\.codfw\./ {
+node /^cp20(4[3456789]|5[13579])\.codfw\./ {
     role(cache::text)
 }
 
-node /^cp20(48|5[02468])\.codfw\./ {
+node /^cp20(5[02468])\.codfw\./ {
     role(cache::upload)
 }
 
@@ -397,11 +407,11 @@ node /^cp20(48|5[02468])\.codfw\./ {
 # esams caches
 #
 
-node /^cp30(6[6789]|7[012345])\.esams\./ {
+node /^cp30(6[6789]|7[0123456])\.esams\./ {
     role(cache::text)
 }
 
-node /^cp30(7[6789]|8[01])\.esams\./ {
+node /^cp30(7[789]|8[01])\.esams\./ {
     role(cache::upload)
 }
 
@@ -409,11 +419,11 @@ node /^cp30(7[6789]|8[01])\.esams\./ {
 # ulsfo caches
 #
 
-node /^cp40(4[789]|5[012])\.ulsfo\./ {
+node /^cp40(4[89]|5[012])\.ulsfo\./ {
     role(cache::upload)
 }
 
-node /^cp40(3[789]|4[0123456])\.ulsfo\./ {
+node /^cp40(3[789]|4[01234567])\.ulsfo\./ {
     role(cache::text)
 }
 
@@ -421,11 +431,11 @@ node /^cp40(3[789]|4[0123456])\.ulsfo\./ {
 # eqsin caches
 #
 
-node /^cp50(2[789]|3[012])\.eqsin\./ {
+node /^cp50(2[89]|3[012])\.eqsin\./ {
     role(cache::upload)
 }
 
-node /^cp50(1[789]|2[0123456])\.eqsin\./ {
+node /^cp50(1[789]|2[01234567])\.eqsin\./ {
     role(cache::text)
 }
 
@@ -433,11 +443,11 @@ node /^cp50(1[789]|2[0123456])\.eqsin\./ {
 # cp drmrs nodes
 #
 
-node /^cp600[3-8]\.drmrs\./ {
+node /^cp600[4-8]\.drmrs\./ {
     role(cache::upload)
 }
 
-node /^cp60(0[129]|1[0-6])\.drmrs\./ {
+node /^cp60(0[1239]|1[0-6])\.drmrs\./ {
     role(cache::text)
 }
 
@@ -445,11 +455,11 @@ node /^cp60(0[129]|1[0-6])\.drmrs\./ {
 # cp magru nodes
 #
 
-node /^cp70(0[1-9]|1[0])\.magru\./ {
+node /^cp70(0[1-9]|1[0-1])\.magru\./ {
     role(cache::text)
 }
 
-node /^cp701[1-6]\.magru\./ {
+node /^cp701[2-6]\.magru\./ {
     role(cache::upload)
 }
 
@@ -707,10 +717,6 @@ node /^db1213\.eqiad\./ {
     role(mariadb::misc)
 }
 
-# old m1 master
-node /^db1164\.eqiad\./ {
-    role(mariadb::misc)
-}
 # m1 codfw master
 node /^db2232\.codfw\./ {
     role(mariadb::misc)
@@ -778,9 +784,6 @@ node /^db2185\.codfw\./ {
 node /^dborch1002\.wikimedia\./ {
     role(orchestrator)
 }
-node /^dborch1003\.eqiad\./ {
-    role(insetup::data_persistence_nftables)
-}
 
 # backup1-eqiad section (datacenter-specific backup metadata hosts)
 node /^(db1204|db1205)\.eqiad\./ {
@@ -810,6 +813,10 @@ node /^db1240\.eqiad\./ {
 }
 ## s4 & s5
 node /^db1245\.eqiad\./ {
+    role(mariadb::backup_source)
+}
+# Temp replacement of db1245
+node /^db1164\.eqiad\./ {
     role(mariadb::backup_source)
 }
 ## s3 & s4
@@ -857,12 +864,8 @@ node /^db2202\.codfw\./ {
 }
 
 # Analytics production replicas
-node /^dbstore100[789]\.eqiad\./ {
+node /^dbstore10(0[89]|10)\.eqiad\./ {
     role(mariadb::analytics_replica)
-}
-# New dbstore server to replace dbstore1007
-node /^dbstore1010\.eqiad\./ {
-    role(insetup::data_platform_ferm)
 }
 
 # database-provisioning and short-term/postprocessing backups servers
@@ -1701,10 +1704,10 @@ node /^cloudnet100[56]\.eqiad\./ {
 }
 
 ## Multi-instance wikireplica dbs
-node /^clouddb10(16|22|24|26|27|28|29)\.eqiad\./ {
+node /^clouddb10(22|24|26|27|28|29)\.eqiad\./ {
     role(wmcs::db::wikireplicas::web_multiinstance)
 }
-node /^clouddb10(17|18|20|23|25|30|31|32|33)\.eqiad\./ {
+node /^clouddb10(20|23|25|30|31|32|33)\.eqiad\./ {
     role(wmcs::db::wikireplicas::analytics_multiinstance)
 }
 
@@ -1867,8 +1870,9 @@ node /^mc20(3[8-9]|4[0-9]|5[0-5])\.codfw\./ {
     role(mediawiki::memcached)
 }
 
+# T436273, T426044
 node /^mc20(5[6-9]|6[0-9]|7[0-3])\.codfw\./ {
-    role(insetup::serviceops_nftables)
+    role(mediawiki::memcached)
 }
 
 node /^mc-gp100[1-3]\.eqiad\./ {
@@ -1905,11 +1909,6 @@ node /^mc-wf200[1-2]\.codfw\./ {
     role(mediawiki::memcached::wikifunctions)
 }
 
-# Temporarily reusing these ml-cache machines for Data platform testing
-node /^ml-cache200[123]\.codfw\./ {
-    role(insetup::data_platform_ferm)
-}
-
 node /^ml-etcd100[123]\.eqiad\./ {
     role(etcd::v3::ml_etcd)
 }
@@ -1935,7 +1934,7 @@ node /^ml-serve10(0[1-9]|1[012345])\.eqiad\./ {
 }
 
 node /^ml-serve1016\.eqiad\./ {
-    role(ml_k8s::insetup_gpu)
+    role(insetup::ml_k8s_gpu)
 }
 
 node /^ml-staging-etcd200[123]\.codfw\./ {

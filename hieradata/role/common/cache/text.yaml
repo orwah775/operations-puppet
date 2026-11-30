@@ -50,6 +50,8 @@ cache::alternate_domains:
     subpaths:
       '^/service/lw/inference/v1/models/[^/]+/openai/v1/.+':
         caching: 'pipe'
+  apps.wikipedia.org:
+    caching: 'normal'
   apt-staging.wikimedia.org:
     caching: 'pass'
   attribution.wikimedia.org:
@@ -148,6 +150,8 @@ cache::alternate_domains:
     caching: 'pass'
   logstash.wikimedia.org:
     caching: 'normal'
+  matomo-next.wikimedia.org:
+    caching: 'pass'
   netbox.wikimedia.org:
     caching: 'normal'
   netbox-exports.wikimedia.org:
@@ -286,7 +290,6 @@ profile::cache::varnish::frontend::runtime_params:
     - idle_send_timeout=125
     - nuke_limit=1000 # T266373
 profile::cache::varnish::frontend::fe_vcl_config:
-    allowed_methods: '^(GET|HEAD|OPTIONS|PATCH|POST|PURGE|PUT|DELETE)$'
     # accept "not upload" purge traffic
     purge_host_regex: '^(?!(upload|maps)\.wikimedia\.org)'
     static_host: 'en.wikipedia.org'
@@ -525,3 +528,7 @@ profile::server_depool:
 profile::server_pool:
   policy: local_command
   command: pool
+
+# TCP Fast Open
+profile::tofurkey::enable_tfo_key_rotation: true
+profile::tofurkey::keyfile: 'keyfile'

@@ -5,9 +5,10 @@ inherit_from: .rubocop_todo.yml
 # and modified
 
 AllCops:
-  TargetRubyVersion: 2.3
+  TargetRubyVersion: 2.7
   StyleGuideCopsOnly: true
   DisplayCopNames: true
+  NewCops: enable
   Exclude:
     # core modules
     - 'core_modules/**/*'
@@ -23,7 +24,16 @@ AllCops:
 # Metrics/LineLength:
 #   Max: 100
 
+Layout/EmptyLinesAroundBlockBody:
+  Enabled: false
+
 Metrics/MethodLength:
+  Enabled: false
+
+Naming/HeredocDelimiterCase:
+  Enabled: false
+
+Naming/HeredocDelimiterNaming:
   Enabled: false
 
 Style/Alias:
@@ -31,6 +41,12 @@ Style/Alias:
 
 # Let us whatever delimiters we want eg: %{One Two} or %r%/tmp%
 Style/PercentLiteralDelimiters:
+  Enabled: false
+
+Style/RedundantBegin:
+  Enabled: false
+
+Style/RedundantReturn:
   Enabled: false
 
 Style/SignalException:
@@ -51,14 +67,9 @@ Style/SymbolArray:
 
 # we can't depend on ActiveRecord etc., but we can use squiggly heredocs (<<~)
 # when we move to Ruby >= 2.3 (>= stretch)
-Layout/IndentHeredoc:
+Layout/HeredocIndentation:
   Enabled: false
 
 # bad advice
 Style/GuardClause:
-  Enabled: false
-
-# We still have to support ruby 2.1 because of jessie however i suspect many users have there
-# editor lint checks set to a higher ruby version hence the warnings
-Lint/UnneededDisable:
   Enabled: false

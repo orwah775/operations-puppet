@@ -40,7 +40,6 @@ class profile::monitoring (
     Boolean             $do_paging                  = lookup('profile::monitoring::do_paging'),
     String              $nagios_group               = lookup('profile::monitoring::nagios_group'),
     Hash                $services                   = lookup('profile::monitoring::services'),
-    Hash                $hosts                      = lookup('profile::monitoring::hosts'),
     Array[Stdlib::Host] $monitoring_hosts           = lookup('profile::monitoring::monitoring_hosts'),
     Optional[Enum['WriteThrough', 'WriteBack']] $raid_write_cache_policy = lookup('profile::monitoring::raid_write_cache_policy')
 ) {
@@ -59,7 +58,7 @@ class profile::monitoring (
         cluster               => $cluster,
         notifications_enabled => $notifications_enabled,
         do_paging             => $do_paging,
-        hosts                 => $hosts,
+        host_critical         => $is_critical,
         services              => $services,
     }
 
@@ -68,18 +67,6 @@ class profile::monitoring (
     }
     # the nrpe class installs monitoring-plugins-* which creates the following directory
     contain nrpe  # lint:ignore:wmf_styleguide
-
-    nrpe::plugin { 'check_sysctl':
-        source => 'puppet:///modules/profile/monitoring/check_sysctl',
-    }
-
-    nrpe::plugin { 'check_established_connections':
-        source => 'puppet:///modules/profile/monitoring/check_established_connections.sh',
-    }
-
-    nrpe::plugin { 'check_newest_file_age':
-        source => 'puppet:///modules/profile/monitoring/check_newest_file_age.sh',
-    }
 
     if ! $facts['is_virtual'] {
         include profile::prometheus::nic_saturation_exporter

@@ -3,6 +3,7 @@ eqiad:
     cp1100.eqiad.wmnet: [cdn]
     cp1102.eqiad.wmnet: [cdn]
     cp1104.eqiad.wmnet: [cdn]
+    cp1105.eqiad.wmnet: [cdn]
     cp1106.eqiad.wmnet: [cdn]
     cp1108.eqiad.wmnet: [cdn]
     cp1110.eqiad.wmnet: [cdn]
@@ -11,7 +12,6 @@ eqiad:
     cp1101.eqiad.wmnet: [cdn]
     cp1103.eqiad.wmnet: [cdn]
   cache_upload:
-    cp1105.eqiad.wmnet: [cdn]
     cp1107.eqiad.wmnet: [cdn]
     cp1109.eqiad.wmnet: [cdn]
     cp1111.eqiad.wmnet: [cdn]
@@ -172,7 +172,6 @@ eqiad:
     wikikube-ctrl1005.eqiad.wmnet: [kubemaster]
     wikikube-ctrl1006.eqiad.wmnet: [kubemaster]
     wikikube-worker-exp1001.eqiad.wmnet: [kubesvc]
-    wikikube-worker1006.eqiad.wmnet: [kubesvc]
     wikikube-worker1007.eqiad.wmnet: [kubesvc]
     wikikube-worker1015.eqiad.wmnet: [kubesvc]
     wikikube-worker1016.eqiad.wmnet: [kubesvc]
@@ -450,9 +449,6 @@ eqiad:
     cloudcephmon1005.eqiad.wmnet: [cloudceph]
     cloudcephmon1006.eqiad.wmnet: [cloudceph]
   wikireplica-db-analytics:
-    clouddb1017.eqiad.wmnet: [s1]
-    clouddb1018.eqiad.wmnet: [s2, s7]
-    clouddb1020.eqiad.wmnet: [s5, s8]
     clouddb1023.eqiad.wmnet: [s3, x3]
     clouddb1025.eqiad.wmnet: [x4]
     clouddb1030.eqiad.wmnet: [s1]
@@ -460,7 +456,6 @@ eqiad:
     clouddb1032.eqiad.wmnet: [s4, s6]
     clouddb1033.eqiad.wmnet: [s5, s8]
   wikireplica-db-web:
-    clouddb1016.eqiad.wmnet: [s5, s8]
     clouddb1022.eqiad.wmnet: [s3, x3]
     clouddb1024.eqiad.wmnet: [x4]
     clouddb1026.eqiad.wmnet: [s1]

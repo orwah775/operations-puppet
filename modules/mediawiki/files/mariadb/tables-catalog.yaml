@@ -18,6 +18,10 @@ tables:
     source: core
     canonicality: canonical
     visibility: public
+  - name: user_editcount
+    source: core
+    canonicality: canonical
+    visibility: public
   - name: bot_passwords
     source: core
     canonicality: canonical with acceptable loss
@@ -1105,6 +1109,20 @@ tables:
     source: globalblock_whitelist
     canonicality: canonical
     visibility: public
+  - name: globalblocks
+    source: globalblocking
+    canonicality: canonical
+    visibility: partially public
+    databases:
+      - dbname: centralauth
+        cluster: s7
+  - name: global_block_local_status
+    source: globalblocking
+    canonicality: canonical
+    visibility: partially public
+    databases:
+      - dbname: centralauth
+        cluster: s7
   - name: globalimagelinks
     source: globalusage
     databases:
@@ -1614,6 +1632,13 @@ tables:
         cluster: x1
     canonicality: derivative
     visibility: public
+  - name: abstractwiki_render_status
+    source: wiki_lambda_abstractwiki_render_status
+    databases:
+      - dbname: wikishared
+        cluster: x1
+    canonicality: derivative
+    visibility: public
   - name: wikifunctions_usage
     source: wiki_lambda_usage
     databases:
@@ -1711,6 +1736,20 @@ tables:
     dblist: wikilove
     canonicality: canonical
     visibility: public
+  - name: abuse_review_case
+    source: wikimediaantiabuse
+    canonicality: canonical with acceptable loss
+    visibility: private
+    databases:
+      - dblist: wikimediaantiabuse-abusereview
+        cluster: x1
+  - name: abuse_review_case_property
+    source: wikimediaantiabuse
+    canonicality: derivative
+    visibility: private
+    databases:
+      - dblist: wikimediaantiabuse-abusereview
+        cluster: x1
   - name: wikimedia_campaign_events_grant
     source: wikimediacampaignevents
     databases:
@@ -1795,6 +1834,9 @@ sources:
   globalblock_whitelist:
     - path: extensions/GlobalBlocking/sql/tables-global_block_whitelist.json
       gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/GlobalBlocking/+/master/sql/tables-global_block_whitelist.json
+  globalblocking:
+    - path: extensions/GlobalBlocking/sql/tables.json
+      gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/GlobalBlocking/+/master/sql/tables.json
   globalusage:
     - path: extensions/GlobalUsage/sql/tables.json
       gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/GlobalUsage/+/refs/heads/master/sql/tables.json
@@ -1890,6 +1932,9 @@ sources:
   wiki_lambda_abstractwiki_integrations:
     - path: extensions/WikiLambda/sql/table-abstractwiki_integrations.json
       gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/WikiLambda/+/refs/heads/master/sql/table-abstractwiki_integrations.json
+  wiki_lambda_abstractwiki_render_status:
+    - path: extensions/WikiLambda/sql/table-abstractwiki_render_status.json
+      gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/WikiLambda/+/refs/heads/master/sql/table-abstractwiki_render_status.json
   wiki_lambda_client_usage:
     - path: extensions/WikiLambda/sql/table-usage.json
       gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/WikiLambda/+/refs/heads/master/sql/table-usage.json
@@ -1929,6 +1974,9 @@ sources:
   wikilove:
     - path: extensions/WikiLove/patches/tables.json
       gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/WikiLove/+/master/patches/tables.json
+  wikimediaantiabuse:
+    - path: extensions/WikimediaAntiAbuse/schema/tables.json
+      gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/WikimediaAntiAbuse/+/master/schema/tables.json
   wikimediacampaignevents:
     - path: extensions/WikimediaCampaignEvents/db_patches/tables.json
       gerrit: https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/extensions/WikimediaCampaignEvents/+/master/db_patches/tables.json

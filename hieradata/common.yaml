@@ -556,12 +556,12 @@ wikimedia_clusters:
     sites:
       eqiad: []
   ml_serve:
-    description: "ML Team serving clusters"
+    description: "Lift Wing serving clusters (Data Platform SRE)"
     sites:
       eqiad: []
       codfw: []
   ml_etcd:
-    description: "ML Team etcd clusters"
+    description: "Lift Wing etcd clusters (Data Platform SRE)"
     sites:
       eqiad: []
       codfw: []
@@ -617,11 +617,6 @@ wikimedia_clusters:
   ml_staging:
     description: "ML Team staging clusters"
     sites:
-      codfw: []
-  ml_cache:
-    description: "ML Team cache and Feature Store clusters"
-    sites:
-      eqiad: []
       codfw: []
   dse_k8s:
     description: "Kubernetes cluster for Data Science and Engineering (DSE) workloads"
@@ -889,10 +884,10 @@ kafka_clusters:
         rack: F
       kafka-jumbo1016.eqiad.wmnet:
         id: 1016
-        rack: E
+        rack: A
       kafka-jumbo1017.eqiad.wmnet:
         id: 1017
-        rack: F
+        rack: A
       kafka-jumbo1018.eqiad.wmnet:
         id: 1018
         rack: A
@@ -1052,7 +1047,8 @@ hadoop_clusters:
 
     hadoop_datanode_opts: "-Xms4096m -Xmx4096m -Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:51010:/etc/prometheus/hdfs_datanode_jmx_exporter.yaml"
     hadoop_journalnode_opts: "-Xms4096m -Xmx4096m -Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:10485:/etc/prometheus/hdfs_journalnode_jmx_exporter.yaml"
-    yarn_nodemanager_opts: "-Xms6144m -Xmx6144m -Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:8141:/etc/prometheus/yarn_nodemanager_jmx_exporter.yaml"
+    # The NodeManager exits when its heap is full, and systemd starts it again.
+    yarn_nodemanager_opts: "-Xms6144m -Xmx6144m -Djava.net.preferIPv4Stack=false -XX:+ExitOnOutOfMemoryError -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:8141:/etc/prometheus/yarn_nodemanager_jmx_exporter.yaml"
     hadoop_namenode_opts: "-Xms12288m -Xmx12288m  -XX:+UseG1GC -XX:MaxGCPauseMillis=1000 -Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:10080:/etc/prometheus/hdfs_namenode_jmx_exporter.yaml"
     yarn_resourcemanager_opts: "-Xms4096m -Xmx4096m -Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:10083:/etc/prometheus/yarn_resourcemanager_jmx_exporter.yaml"
     mapreduce_history_java_opts: "-Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:10086:/etc/prometheus/mapreduce_history_jmx_exporter.yaml"
@@ -1071,6 +1067,8 @@ hadoop_clusters:
       # to see Yarn logs.
       yarn.admin.acl: 'yarn analytics-admins'
       yarn.acl.enable: true
+      # A NodeManager that stops does not kill its containers. It recovers them when it starts again.
+      yarn.nodemanager.recovery.supervised: true
 
     hdfs_site_extra_properties:
       # Avoid long waits if the Namenodes are not reachable
@@ -1093,6 +1091,12 @@ hadoop_clusters:
       '3.3': 7338
       '3.4': 7339
       '3.5': 7340
+
+    # Defaults for /etc/spark3/conf/spark-defaults.conf (Spark 3.1) on all hosts of this cluster.
+    spark3_defaults_extra_properties:
+      # Limit the shuffle blocks that a reduce task fetches at the same time from one host.
+      # The Spark 3.1 shuffle service keeps a 32 KiB buffer for each queued block (T445683).
+      spark.reducer.maxBlocksInFlightPerAddress: 100
 
   analytics-hadoop:
     zookeeper_cluster_name: analytics-eqiad
@@ -1232,6 +1236,8 @@ hadoop_clusters:
       # to see Yarn logs.
       yarn.admin.acl: 'yarn analytics-admins'
       yarn.acl.enable: true
+      # A NodeManager that stops does not kill its containers. It recovers them when it starts again.
+      yarn.nodemanager.recovery.supervised: true
 
     hdfs_site_extra_properties:
       # Quadruple the maximum number of items that a directory may contain. The default value is 1048576.
@@ -1272,7 +1278,8 @@ hadoop_clusters:
 
     hadoop_datanode_opts: "-Xms8192m -Xmx8192m -Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:51010:/etc/prometheus/hdfs_datanode_jmx_exporter.yaml"
     hadoop_journalnode_opts: "-Xms4096m -Xmx4096m -Djava.net.preferIPv4Stack=false -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:10485:/etc/prometheus/hdfs_journalnode_jmx_exporter.yaml"
-    yarn_nodemanager_opts: "-Xms12288m -Xmx12288m -Djava.net.preferIPv4Stack=false -XX:+UseG1GC -XX:+UseStringDeduplication -XX:MaxGCPauseMillis=1000 -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:8141:/etc/prometheus/yarn_nodemanager_jmx_exporter.yaml"
+    # The NodeManager exits when its heap is full, and systemd starts it again.
+    yarn_nodemanager_opts: "-Xms12288m -Xmx12288m -Djava.net.preferIPv4Stack=false -XX:+UseG1GC -XX:+UseStringDeduplication -XX:MaxGCPauseMillis=1000 -XX:+ExitOnOutOfMemoryError -javaagent:/usr/share/java/prometheus/jmx_prometheus_javaagent.jar=[::]:8141:/etc/prometheus/yarn_nodemanager_jmx_exporter.yaml"
     # Following https://docs.cloudera.com/HDPDocuments/HDP2/HDP-2.6.3/bk_command-line-installation/content/configuring-namenode-heap-size.html
     # and https://docs.cloudera.com/HDPDocuments/HDP2/HDP-2.6.2/bk_hdfs-administration/content/ch_g1gc_garbage_collector_tech_preview.html
     # Also see T310293 and T380674 for reasons behind increases to the heap size
@@ -1768,10 +1775,10 @@ kafka_brokers_jumbo:
 - 2620:0:861:10e:10:64:135:16 # kafka-jumbo1014.eqiad.wmnet
 - 10.64.136.11                # kafka-jumbo1015.eqiad.wmnet
 - 2620:0:861:10f:10:64:136:11 # kafka-jumbo1015.eqiad.wmnet
-- 10.64.154.15                # kafka-jumbo1016.eqiad.wmnet
-- 2620:0:861:122:10:64:154:15 # kafka-jumbo1016.eqiad.wmnet
-- 10.64.160.16                # kafka-jumbo1017.eqiad.wmnet
-- 2620:0:861:128:10:64:160:16 # kafka-jumbo1017.eqiad.wmnet
+- 10.64.191.2                 # kafka-jumbo1016.eqiad.wmnet
+- 2620:0:861:147:10:64:191:2  # kafka-jumbo1016.eqiad.wmnet
+- 10.64.195.2                 # kafka-jumbo1017.eqiad.wmnet
+- 2620:0:861:14b:10:64:195:2  # kafka-jumbo1017.eqiad.wmnet
 - 10.64.0.126                 # kafka-jumbo1018.eqiad.wmnet
 - 2620:0:861:101:10:64:0:126  # kafka-jumbo1018.eqiad.wmnet
 kafka_brokers_logging:
@@ -1855,7 +1862,6 @@ mysql_root_clients:
 - 10.64.32.18    # cumin1004.eqiad.wmnet
 - 10.192.15.6    # cumin2003.codfw.wmnet
 - 208.80.154.9   # dborch1002.wikimedia.org
-- 10.64.0.20     # dborch1003.eqiad.wmnet
 
 monitoring_hosts:
 - 208.80.154.78              # alert1002.wikimedia.org

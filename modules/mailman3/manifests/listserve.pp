@@ -38,10 +38,11 @@ class mailman3::listserve (
     Package['dbconfig-no-thanks'] ~> Package['mailman3']
 
     file { '/etc/mailman3/mailman.cfg':
-        owner   => 'root',
-        group   => 'root',
-        mode    => '0444',
-        content => template('mailman3/mailman.cfg.erb'),
+        owner     => 'root',
+        group     => 'root',
+        mode      => '0444',
+        content   => template('mailman3/mailman.cfg.erb'),
+        show_diff => false,
     }
 
     service { 'mailman3':
@@ -121,11 +122,7 @@ class mailman3::listserve (
     }
 
     file { '/usr/local/sbin/migrate_to_mailman3':
-        ensure => 'present',
-        owner  => 'root',
-        group  => 'list',
-        mode   => '0550',
-        source => 'puppet:///modules/mailman3/scripts/migrate_to_mailman3.py',
+        ensure => absent,
     }
 
     file { "${$mailman_root}/templates/domains/":

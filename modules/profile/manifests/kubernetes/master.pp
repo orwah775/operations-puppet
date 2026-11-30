@@ -59,7 +59,8 @@ class profile::kubernetes::master (
     # Ensure /usr/bin/kubectl does point to the kubectl version
     # matching this cluster
     alternatives::select { 'kubectl':
-        path => "/usr/bin/kubectl${k8s_config['version']}",
+        path              => "/usr/bin/kubectl${k8s_config['version']}",
+        only_if_installed => true,
     }
 
     # The first useable IPv4 IP of the service cluster-cidr is automatically used as ClusterIP for the internal

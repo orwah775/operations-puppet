@@ -34,7 +34,6 @@ profile::phabricator::main::rate_limits:
   connection: 0
 
 phabricator_active_server: phabricator-bullseye.devtools.eqiad1.wikimedia.cloud
-profile::phabricator::main::dumps_rsync_clients: []
 phabricator_phd_taskmasters: 4
 phabricator_domain: phabricator.wmcloud.org
 phabricator_altdomain: phab-usercontent.wmcloud.org
@@ -136,7 +135,6 @@ mediawiki::sites: []
 
 # Gerrit
 
-profile::gerrit::config: 'gerrit.config.erb'
 profile::gerrit::host: 'gerrit.devtools.wmcloud.org'
 
 profile::gerrit::mask_service: true
@@ -162,16 +160,11 @@ profile::gerrit::git_dir: /srv/gerrit/git
 profile::gerrit::ssh_host_keys:
   - 'ssh_host_key'
 
-# Backups
-profile::gerrit::bacula: gerrit-repo-data
-
 ## Java
 profile::gerrit::java_home: /usr/lib/jvm/java-17-openjdk-amd64
-profile::gerrit::java_version: 8
 profile::gerrit::proxy::keepalive_toggle: true
 profile::gerrit::proxy::max_keepalive_requests: 0
 profile::gerrit::proxy::keepalive_timeout: 122
-profile::gerrit::proxy::log_only: true
 
 ## Deployment
 scap::wmflabs_master: deploy-1008.devtools.eqiad1.wikimedia.cloud

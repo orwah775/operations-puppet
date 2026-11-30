@@ -28,31 +28,33 @@
 #   [*path*]        - Path at which to create the file.  Default: /etc/mysql/conf.d/${title}-client.cnf
 #   [*owner*]       - Owner of the file.  Default: root
 #   [*group*]       - Group owner of the file.  Default: root
-#   [*mode*]        - File mode.  Default: 0444
-#   [*template*]    - Template to use to render the file.  Default: mariadb/my.conf.cnf.erb
+#   [*mode*]        - File mode.  Default: 0440
+#   [*show_diff*]   - Whether to log changes to console. Default: false when password is set.
 #   [*ensure*]      - Either 'present' or 'absent'.  Default: present.
 #
 define mariadb::config::client(
-    $user     = false,
-    $pass     = false,
-    $host     = false,
-    $port     = false,
-    $db       = false,
-    $path     = "/etc/mysql/conf.d/${title}-client.cnf",
-    $owner    = 'root',
-    $group    = 'root',
-    $mode     = '0444',
-    $template = 'mariadb/my.conf.cnf.erb',
-    $ensure   = 'present',
+    Optional[String[1]]    $user      = undef,
+    Optional[String[1]]    $pass      = undef,
+    Optional[Stdlib::Host] $host      = undef,
+    Optional[Stdlib::Port] $port      = undef,
+    Optional[String[1]]    $db        = undef,
+    Stdlib::Unixpath       $path      = "/etc/mysql/conf.d/${title}-client.cnf",
+    String[1]              $owner     = 'root',
+    String[1]              $group     = 'root',
+    Stdlib::Filemode       $mode      = '0440',
+    Optional[Boolean]      $show_diff = undef,
+    Wmflib::Ensure         $ensure    = 'present',
 )
 {
     if !($user or $pass or $host or $port) {
         fail('mariadb::config::client needs at least one of user, pass, host, or port to be set.')
     }
 
+    $_show_diff = $show_diff.lest || { $pass == undef }
+
     mariadb::config::file { "${title}-client":
-        ensure   => $ensure,
-        settings => {
+        ensure    => $ensure,
+        settings  => {
             'client' => {
                 'user'     => $user,
                 'password' => $pass,
@@ -61,10 +63,10 @@ define mariadb::config::client(
                 'database' => $db,
             },
         },
-        path     => $path,
-        owner    => $owner,
-        group    => $group,
-        mode     => $mode,
-        template => $template,
+        path      => $path,
+        owner     => $owner,
+        group     => $group,
+        mode      => $mode,
+        show_diff => $_show_diff,
     }
 }

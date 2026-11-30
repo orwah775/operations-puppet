@@ -46,22 +46,18 @@ class profile::releases::mediawiki (
 
     $secrets.each |$secret| {
         file { "/etc/jenkins/secrets/releasing/${secret}":
-          ensure  => present,
-          owner   => 'jenkins',
-          group   => 'jenkins',
-          mode    => '0400',
-          content => secret("jenkins/releasing/${secret}"),
-          require => File['/etc/jenkins/secrets/releasing'],
+          ensure    => present,
+          owner     => 'jenkins',
+          group     => 'jenkins',
+          mode      => '0400',
+          content   => secret("jenkins/releasing/${secret}"),
+          require   => File['/etc/jenkins/secrets/releasing'],
+          show_diff => false,
         }
     }
 
-    $jenkins_restart_ensure = $jenkins_service_enable ? {
-        'mask'  => 'absent',
-        default => 'absent',
-    }
-
     profile::auto_restarts::service { 'jenkins':
-        ensure         => $jenkins_restart_ensure,
+        ensure         => 'absent',
         restart_hour   => '8',
         restart_minute => '8',
     }
@@ -82,14 +78,7 @@ class profile::releases::mediawiki (
         workdir => "/srv/${jenkins_agent_username}",
     }
 
-    class { '::releases':
-        sitename         => $sitename,
-        sitename_jenkins => $sitename_jenkins,
-        http_port        => $http_port,
-        prefix           => $prefix,
-        patches_owner    => 'jenkins',
-        patches_group    => '705',
-    }
+    class { 'releases': }
 
     httpd::site { $sitename_jenkins:
         content => template('releases/apache-jenkins.conf.erb'),

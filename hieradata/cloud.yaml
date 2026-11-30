@@ -240,7 +240,7 @@ profile::gitlab::runner::allowed_services:
     port: 5668
     proto: tcp
 profile::gitlab::runner::ensure_buildkitd: present
-profile::gitlab::runner::buildkitd_image: docker-registry.wikimedia.org/repos/releng/buildkit:wmf-v0.34.2
+profile::gitlab::runner::buildkitd_image: docker-registry.wikimedia.org/repos/releng/buildkit:wmf-v0.35.1
 profile::gitlab::runner::buildkitd_nameservers: "%{alias('profile::resolving::nameservers')}"
 profile::gitlab::runner::clear_interval:
   start: "OnCalendar"
@@ -400,7 +400,7 @@ profile::tlsproxy::envoy::ferm_srange: ~
 profile::tlsproxy::envoy::firewall_srange: ~
 profile::tlsproxy::envoy::firewall_src_sets: ~
 profile::tlsproxy::envoy::max_requests: ~
-profile::tlsproxy::envoy::cfssl_label: "discovery"
+profile::tlsproxy::envoy::cfssl_label: "discovery2026"
 profile::tlsproxy::envoy::error_page: false
 profile::tlsproxy::envoy::local_otel_reporting_pct: 0.0
 profile::tlsproxy::envoy::upstream_tls: false

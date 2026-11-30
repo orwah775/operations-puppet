@@ -185,7 +185,7 @@ role::insetup::search_platform_ferm:
   target-q: TBD
 role::insetup::search_platform_nftables:
   target-q: TBD
-role::insetup_noferm:
+role::insetup::noferm:
   target-q: TBD
 role::insetup::data_persistence_ferm:
   target-q: TBD
@@ -210,8 +210,6 @@ role::insetup::data_platform_nftables:
 role::insetup::traffic_ferm:
   target-q: TBD
 role::insetup::traffic_nftables:
-  target-q: TBD
-role::ml_cache::storage:
   target-q: TBD
 role::apifeatureusage::logstash:
   target-q: TBD

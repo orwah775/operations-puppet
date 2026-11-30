@@ -139,14 +139,6 @@ class profile::mediawiki::deployment::server(
         require => File['/usr/local/etc/fix-staging-perms.sh'],
     }
 
-    file { '/srv/deployment/mediawiki-staging':
-        ensure  => link,
-        target  => '/srv/mediawiki-staging',
-        owner   => 'trebuchet',
-        group   => $deployment_group,
-        require => File['/srv/deployment'],
-    }
-
     httpd::site { 'deployment':
         content => template('role/deployment/apache-vhost.erb'),
         require => File['/srv/deployment'],

@@ -10,7 +10,7 @@ class profile::phabricator::logmail (
                                                       { 'default_value' => 'localhost' }),
     String                      $mysql_slave_port   = lookup('phabricator::mysql::slave::port',
                                                       { 'default_value' => '3323' }),
-    String                      $sndr_address       = lookup('profile::phabricator::logmail::sndr_adddress',
+    String                      $sndr_address       = lookup('profile::phabricator::logmail::sndr_address',
                                                       { 'default_value' => 'phabricator@wikimedia.org' }),
 ){
 
@@ -44,18 +44,6 @@ class profile::phabricator::logmail (
         mysql_slave_port => $mysql_slave_port,
         mysql_db_name    => 'phabricator_project',
     }
-
-    # multi-factor auth mail (T299403)
-    # phabricator::logmail {'mfa_check':
-    #     ensure           => $logmail_ensure,
-    #     rcpt_address     => [ 'aklapper@wikimedia.org' ],
-    #     sndr_address     => $sndr_address,
-    #     weekday          => 'Wednesday',
-    #     require          => Package[$deploy_target],
-    #     mysql_slave      => $mysql_slave,
-    #     mysql_slave_port => $mysql_slave_port,
-    #     mysql_db_name    => 'phabricator_user',
-    # }
 
     # yearly metrics mail (T337388)
     phabricator::logmail {'yearly_metrics':

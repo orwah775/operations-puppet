@@ -4,7 +4,6 @@
 # @param scap_user Unix user for deployment
 class gerrit(
     Stdlib::Fqdn                      $host,
-    Stdlib::IP::Address::V4           $ipv4,
     Stdlib::Unixpath                  $java_home,
     Hash                              $ldap_config,
     String                            $daemon_user,
@@ -12,25 +11,17 @@ class gerrit(
     String                            $scap_user,
     Stdlib::Unixpath                  $gerrit_site,
     Stdlib::Fqdn                      $active_host,
-    String                            $replica_host,
-    String                            $spare_host,
     Array[String]                     $rename_project_urls,
-    String                            $config            = 'gerrit.config.erb',
-    Boolean                           $enable_monitoring = true,
     Stdlib::Unixpath                  $git_dir           = '/srv/gerrit/git',
     Integer                           $git_open_files    = 20000,
     Stdlib::HTTPSUrl                  $gitiles_url       = "https://${::gerrit::host}/g",
     Stdlib::Datasize                  $heap_limit        = '64g',
     Boolean                           $manage_scap_user  = false,
-    Array[Stdlib::Fqdn]               $replica_hosts     = [],
-    Array[Stdlib::Fqdn]               $spare_hosts       = [],
     Boolean                           $replica           = false,
     Hash[String, Hash]                $replication       = {},
     Array[String]                     $ssh_host_keys     = ['ssh_host_key'],
-    Boolean                           $use_acmechief     = false,
     Stdlib::HTTPSUrl                  $url               = "https://${::gerrit::host}/r/",
 
-    Optional[Stdlib::IP::Address::V6] $ipv6              = undef,
     Optional[String]                  $scap_key_name     = undef,
     Boolean                           $mask_service      = false,
     Boolean                           $lfs_replica_sync  = true,
@@ -100,6 +91,7 @@ class gerrit(
         # The JVM most probably can't recover, hence exit.
         '-XX:+ExitOnOutOfMemoryError',
         '-XX:HeapDumpPath=/srv/gerrit',
+        '-XX:UseAVX=2',
     ]
 
     stdlib::ensure_packages([
@@ -195,7 +187,7 @@ class gerrit(
             group => $daemon_user,
             mode  => '0444';
         "${gerrit_site}/etc/gerrit.config":
-            content => template("gerrit/${config}");
+            content => template('gerrit/gerrit.config.erb');
         "${gerrit_site}/etc/gitiles.config":
             content => template('gerrit/gitiles.config.erb');
         "${gerrit_site}/etc/lfs.config":
@@ -237,22 +229,21 @@ class gerrit(
 
     # Fully managed by Puppet
     file { "${gerrit_site}/etc/secure.config":
-        content => template('gerrit/secure.config.erb'),
-        owner   => $daemon_user,
-        group   => $daemon_user,
-        mode    => '0440',
+        content   => template('gerrit/secure.config.erb'),
+        owner     => $daemon_user,
+        group     => $daemon_user,
+        mode      => '0440',
+        show_diff => false,
     }
 
-    if $ssh_host_keys != undef {
-        $ssh_host_keys.each |$ssh_host_key| {
-            file { "${gerrit_site}/etc/${ssh_host_key}":
-                ensure    => present,
-                content   => wmflib::secret("gerrit/${ssh_host_key}", true),
-                owner     => $daemon_user,
-                group     => $daemon_user,
-                mode      => '0440',
-                show_diff => false,
-            }
+    $ssh_host_keys.each |$ssh_host_key| {
+        file { "${gerrit_site}/etc/${ssh_host_key}":
+            ensure    => present,
+            content   => wmflib::secret("gerrit/${ssh_host_key}", true),
+            owner     => $daemon_user,
+            group     => $daemon_user,
+            mode      => '0440',
+            show_diff => false,
         }
     }
 

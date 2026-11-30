@@ -209,37 +209,24 @@ profile::installserver::preseed::preseed_per_hostname:
     - partman/manual-setup.cfg
   'dbprov[12]008':
     - partman/custom/db.cfg
-  'dbprov200[47]|dbprov100[457]':
-    # /srv is not formatted, the OS disk has the higher SCSI target, so it is sdb on trixie
-    # needs to be before dbprov[12]00[4-7] as the first match wins
-    - reuse-parts.cfg
-    - partman/custom/reuse-dbprov-sdb-root.cfg
-  'dbprov200[56]|dbprov1006':
-    # /srv is not formatted, the OS disk has the lower SCSI target, so it is sda on trixie
-    # trixie needs the 'swap' action
-    # needs to be before dbprov[12]00[4-7] as the first match wins
-    - reuse-parts.cfg
-    - partman/custom/reuse-dbprov-trixie.cfg
   'dbprov[12]00[4-7]':
-    # /srv is not formatted
+    # /srv is not formatted, the OS and dumps volumes are detected at
+    # install time as their device names are not stable
     - reuse-parts.cfg
-    - partman/custom/reuse-dbprov.cfg
+    - partman/custom/reuse-dbprov-detect.cfg
     # Entry for reusing /srv on databases with UEFI T410400
   'db[12]90[1-3]':
     # test DBs on VMs: no partition reuse
     - partman/flat.cfg
     - virtual.cfg
-  'db1169|db1265|db1266|db1267|db1268|db1269|db1270|db1271|db1272|db1273|db1274|db1275|db1276|db1277|db1278|db1279|db1280|db1281|db1282|db1283|db1284|db1285|db1286|db1287|db1288|db1289|db1290|pc1021|pc1022|pc1023|pc1024|db2249|db2250|db2251|db2252|db2253|pc2021|pc2022|pc2023|pc2024|clouddb102[6-9]|clouddb103[0-3]':
+  'db1169|db1265|db1266|db1267|db1268|db1269|db1270|db1271|db1272|db1273|db1274|db1275|db1276|db1277|db1278|db1279|db1280|db1281|db1282|db1283|db1284|db1285|db1286|db1287|db1288|db1289|db1290|pc1021|pc1022|pc1023|pc1024|db2249|db2250|db2251|db2252|db2253|pc2021|pc2022|pc2023|pc2024|clouddb102[6-9]|clouddb103[0-3]|dbstore1010':
     # /srv is not formatted
     - reuse-parts.cfg
     - partman/custom/reuse-db-efi.cfg
-  'db[12]*|dbstore100[7-9]|dbstore2*|es[12]*|pc[12]*|an-redacteddb1*':
+  'db[12]*|dbstore100[89]|dbstore2*|es[12]*|pc[12]*|an-redacteddb1*':
     # /srv is not formatted
     - reuse-parts.cfg
     - partman/custom/reuse-db.cfg
-  'dbstore1010':
-    - partman/standard-efi.cfg
-    - partman/custom/db-efi.cfg
   'dborch*':
     - partman/flat.cfg
     - virtual.cfg
@@ -502,6 +489,8 @@ profile::installserver::preseed::preseed_per_hostname:
     - partman/raid1-jbod-efi.cfg
   'clouddumps100[1-2]':
     - partman/flat.cfg
+  'dumps100[1-3]':
+    - partman/flat.cfg
   'cloudnet100[5-8]|cloudnet200[5-6]-dev':
     - partman/standard.cfg
     - partman/raid10-4dev.cfg
@@ -664,11 +653,6 @@ profile::installserver::preseed::preseed_per_hostname:
     - partman/flat.cfg
     - partman/flat-noswap.cfg
     - virtual.cfg
-  # Leave /dev/sd[ab]4 empty for TopoLVM on local SSDs. See T438058.
-  'ml-cache*':
-    - partman/standard-efi.cfg
-    - partman/raid1-2dev-efi.cfg
-    - partman/custom/kubernetes-node-containerd-topolvm-efi.cfg
   'ml-lab1001':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg

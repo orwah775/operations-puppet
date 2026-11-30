@@ -1,5 +1,5 @@
-profile::acme_chief::ssl_client_certificate: '/etc/ssl/localcerts/puppet_ca_certs.pem'
-profile::acme_chief::ssl_client_certificate_source: 'puppet:///modules/profile/pki/puppet_ca_certs.pem'
+profile::acme_chief::ssl_client_certificate: "%{facts.puppet_config.localcacert}"
+profile::acme_chief::ssl_client_certificate_source: ~
 
 profile::acme_chief::certificates:
     apt:
@@ -268,6 +268,7 @@ profile::acme_chief::certificates:
         challenge: dns-01
         authorized_hosts:
         - 'dborch1002.wikimedia.org'
+
     unified:
         CN: '*.wikipedia.org'
         SNI:

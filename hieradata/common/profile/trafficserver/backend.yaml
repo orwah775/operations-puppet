@@ -57,6 +57,9 @@ profile::trafficserver::backend::mapping_rules:
       target: http://annual.wikimedia.org
       replacement: https://miscweb.discovery.wmnet:30443
     - type: map
+      target: http://apps.wikipedia.org
+      replacement: https://miscweb.discovery.wmnet:30443
+    - type: map
       target: http://attribution.wikimedia.org
       replacement: https://miscweb.discovery.wmnet:30443
     - type: map
@@ -331,9 +334,6 @@ profile::trafficserver::backend::mapping_rules:
           # Multi-DC
           - '@plugin=/usr/lib/trafficserver/modules/tslua.so'
           - '@pparam=/etc/trafficserver/lua/multi-dc.lua'
-          # Re-use origin server connections if origin IP and port match
-          - '@plugin=/usr/lib/trafficserver/modules/conf_remap.so'
-          - '@pparam=proxy.config.http.server_session_sharing.match=ip'
     - type: map
       # mapping without a path must be the last entry
       # https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/remap.config.en.html#reverse-proxy-mapping-rules
@@ -346,9 +346,6 @@ profile::trafficserver::backend::mapping_rules:
           # Multi-DC
           - '@plugin=/usr/lib/trafficserver/modules/tslua.so'
           - '@pparam=/etc/trafficserver/lua/multi-dc.lua'
-          # Re-use origin server connections if origin IP and port match
-          - '@plugin=/usr/lib/trafficserver/modules/conf_remap.so'
-          - '@pparam=proxy.config.http.server_session_sharing.match=ip'
     - type: map
       # mapping without a path must be the last entry
       # https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/remap.config.en.html#reverse-proxy-mapping-rules
@@ -396,9 +393,6 @@ profile::trafficserver::backend::mapping_rules:
     - type: map
       target: http://stats.wikimedia.org
       replacement: https://analytics-web.discovery.wmnet:8443
-    - type: map
-      target: http://status.wikimedia.org
-      replacement: https://miscweb.discovery.wmnet:30443
     - type: map
       target: http://stream.wikimedia.org
       # XXX pipe requests to /v2/stream/.+ ?
@@ -485,6 +479,9 @@ profile::trafficserver::backend::mapping_rules:
       target: http://kafka.wikimedia.org
       replacement: https://kafka-ui.discovery.wmnet:30443
     - type: map
+      target: http://zuul.wikimedia.org
+      replacement: https://zuul.discovery.wmnet
+    - type: map
       target: http://upload.wikimedia.org
       replacement: https://swift.discovery.wmnet
       params:
@@ -544,8 +541,8 @@ profile::trafficserver::backend::mapping_rules:
           - '@plugin=/usr/lib/trafficserver/modules/conf_remap.so'
           - '@pparam=proxy.config.http.server_session_sharing.match=ip'
     - type: regex_map
-      target: 'http://(.*)/api/rest_v1'
-      replacement: https://rest-gateway.discovery.wmnet:4113/api/rest_v1
+      target: 'http://(.*)/api'
+      replacement: https://rest-gateway.discovery.wmnet:4113/api
       params:
           - '@plugin=/usr/lib/trafficserver/modules/tslua.so'
           - '@pparam=/etc/trafficserver/lua/normalize-path.lua'
@@ -716,6 +713,28 @@ profile::trafficserver::backend::mapping_rules:
           # Re-use origin server connections if origin IP and port match
           - '@plugin=/usr/lib/trafficserver/modules/conf_remap.so'
           - '@pparam=proxy.config.http.server_session_sharing.match=ip'
+    # T427666: Divert testwiki traffic to the mw-pretrain environment, which is
+    # served via k8s Ingress, similar to wikifunctions above. The key difference
+    # is that testwiki API traffic is diverted at REST Gateway, rather than here
+    # at ATS - i.e., that's why this is positioned after the REST and action API
+    # catch-all rules.
+    - type: map
+      target: http://test.wikipedia.org
+      replacement: https://mw-pretrain.discovery.wmnet:30443
+      params:
+          - '@plugin=/usr/lib/trafficserver/modules/tslua.so'
+          - '@pparam=/etc/trafficserver/lua/normalize-path.lua'
+          # decode    :  @  !  $  (  )  *  ,  ;
+          - '@pparam="3A 40 21 24 28 29 2A 2C 3B"'
+          # encode    [  ]  &  +  =
+          - '@pparam="5B 5D 26 2B 3D"'
+          - '@plugin=/usr/lib/trafficserver/modules/tslua.so'
+          - '@pparam=/etc/trafficserver/lua/rb-mw-mangling.lua'
+          - '@plugin=/usr/lib/trafficserver/modules/tslua.so'
+          - '@pparam=/etc/trafficserver/lua/x-wikimedia-debug-routing.lua'
+          # Multi-DC
+          - '@plugin=/usr/lib/trafficserver/modules/tslua.so'
+          - '@pparam=/etc/trafficserver/lua/multi-dc.lua'
     # The following seems redundant, given that the next and final catchall
     # remap does pretty much the same. However, here we do not specify
     # server_session_sharing.match=2 to ensure requests for wikidata are mapped
@@ -766,12 +785,8 @@ profile::trafficserver::backend::mapping_rules:
           - '@plugin=/usr/lib/trafficserver/modules/conf_remap.so'
           - '@pparam=proxy.config.http.server_session_sharing.match=ip'
     - type: map
-      target: http://zuul.wikimedia.org
-      replacement: https://zuul.discovery.wmnet
-    - type: map
       target: http://matomo-next.wikimedia.org
       replacement: https://matomo-next.svc.eqiad.wmnet:30443
-
 profile::trafficserver::backend::default_lua_script: 'default'
 profile::trafficserver::backend::enable_compress: false
 profile::trafficserver::backend::outbound_tls_settings:
