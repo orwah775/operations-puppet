@@ -174,10 +174,6 @@ profile::installserver::preseed::preseed_per_hostname:
   'cloudcephmon200[5-6]-dev':
     - partman/standard.cfg
     - partman/raid10-4dev.cfg
-  'clouddb101[3-8]|clouddb1020':
-    # /srv should not be formatted for existing hosts
-    - reuse-parts.cfg
-    - partman/custom/reuse-db.cfg
   'codesearch*':
     - partman/flat.cfg
     - virtual.cfg
@@ -359,7 +355,7 @@ profile::installserver::preseed::preseed_per_hostname:
     - partman/flat-noswap.cfg
     - virtual.cfg
   # New wikikube-worker nodes requires UEFI.
-  'wikikube-worker132[8-9]|wikikube-worker13[3-9][0-9]':
+  'wikikube-worker132[8-9]|wikikube-worker13[3-9][0-9]|wikikube-worker1006':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg
     - partman/custom/kubernetes-node-containerd-efi.cfg
@@ -718,6 +714,9 @@ profile::installserver::preseed::preseed_per_hostname:
   'phab-test*':
     - partman/flat.cfg
     - virtual.cfg
+  'pki2004*':
+    - partman/standard-efi.cfg
+    - partman/raid1-2dev-efi.cfg
   'pki[12]002*':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg

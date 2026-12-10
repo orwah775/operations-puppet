@@ -50,6 +50,8 @@ class profile::cache::haproxy (
     Boolean                                  $use_correlation_id          = lookup('profile::cache::haproxy::use_correlation_id', { 'default_value'           => false }),
     Boolean                                  $use_persistent_stats        = lookup('profile::cache::haproxy::use_persistent_stats', { 'default_value'        => false }),
     Boolean                                  $use_kapow_score             = lookup('profile::cache::haproxy::use_kapow_score', { 'default_value'              => false }),
+    Boolean                                  $prefer_pq                   = lookup('profile::cache::haproxy::prefer_pq', { 'default_value'                    => true }),
+    Boolean                                  $prefer_p384                 = lookup('profile::cache::haproxy::prefer_p384', { 'default_value'                  => false }),
 ) {
     class { 'sslcert::dhparam':
     }
@@ -239,7 +241,7 @@ class profile::cache::haproxy (
 
     # lint:ignore:puppet_url_without_modules
     $kapow_score_dir = '/etc/haproxy/kapow_score'
-    $kapow_score_file = "${kapow_score_dir}/kapow_scores.map"
+    $kapow_score_file = "${kapow_score_dir}/kapow_score.map"
 
     file { $kapow_score_dir:
         ensure => $use_kapow_score.bool2str('directory', 'absent'),
@@ -253,7 +255,7 @@ class profile::cache::haproxy (
         mode      => '0644',
         owner     => 'haproxy',
         group     => 'haproxy',
-        source    => 'puppet:///volatile/kapow_score/kapow_scores.map',
+        source    => 'puppet:///volatile/kapow_score/kapow_score.map',
         require   => File[$kapow_score_dir],
         notify    => Service['haproxy'],
         before    => [Service['haproxy'], $site_resource],
@@ -299,7 +301,23 @@ class profile::cache::haproxy (
     $hc_sources_file_path = '/etc/haproxy/allowed-hc-sources.lst'
 
     # Build the list of certificates to be used in the tls terminator
-    $ecdhe_curves = ['X25519', 'P-256']
+    #
+    # X25519MLKEM768 needs OpenSSL >= 3.5 (trixie). SECP384R1 is there on
+    # bookworm but this is easier to standardize for now, given all cp hosts
+    # are on trixie anyway.
+    # See T446913. The idea is a selective rollout of this (prefer
+    # PQ/X25519MLKEM768 vs non-PQ/P-384) before a wider rollout.
+    if debian::codename::ge('trixie') {
+        if $prefer_pq {
+          $tls_groups = ['X25519MLKEM768', 'SECP384R1', 'X25519', 'P-256']
+        } elsif $prefer_p384 {
+          $tls_groups = ['SECP384R1', 'X25519MLKEM768', 'X25519', 'P-256']
+        } else {
+          $tls_groups = ['X25519', 'P-256']
+        }
+    } else {
+        $tls_groups = ['X25519', 'P-256']
+    }
     $alpn = ['h2', 'http/1.1']
     file { $crt_list_path:
         mode    => '0444',

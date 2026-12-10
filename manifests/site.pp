@@ -795,7 +795,7 @@ node /^db2183|db2184\.codfw\./ {
 }
 
 # eqiad backup sources
-## s5, x1 & x3
+## x1 & x3
 node /^db1216\.eqiad\./ {
     role(mariadb::backup_source)
 }
@@ -819,7 +819,7 @@ node /^db1245\.eqiad\./ {
 node /^db1164\.eqiad\./ {
     role(mariadb::backup_source)
 }
-## s3 & s4
+## s3 & x4
 node /^db1265\.eqiad\./ {
     role(mariadb::backup_source)
 }
@@ -1483,6 +1483,10 @@ node /^idm[12]001\.wikimedia\./ {
     role(idm)
 }
 
+node /^idm[12]002\.wikimedia\./ {
+    role(insetup::infrastructure_foundations_nftables)
+}
+
 node /^idm-test[12]001\.wikimedia\./ {
     role(idm_test)
 }
@@ -1547,6 +1551,10 @@ node /^phab2003\.codfw\./ {
 # PKI server
 node /^pki[12]00[23]\.(eqiad|codfw)\./ {
     role(pki::multirootca)
+}
+
+node /^pki2004\.codfw\./ {
+    role(insetup::infrastructure_foundations_nftables)
 }
 
 node /^pki-root1002\.eqiad\./ {
@@ -1707,7 +1715,7 @@ node /^cloudnet100[56]\.eqiad\./ {
 node /^clouddb10(22|24|26|27|28|29)\.eqiad\./ {
     role(wmcs::db::wikireplicas::web_multiinstance)
 }
-node /^clouddb10(20|23|25|30|31|32|33)\.eqiad\./ {
+node /^clouddb10(23|25|30|31|32|33)\.eqiad\./ {
     role(wmcs::db::wikireplicas::analytics_multiinstance)
 }
 
@@ -1867,7 +1875,7 @@ node /^mc10(5[5-9]|6[0-9]|7[0-2])\.eqiad\./ {
 }
 
 node /^mc20(3[8-9]|4[0-9]|5[0-5])\.codfw\./ {
-    role(mediawiki::memcached)
+    role(insetup::serviceops_nftables)
 }
 
 # T436273, T426044
@@ -1896,7 +1904,7 @@ node /^mc-misc100[1-2]\.eqiad\./ {
 }
 
 node /^mc-misc200[1-2]\.codfw\./ {
-    role(mediawiki::memcached)
+    role(insetup::serviceops_nftables)
 }
 
 # new mc-wf nodes T313963
@@ -1949,11 +1957,11 @@ node /^ml-staging200[123]\.codfw\./ {
     role(ml_k8s::staging::worker)
 }
 
-node /^ml-lab100[12]\.eqiad\./ {
+node /^ml-lab1002\.eqiad\./ {
     role(ml_lab::gpu)
 }
 
-node /^ml-build100[12]\.eqiad\./ {
+node /^ml-build1001\.eqiad\./ {
     role(ml_builder)
 }
 
@@ -2044,24 +2052,6 @@ node /^o11ytest[12]001\.(eqiad|codfw)\./ {
 
 node /^mwlog[12]003\.(eqiad|codfw)\./ {
     role(logging::mediawiki::udp2log)
-}
-
-node /^mx1001\.wikimedia\./ {
-    role(mail::mx)
-
-    interface::alias { 'wiki-mail-eqiad.wikimedia.org':  # lint:ignore:wmf_styleguide
-        ipv4 => '208.80.154.91',
-        ipv6 => '2620:0:861:3:208:80:154:91',
-    }
-}
-
-node /^mx2001\.wikimedia\./ {
-    role(mail::mx)
-
-    interface::alias { 'wiki-mail-codfw.wikimedia.org':  # lint:ignore:wmf_styleguide
-        ipv4 => '208.80.153.46',
-        ipv6 => '2620:0:860:2:208:80:153:46',
-    }
 }
 
 node /^mx-out[1-9][0-9]{3}\.wikimedia\./ {

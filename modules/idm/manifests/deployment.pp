@@ -9,18 +9,19 @@ class idm::deployment (
 ){
 
     stdlib::ensure_packages(['python3-django', 'python3-django-captcha', 'python3-django-rq',
-        'python3-jose', 'python3-ldap3', 'python3-openid', 'python3-paramiko',
+        'python3-ldap3', 'python3-openid', 'python3-paramiko',
         'python3-redis', 'python3-social-auth-core', 'python3-social-django',
         'python3-bitu-ldap', 'libjs-jquery', 'python3-djangorestframework',
         'python3-sshpubkeys', 'python3-mwclient', 'python3-qrcode', 'python3-pyotp',
-        'python3-structlog', 'python3-passlib'
+        'python3-structlog', 'python3-passlib', 'python3-mysqldb'
         ])
 
     $uwsgi_socket = "/run/uwsgi/${project}.sock"
 
     file { '/usr/bin/bitu':
         ensure => present,
-        source => 'puppet:///modules/idm/bitu_cli.sh'
+        source => 'puppet:///modules/idm/bitu_cli.sh',
+        mode   => '0755'
     }
 
     # Create directory for static files.

@@ -225,7 +225,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
           mw_flavour: "publish-85"
           stage: testservers
       mw_kind: "debug-image"
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-experimental
       scope: train
@@ -241,11 +241,9 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        next:
-          mw_flavour: "publish-85"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        next: {}
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-api-int
       scope: train
@@ -253,9 +251,8 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-api-ext
       scope: train
@@ -263,11 +260,9 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        next:
-          mw_flavour: "publish-85"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        next: {}
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-jobrunner
       scope: train
@@ -275,9 +270,8 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         main: {}
         canary:
           stage: "canaries"
-        migration:
-          mw_flavour: "publish-85"
-      mw_flavour: "publish-83"
+        migration: {}
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-parsoid
       scope: train
@@ -300,20 +294,20 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         group0: {}
         group1: {}
         group2: {}
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-videoscaler
       scope: train
       releases:
         main: {}
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-cron
       scope: train
       releases:
         main: {}
       mw_kind: "cli-image"
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
     - namespace: mw-script
       scope: train
@@ -322,6 +316,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
           deploy: false
         next:
           deploy: false
+          mw_flavour: "publish-85"
       mw_kind: "cli-image"
       mw_flavour: "publish-83"
       web_flavour: "webserver-bookworm"
@@ -329,7 +324,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
       scope: train
       releases:
         production: {}
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       mw_kind: "cli-image"
       dir: "dse-k8s-services"
       clusters: ["dse-k8s-eqiad"]
@@ -346,7 +341,7 @@ profile::kubernetes::deployment_server::mediawiki::release::mw_deployments:
         jobrunner: {}
         jobrunner-canary:
           stage: canaries
-      mw_flavour: "publish-83"
+      mw_flavour: "publish-85"
       web_flavour: "webserver-bookworm"
   supervision_rules:
     - scope: train
@@ -664,20 +659,18 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
     #         - commands:
     #             - httpbb --host=example-service.svc.codfw.wmnet /srv/deployment/httpbb-tests/example-service.yaml
     #         - manual: Please monitor example-service in codfw before continuing (<url>)
-    airflow:
+    blunderbuss:
       cluster_group: dse-k8s
       namespaces:
-        # airflow-test-k8s is deployed in CANARY even though the release is named production)
-        airflow-test-k8s:
+        blunderbuss:
           environments:
             - dse-k8s-eqiad:
                 releases:
-                - production:
-                    stage: CANARY
+                  - production
       checks:
         dse-k8s-eqiad:
-          CANARY:
-            - manual: Please monitor airflow services in dse-k8s-eqiad and verify their health before continuing (https://grafana.wikimedia.org/goto/sj4skw?orgId=default)
+          DEFAULT:
+            - manual: Please monitor blunderbuss services to verify their health before continuing (https://grafana.wikimedia.org/goto/s8shlq?orgId=default)
     citoid:
       cluster_group: wikikube
       namespaces:
@@ -714,6 +707,32 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
         eqiad:
           DEFAULT:
             - manual: Please verify the job before continuing (https://grafana.wikimedia.org/d/K9x0c4aVk/flink-app?from=now-6h&to=now&timezone=utc&var-datasource=000000017&var-namespace=cirrus-streaming-updater&var-helm_release=producer)
+    datahub:
+      cluster_group: dse-k8s
+      namespaces:
+        datahub:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - opensearch-datahub
+                  - production
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please check https://datahub.wikimedia.org and ensure things are loading correctly
+    datahub-next:
+      cluster_group: dse-k8s
+      namespaces:
+        datahub-next:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - opensearch-datahub-next
+                  - staging
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please check https://datahub-next.wikimedia.org and ensure things are loading correctly
     editcheck-headless:
       cluster_group: wikikube
       namespaces:
@@ -841,6 +860,18 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
             - manual: Please monitor the production eventgate-analytics-external service in eqiad and verify its health before continuing (https://grafana.wikimedia.org/d/ZB39Izmnz/eventgate?var-service=eventgate-analytics-external&var-dc=000000017)
             - manual: Please monitor the production eventgate-logging-external service in eqiad and verify its health before continuing (https://grafana.wikimedia.org/d/ZB39Izmnz/eventgate?var-service=eventgate-logging-external&var-dc=000000017)
             - manual: Please monitor the production eventgate-main service in eqiad and verify its health before continuing (https://grafana.wikimedia.org/d/ZB39Izmnz/eventgate?var-service=eventgate-main&var-dc=000000017)
+    eventstreams-internal:
+      cluster_group: dse-k8s
+      namespaces:
+        eventstreams-internal:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - production
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please monitor eventstreams-internal services to verify their health before continuing (https://grafana.wikimedia.org/goto/slql2n?orgId=default)
     growthbook:
       cluster_group: dse-k8s
       namespaces:
@@ -865,6 +896,18 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
         dse-k8s-eqiad:
           DEFAULT:
             - manual: Please monitor growthbook-next services to verify their health before continuing (https://grafana.wikimedia.org/goto/snq7nn?orgId=default)
+    hive-metastore-next:
+      cluster_group: dse-k8s
+      namespaces:
+        hive-metastore-next:
+          environments:
+            - dse-k8s-eqiad:
+                releases:
+                  - staging
+      checks:
+        dse-k8s-eqiad:
+          DEFAULT:
+            - manual: Please monitor hive-metastore-next services to verify their health before continuing (https://grafana.wikimedia.org/goto/sf6z2w?orgId=default)
     miscweb:
       cluster_group: wikikube
       namespaces:
@@ -1022,6 +1065,59 @@ profile::kubernetes::deployment_server::deploy_service::service_catalog:
             - commands:
                 - "sh /srv/deployment-charts/helmfile.d/dse-k8s-services/_flink-app_common_/check-flink-deployment.sh webrequest-pageview dse-k8s-eqiad"
             - manual: Please verify application in Grafana (https://grafana.wikimedia.org/d/relative-trending-pipeline/relative-trending-pipeline)
+    # The internal and external endpoints share the wdqs namespace but deploy independently.
+    wdqs-internal:
+      cluster_group: dse-k8s
+      namespaces:
+        wdqs:
+          environments:
+            - dse-k8s-codfw:
+                releases:
+                  - scholarly-internal:
+                      stage: CANARY
+                  - main-internal
+            - dse-k8s-eqiad:
+                releases:
+                  - scholarly-internal:
+                      stage: CANARY
+                  - main-internal
+      checks:
+        dse-k8s-codfw:
+          CANARY:
+            - manual: Please verify wdqs scholarly-internal in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-internal&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+          DEFAULT:
+            - manual: Please verify wdqs main-internal in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-internal&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+        dse-k8s-eqiad:
+          CANARY:
+            - manual: Please verify wdqs scholarly-internal in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-internal&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
+          DEFAULT:
+            - manual: Please verify wdqs main-internal in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-internal&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
+    wdqs-external:
+      cluster_group: dse-k8s
+      namespaces:
+        wdqs:
+          environments:
+            - dse-k8s-codfw:
+                releases:
+                  - scholarly-external:
+                      stage: CANARY
+                  - main-external
+            - dse-k8s-eqiad:
+                releases:
+                  - scholarly-external:
+                      stage: CANARY
+                  - main-external
+      checks:
+        dse-k8s-codfw:
+          CANARY:
+            - manual: Please verify wdqs scholarly-external in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-external&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+          DEFAULT:
+            - manual: Please verify wdqs main-external in codfw before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-external&var-datacenter=codfw&var-cluster=PA878A9FF693AE41E)
+        dse-k8s-eqiad:
+          CANARY:
+            - manual: Please verify wdqs scholarly-external in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=scholarly-external&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
+          DEFAULT:
+            - manual: Please verify wdqs main-external in eqiad before continuing (https://grafana.wikimedia.org/d/gmq64rt/wdqsv2-ga?var-namespace=wdqs&var-release=main-external&var-datacenter=eqiad&var-cluster=P0AF0B00C3C579A2D)
     wdqs-next:
       cluster_group: dse-k8s
       namespaces:

@@ -7,6 +7,7 @@ IGNORE_EXT_PATTERN = /\A\.(?:json|pem|key|csr|crt|txt|pub)\z/i
 IGNORE_FILE = ['README', 'CONTRIBUTOR', 'boot.txt', '.rspec']
 class UnknownExtensionError < StandardError
   attr_reader :filename
+
   def initialize(filename, msg = "Unknown Extension")
     @filename = filename
     super(msg)
@@ -45,7 +46,7 @@ def check_spdx_licence(file_list)
     begin
       missing_licence << filename unless File.foreach(filename).grep(/SPDX-License-Identifier:/).any?
     rescue ArgumentError => error
-      STDERR.puts "Error Could not read #{filename}: #{error}".red
+      $stderr.puts "Error Could not read #{filename}: #{error}".red
     end
   end
   missing_licence

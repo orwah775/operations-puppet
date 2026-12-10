@@ -40,6 +40,12 @@ class profile::mediabackup::new_storage (
             ca_path       => $tls_paths['ca'],
         }
 
+        # Put the dependency in here so we don't change the cfgssl classes.
+        # cfgssl::cert does have a `notify_services` parameter but that would restart
+        # the service instead of reloading.
+        Exec["create chained cert ${tls_paths['chain']}"]
+            ~> Exec["versitygw-${unix_user}${instance}-reload-on-cert-renewal"]
+
         # Do not open the firewall to everyone if there are no available worker hosts
         if length($mediabackup_config['worker_hosts']) > 0 {
             firewall::service { "versitygw-${unix_user}${instance}-mediabackup-workers":
@@ -58,6 +64,7 @@ class profile::mediabackup::new_storage (
             severity       => 'task',
             path           => '/',
             port           => $port,
+            probe_runbook  => 'https://wikitech.wikimedia.org/wiki/Media_storage/Backups#VersityGW_TLS_certiticates',
             force_tls      => true,
             status_matches => [403],
         }

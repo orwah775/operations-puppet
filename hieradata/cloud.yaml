@@ -309,7 +309,6 @@ profile::gitlab::logrotate_maxsize: "500M" # logs will be rotated when they grow
 profile::gitlab::logrotate_size: "500M" # do rotate by size
 profile::gitlab::logrotate_rotate: 3 # keep 3 rotated logs to save disk space
 
-profile::mail::mx::gmail_smtp_server: aspmx.l.google.com
 profile::mail::smarthost::support_ipv6: false
 
 profile::netbox::discovery_name: "%{facts.networking.fqdn}"
@@ -1044,7 +1043,7 @@ profile::bgpalerter::reports:
       persistAlertData: false
 
 profile::wmcs::cloud_private_subnet::host: "not-in-cloud-realm.example.com"
-profile::wmcs::cloud_private_subnet::gw_template: "not-in-cloud-realm.example.com"
+profile::wmcs::cloud_private_subnet::gw_domain: "not-in-cloud-realm.example.com"
 profile::wmcs::cloud_private_subnet::supernet_v4: "127.0.0.1/32"
 profile::wmcs::cloud_private_subnet::vlan_mapping: {}
 
@@ -1192,6 +1191,7 @@ profile::cache::haproxy::allowed_methods:
 
 # We don't use requestctl here
 profile::conftool::requestctl_client::admin_groups: []
+profile::conftool::requestctl_client::fetch_ipblocks::active_server: "%{facts.networking.fqdn}"
 
 profile::cache::haproxy::use_benthos: false
 
@@ -1221,3 +1221,17 @@ dumps_use_nfs_lb: true
 
 profile::cloudceph::osd::slow_ops_threshold: 8
 profile::cloudceph::osd::slow_ops_window_seconds: 14400
+
+# extbackups
+profile::extbackups::client::ensure: absent
+profile::extbackups::client::server: ~
+profile::extbackups::client::port: 8443
+profile::extbackups::server::ensure: absent
+profile::extbackups::server::image: ~
+profile::extbackups::server::port: 8443
+profile::extbackups::server::remote: ~
+profile::extbackups::server::remote_path: ''
+profile::extbackups::server::remotes: {}
+profile::extbackups::server::pki_label: discovery
+profile::extbackups::server::append_only: true
+profile::extbackups::server::allowed_clients: []

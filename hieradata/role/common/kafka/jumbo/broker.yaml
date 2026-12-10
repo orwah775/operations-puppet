@@ -122,6 +122,7 @@ profile::kafka::broker::acls:
 - "kafka acls --add --allow-principal User:CN=haproxykafka --operation Describe --operation Write --topic webrequest_errors"
 - "kafka acls --add --allow-principal User:CN=kafka_fundraising_client --operation Read --operation Describe --topic '*'"
 - "kafka acls --add --allow-principal User:CN=kafka_fundraising_client --operation Read --group '*'"
+- "kafka acls --add --allow-principal User:CN=kafka-configurator --operation Describe --operation DescribeConfigs --operation AlterConfigs --operation Alter --topic '*'"
 
 profile::contacts::role_contacts: ['Data Platform']
 profile::base::production::role_description: "Kafka Broker in a 'jumbo' Kafka cluster"
@@ -132,6 +133,10 @@ profile::server_depool:
 profile::server_pool:
   policy: skip
 
+# kafka-configurator runs on this broker only, and applies the topic
+# settings declared below
+profile::kafka::configurator::runner_host: kafka-jumbo1010.eqiad.wmnet
+profile::kafka::configurator::dry_run: false
 profile::kafka::configurator::topics:
   # Settings not listed for a topic come from the broker config in this
   # file, e.g. retention: profile::kafka::broker::log_retention_hours

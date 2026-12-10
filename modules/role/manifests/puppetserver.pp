@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# @summary puppetserver rol
+# @summary puppetserver role
 class role::puppetserver {
     include profile::base::production
     include profile::firewall
@@ -13,6 +13,7 @@ class role::puppetserver {
     # conftool
     include profile::conftool::master
     include profile::conftool::requestctl_client
+    include profile::conftool::requestctl_client::fetch_ipblocks
     require profile::conftool::state
     require profile::conftool::conftool2git
 }

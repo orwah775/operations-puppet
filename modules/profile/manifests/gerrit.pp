@@ -9,7 +9,6 @@ class profile::gerrit(
     Boolean                           $backups_enabled              = lookup('profile::gerrit::backups_enabled'),
     String                            $backup_set                   = lookup('profile::gerrit::backup_set'),
     Array[Stdlib::Fqdn]               $ssh_allowed_hosts            = lookup('profile::gerrit::ssh_allowed_hosts'),
-    Boolean                           $use_acmechief                = lookup('profile::gerrit::use_acmechief'),
     Optional[String]                  $daemon_user                  = lookup('profile::gerrit::daemon_user'),
     Optional[Stdlib::Unixpath]        $daemon_user_dir              = lookup('profile::gerrit::daemon_user_dir', {default_value => '/var/lib/gerrit'}),
     Stdlib::Unixpath                  $gerrit_site                  = lookup('profile::gerrit::gerrit_site'),
@@ -46,19 +45,10 @@ class profile::gerrit(
         ],
     }
 
-    $repl_base = deep_merge($replication, {
-            'replica' => {
-                'url' => "${daemon_user}@${replica_host}:/srv/gerrit/git/\${name}.git",
-            },
-    })
-
+    # the replica/spare URLs are built in hiera from daemon_user and the hosts
     $repl = $spare_replication_enabled ? {
-        true    => deep_merge($repl_base, {
-            'spare' => {
-                'url' => "${daemon_user}@${spare_host}:/srv/gerrit/git/\${name}.git",
-            },
-        }),
-        default => $repl_base.filter |$k, $v| { $k != 'spare' },
+        true    => $replication,
+        default => $replication.filter |$k, $v| { $k != 'spare' },
     }
 
     $local_lfs_replica_sync = ($fqdn == $spare_host and !$spare_replication_enabled) ? {
@@ -143,20 +133,9 @@ class profile::gerrit(
         }
     }
 
-    if $use_acmechief {
-        class { 'sslcert::dhparam': }
-        acme_chief::cert { 'gerrit':
-            puppet_svc => 'apache2',
-        }
-    } else {
-        stdlib::ensure_packages('certbot')
-        systemd::timer::job { 'certbot-renew':
-            ensure      => present,
-            user        => 'root',
-            description => 'renew TLS certificate using certbot',
-            command     => "/usr/bin/certbot -q renew --post-hook \"systemctl reload apache\"",
-            interval    => {'start' => 'OnCalendar', 'interval' => '*-*-* 04:04:00'},
-        }
+    class { 'sslcert::dhparam': }
+    acme_chief::cert { 'gerrit':
+        puppet_svc => 'apache2',
     }
 
     class { 'gerrit':
