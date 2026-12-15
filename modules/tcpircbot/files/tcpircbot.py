@@ -27,7 +27,7 @@ CONFIGFILE should be a JSON file with the following structure:
 
 Requirements:
  * irc >=8.5.3
-   <http://bitbucket.org/jaraco/irc>
+   <https://github.com/jaraco/irc/>
    Debian package: 'python3-irc'
  * netaddr >=0.7.5
    <https://pypi.python.org/pypi/netaddr>
@@ -114,6 +114,9 @@ class ForwarderBot(ircbot.SingleServerIRCBot):
             logging.info(f'{event.type} [{event.source} -> {event.target}]')
 
     def on_welcome(self, connection, event):
+        # Inform server we are a bot:
+        connection.mode(connection.get_nickname(), '+B')
+
         for channel in self.target_channels:
             connection.join(channel)
 

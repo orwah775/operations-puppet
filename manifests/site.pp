@@ -1305,7 +1305,7 @@ node /^wikikube-ctrl100[2-6]\.eqiad\./ {
     role(kubernetes::master_stacked)
 }
 
-node /^wikikube-ctrl200[1-3]\.codfw\./ {
+node /^wikikube-ctrl200[1-2]\.codfw\./ {
     role(kubernetes::master_stacked)
 }
 
@@ -1484,7 +1484,7 @@ node /^idm[12]001\.wikimedia\./ {
 }
 
 node /^idm[12]002\.wikimedia\./ {
-    role(insetup::infrastructure_foundations_nftables)
+    role(idm)
 }
 
 node /^idm-test[12]001\.wikimedia\./ {

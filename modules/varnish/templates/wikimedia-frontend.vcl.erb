@@ -147,7 +147,7 @@ backend <%= 'be_' + backend.gsub(/[-.]/, '_') %> {
 sub shutdown_public_clouds {
 <% if @vcl_config.fetch("public_clouds_shutdown") -%>
     // Unconditionally return 403 to all traffic from public clouds like ec2
-    if (req.http.X-Provenance ~ "cloud=\w+")) {
+    if (req.http.X-Provenance ~ "cloud=\w+") {
         return (synth(403));
     }
 <% end -%>
@@ -1224,6 +1224,9 @@ sub vcl_deliver {
         if (resp.http.Content-Length == "0" && resp.status >= 400) {
             return(synth(resp.status));
         }
+
+        // Stash for analytics_deliver_post, obj is not accessible from vcl_synth. T447670
+        var.set("esi_includes", obj.esi_includes);
 
         // Do not leak Vary: X-Experiment-Enrollments to the user
         if (resp.http.Vary) {
