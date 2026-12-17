@@ -256,7 +256,7 @@ profile::services_proxy::envoy::listeners:
   - name: revision-feature-counts
     port: 6075
     service: revision-feature-counts
-    timeout: "10s"
+    timeout: "25s"
     sets_sni: true
     keepalive: "4s"
   # Non-discovery records
@@ -579,6 +579,16 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "120s"
     xfp: https
+    splits: &testwiki-pretrain
+      # T427666: Divert testwiki traffic to pretrain.
+      - name: testwiki-pretrain
+        host_regex: "test[.]wikipedia[.]org"
+        service: mw-pretrain
+        upstream: mw-pretrain.discovery.wmnet
+        keepalive: 4s
+        sets_sni: true
+        # MediaWiki must observe the original Host in order to infer the wiki.
+        sni_rewrites_host_header: false
   - name: mwapi  # MediaWiki-internal requests (T288848)
     port: 6501
     service: "mw-api-int"
@@ -586,6 +596,7 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "60s"
     xfp: https
+    splits: *testwiki-pretrain
   - name: mw-api-int-async  # mw-on-k8s api for long-lasting async requests (T333120)
     port: 6500  # NOTE: re-use "mwapi-async" port to make the transition easier
     service: "mw-api-int"
@@ -593,6 +604,7 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "120s"
     xfp: https
+    splits: *testwiki-pretrain
   - name: mw-api-int  # mw-on-k8s internal requests (T333120)
     port: 6501  # NOTE: re-use "mwapi" port to make the transition easier
     service: "mw-api-int"
@@ -600,6 +612,7 @@ profile::services_proxy::envoy::listeners:
     keepalive: "4s"
     timeout: "60s"
     xfp: https
+    splits: *testwiki-pretrain
   - name: mw-api-int-async-ro  # mw-on-k8s api for long-lasting async requests (T333120)
     port: 6500  # NOTE: re-use "mwapi-async" port to make the transition easier
     service: "mw-api-int"
@@ -610,6 +623,7 @@ profile::services_proxy::envoy::listeners:
     retry:  # -ro should be safe to retry on
       retry_on: "5xx"
       num_retries: 1
+    splits: *testwiki-pretrain
   - name: restbase-for-services # applications that have call loops with restbase
     port: 6503
     service: restbase-https
@@ -647,6 +661,22 @@ profile::services_proxy::envoy::listeners:
     # connections that may traverse LVS, start keepalive early (5m).
     tcp_keepalive:
       keepalive_time: 300
+    splits:
+      # T427666: Divert testwiki traffic to pretrain.
+      - name: testwiki-pretrain
+        host_regex: "test[.]wikipedia[.]org"
+        service: mw-pretrain
+        upstream: mw-pretrain-jobrunner.discovery.wmnet
+        keepalive: 4s
+        tcp_keepalive:
+          keepalive_time: 300
+        sets_sni: true
+        # Unlike Pretrain diversion for mw-api-int, we actively want envoy to
+        # rewrite the host header. This allows Pretrain jobrunner traffic to
+        # traverse a separate ingress config from that for general / external
+        # traffic, and is made possible by the fact that the MediaWiki Job
+        # payload contains the target wiki (database).
+        sni_rewrites_host_header: true  # true is also the implicit default
   - name: mw-misc
     port: 6508
     service: mw-misc
@@ -685,6 +715,12 @@ profile::services_proxy::envoy::listeners:
     # while doing so; raise both the request and stream-idle timeouts (T441983#12496321).
     timeout: "1800s"
     idle_timeout: "1800s"
+    keepalive: "4s"
+    sets_sni: true
+  - name: tool-server
+    port: 6523
+    service: tool-server
+    timeout: "30s"
     keepalive: "4s"
     sets_sni: true
   - name: wikifunctions-python-evaluator-staging

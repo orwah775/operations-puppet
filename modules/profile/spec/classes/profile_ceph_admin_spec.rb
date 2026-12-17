@@ -22,6 +22,15 @@ describe 'profile::ceph::admin' do
       context 'on the eqiad administration host' do
         it { is_expected.to compile.with_all_deps }
 
+        it 'lets only root open the dpe-infra checkout' do
+          is_expected.to contain_git__clone('repos/sre/dpe-infra').with(
+            directory: '/srv/tofu-infra', mode: '0700'
+          )
+          is_expected.to contain_file('/srv/tofu-infra').with(
+            ensure: 'directory', owner: 'root', group: 'root', mode: '0700'
+          )
+        end
+
         describe 'OpenTofu state snapshots' do
           [
             '/srv/tofu-state-snapshots',
@@ -55,6 +64,7 @@ describe 'profile::ceph::admin' do
             is_expected.to contain_file('/lib/systemd/system/tofu-state-snapshot.path')
               .with_content(%r{
                 ^\[Path\]\n
+                PathChanged=/srv/tofu-infra/resources/rgw_account_user/terraform\.tfstate\n
                 PathChanged=/srv/tofu-infra/resources/rgw_accounts/terraform\.tfstate\n
                 PathChanged=/srv/tofu-infra/resources/rgw_bucket_access/terraform\.tfstate\n
                 PathChanged=/srv/tofu-infra/resources/rgw_global_bucket/terraform\.tfstate\n

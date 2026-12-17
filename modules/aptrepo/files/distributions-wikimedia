@@ -250,9 +250,11 @@ Components: main
  component/thumbor
  component/zookeeper34
  thirdparty/amd-rocm702
+ thirdparty/amd-rocm723
  thirdparty/confluent77
  thirdparty/docker
  thirdparty/documentdb
+ thirdparty/gitlab-runner
  thirdparty/gvisor
  thirdparty/haproxy32
  thirdparty/haproxy32-awslc
@@ -275,6 +277,7 @@ UDebComponents: main
 Update:
 # sorted list, leading whitespace matters!
  amd-rocm702
+ amd-rocm723
  cidergrinder-trixie
  confluent77
  conftool-trixie
@@ -287,6 +290,7 @@ Update:
  python3-docker-report-trixie
  routinator-trixie
  thirdparty/docker-trixie
+ thirdparty/gitlab-runner-trixie
  thirdparty/haproxy32
  thirdparty/haproxy32-awslc
  thirdparty/kubeadm-k8s-1-34

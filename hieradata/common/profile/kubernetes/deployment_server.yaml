@@ -54,10 +54,6 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: device-analytics
         - name: device-analytics-deploy
-    dmarc-tools:
-      usernames:
-        - name: dmarc-tools
-        - name: dmarc-tools-deploy
     echostore:
       usernames:
         - name: echostore
@@ -206,10 +202,6 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: mw-wikifunctions
         - name: mw-wikifunctions-deploy
-    ncmonitor:
-      usernames:
-        - name: ncmonitor
-        - name: ncmonitor-deploy
     opentelemetry-collector:
       usernames:
         - name: opentelemetry-collector
@@ -218,10 +210,6 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: page-analytics
         - name: page-analytics-deploy
-    parsedmarc:
-      usernames:
-        - name: parsedmarc
-        - name: parsedmarc-deploy
     proton:
       usernames:
         - name: proton
@@ -859,6 +847,24 @@ profile::kubernetes::deployment_server::services:
         - group: analytics-wmde-users
           name: airflow-wmde-deploy
           owner: root
+    airflow-wme:
+      private_files:
+        group: analytics-wme-users
+        mode: '0640'
+        owner: root
+      usernames:
+        - group: root
+          name: postgresql-airflow-wme
+          owner: root
+        - group: root
+          name: postgresql-airflow-wme-deploy
+          owner: root
+        - group: analytics-wme-users
+          name: airflow-wme
+          owner: root
+        - group: analytics-wme-users
+          name: airflow-wme-deploy
+          owner: root
     # The Spark namespace of each team has the same group as the Airflow instance of the team.
     analytics-experiment:
       private_files:
@@ -967,6 +973,18 @@ profile::kubernetes::deployment_server::services:
           owner: root
         - group: analytics-wmde-users
           name: analytics-wmde-deploy
+          owner: root
+    analytics-wme:
+      private_files:
+        group: analytics-wme-users
+        mode: '0640'
+        owner: root
+      usernames:
+        - group: analytics-wme-users
+          name: analytics-wme
+          owner: root
+        - group: analytics-wme-users
+          name: analytics-wme-deploy
           owner: root
     blunderbuss:
       usernames:
@@ -1190,10 +1208,18 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: codesearch
         - name: codesearch-deploy
+    dmarc-tools:
+      usernames:
+        - name: dmarc-tools
+        - name: dmarc-tools-deploy
     etherpad:
       usernames:
         - name: etherpad
         - name: etherpad-deploy
+    grafana-public:
+      usernames:
+        - name: grafana-public
+        - name: grafana-public-deploy
     jaeger:
       usernames:
         - name: jaeger
@@ -1210,6 +1236,10 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: miscweb
         - name: miscweb-deploy
+    ncmonitor:
+      usernames:
+        - name: ncmonitor
+        - name: ncmonitor-deploy
     oncall:
       usernames:
         - name: oncall
@@ -1218,6 +1248,10 @@ profile::kubernetes::deployment_server::services:
       usernames:
         - name: pampinus
         - name: pampinus-deploy
+    parsedmarc:
+      usernames:
+        - name: parsedmarc
+        - name: parsedmarc-deploy
     redioscope:
       usernames:
         - name: redioscope

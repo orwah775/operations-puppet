@@ -355,11 +355,11 @@ profile::installserver::preseed::preseed_per_hostname:
     - partman/flat-noswap.cfg
     - virtual.cfg
   # New wikikube-worker nodes requires UEFI.
-  'wikikube-worker132[8-9]|wikikube-worker13[3-9][0-9]|wikikube-worker1006':
+  'wikikube-worker132[8-9]|wikikube-worker13[3-9][0-9]|wikikube-worker1006|wikikube-worker124[0-4]':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg
     - partman/custom/kubernetes-node-containerd-efi.cfg
-  'wikikube-worker233[2-9]|wikikube-worker23[4-7][0-9]':
+  'wikikube-worker233[2-9]|wikikube-worker23[4-8][0-9]':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg
     - partman/custom/kubernetes-node-containerd-efi.cfg
@@ -658,6 +658,8 @@ profile::installserver::preseed::preseed_per_hostname:
   'ml-build*':
     - partman/standard-efi.cfg
     - partman/raid1-2dev-efi.cfg
+  'apus-be[1-2]00[7-9]':
+    - partman/custom/cephadm_raid1_leavelvm-efi.cfg
   'apus-be*':
     - partman/hwraid-1dev-nvme.cfg
     - partman/custom/boss_leavelvm.cfg
