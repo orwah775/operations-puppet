@@ -239,7 +239,8 @@ groups:
               santhosh, cmelo, musikanimal, mszwarc, ebomani, javiermonton,
               a-pizzata, seanleong-wmde, itamar, volker-e, otto, bearloga, akhatun, kareid, pham,
               alexsanford, emc-wmf, mpostoronca, dsantamaria, lerickson, rscout, ealbizzati,
-              chlod, derenrich, cooltey, wrai, cklimas, dpislaru, lwatson, tsev, greyolson, dhardy, southparkfan, mazevedo]
+              chlod, derenrich, cooltey, wrai, cklimas, dpislaru, lwatson, tsev, greyolson, dhardy, southparkfan, mazevedo,
+              mtozzi, hartman]
     system_members: [mwbuilder, mwpresync, spiderpig, fundraising-data-uploader]
     privileges: ['ALL = (www-data,mwdeploy,scap,mwpresync,spiderpig,fundraising-data-uploader) NOPASSWD: ALL',
                  'ALL = NOPASSWD: /usr/sbin/apache2ctl',
@@ -509,7 +510,7 @@ groups:
               catherinekelsey, mcollins, apdube, bliviero, echukwukere, mahmoud-abdelsattar, chudson,
               laurabarluzzi, monathierse, rscout, mbsantos, zsinger, aramirezwmf, lwatson, eniroomand,
               ilanberker, eamedina, mkrolik-wmf, kamila, jaleman-vdr-wmf, cklimas, anilk, volker-e, derenrich, hany, ashhan, segt,
-              dkertesz, cscott, ssastry, brookecamarda, daimona, mtozzi, gaiarajan, dhardy, dpislaru]
+              dkertesz, cscott, ssastry, brookecamarda, daimona, mtozzi, gaiarajan, dhardy, dpislaru, anilk]
 
     privileges: ['ALL = (analytics-privatedata) NOPASSWD: ALL']
     system_members: [analytics-search, analytics, analytics-privatedata, analytics-product,
@@ -635,7 +636,7 @@ groups:
   wdqs-admins:
     gid: 755
     description: Admins for the WikiData Query Service project
-    members: [hoo, ebernhardson, dcausse, addshore, pfischer, dr0ptp4kt, gmodena, trueg, lerickson]
+    members: [hoo, ebernhardson, dcausse, addshore, pfischer, dr0ptp4kt, gmodena, trueg, lerickson, mtozzi]
     privileges: ['ALL = NOPASSWD: /usr/sbin/service wdqs-blazegraph *',
                  'ALL = NOPASSWD: /usr/sbin/service wdqs-categories *',
                  'ALL = NOPASSWD: /usr/sbin/service wdqs-updater *',
@@ -659,7 +660,7 @@ groups:
   wdqs-roots:
     gid: 806
     description: Root level access for WikiData Query Service project
-    members: [hoo, ebernhardson, dcausse, addshore, pfischer, dr0ptp4kt, gmodena, trueg, lerickson]
+    members: [hoo, ebernhardson, dcausse, addshore, pfischer, dr0ptp4kt, gmodena, trueg, lerickson, mtozzi]
     privileges: ['ALL = (ALL) NOPASSWD: ALL']
     approval:
       - Guillaume Lederrey
@@ -1059,7 +1060,7 @@ groups:
               bearloga, brouberol, btullis, catherinekelsey, dr0ptp4kt, ebysans,
               fab, gkyziridis, gmodena, htriedman, javiermonton, kcvelaga, kevinbazira, kharlan,
               lerickson, mforns, milimetric, ozge, pfischer, ryankemper, tchin, trueg,
-              wmf-ldlulisa, xcollazo]
+              wmf-ldlulisa, xcollazo, mtozzi]
   analytics-wikidata-users:
     gid: 952
     description: Group owning wikidata-related data in HDFS
@@ -3557,7 +3558,7 @@ users:
     name: dsaez
     realname: Diego Saez
     ssh_keys:
-      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAII6GlM2NvZqol1kJxI1efwy4/p2uvuOthKCKMOs/AT/yAAAABHNzaDo= nano_ubi
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHlCoIlaC3Dgfrpp5D++ks+hJVxsDVKRbDGUCyOI9B/TAAAABHNzaDo= nano
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINaxM27+jVkrPaQUrG1++LlTv4uqIGBKgPysU+yAyx3OAAAABHNzaDo= ubi-c
     uid: 17677
     email: diego@wikimedia.org
@@ -4174,7 +4175,8 @@ users:
     gid: 500
     name: jclark
     krb: present
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILPcEgA4y6MPja0tiL0YeRDzx5n5Tsl+1oS8Y8LpWPjgAAAABHNzaDo= yubi_primary
   abi:
     ensure: present
     realname: Abijeet Patro
@@ -6354,7 +6356,8 @@ users:
     email: yliou@wikimedia.org
     uid: 35756
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIJeJfye5/zsFN6LPFou+k9P6B8nfsVz0VXT8b1tqDXSZAAAABHNzaDo= yubi_primary
     krb: present
   ceec:
     ensure: present
@@ -7301,7 +7304,9 @@ users:
     email: bliviero@wikimedia.org
     uid: 102006
     gid: 500
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIEUBafLiHpQBz5qz6FCWWcaEX8EyX/T9ZBQSjvQfgucKAAAABHNzaDo= wmftoken1
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIN9we2K167pBzrunLKUl7AfZs2A+gfppiiqv73xJBUt0AAAABHNzaDo= wmftoken2
   echukwukere:
     ensure: present
     realname: Emeka Chukwukere
@@ -7414,7 +7419,8 @@ users:
     uid: 100566
     gid: 500
     krb: present
-    ssh_keys: []
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIM8MpumUn7JZr9723LZgpxkoVy6wtyAoOoYZIDd8K3grAAAABHNzaDo= SSHAccess
   dkertesz:
     ensure: present
     uid: 103213
@@ -7448,7 +7454,8 @@ users:
     email: akanji@wikimedia.org
     uid: 43320
     gid: 500
-    ssh_keys: []  # Added with no SSH access, for membership in analytics-privatedata-users
+    ssh_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINEj+1F8gFFeCQ5EpMcO9o3yM7A3tp+HbZwn8TB0hPc5AAAABHNzaDo= anilk-yubikey5-wmf-prod
   hany:
     ensure: present
     realname: Hany El Mokadem
@@ -7591,6 +7598,23 @@ users:
     gid: 500
     ssh_keys:
     - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMfz7XHXTRKhSwelS4K/LkEwEald5gYXGb1a/BGjDlAIAAAABHNzaDo= yubikey
+  aghirelli:
+    ensure: present
+    realname: Alex Ghirelli
+    uid: 101380
+    gid: 500
+    email: aghirelli@wikimedia.org
+    ssh_keys:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAILKB2vgSbZCW+GvPRSVR+7rUobXBmJiyfSORQBAXAns6AAAABHNzaDo= wmf_production_deployment_token
+  hartman:
+    ensure: present
+    uid: 1261
+    gid: 500
+    realname: Derk-Jan Hartman
+    email: djhartman@wikimedia.org
+    ssh_keys:
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIInWkWJtswbD6hre2v3zBYeJh7nDBt8QMjRoVB5qPpUPAAAABHNzaDo= yubi_red
+    - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDxK2DLmIuJ+4sRedllMnHgRfAdXt7baGdQJ9VDZBimuAAAABHNzaDo= yubi_black
 
 ldap_only_users:
   adavenport:
@@ -8144,10 +8168,6 @@ ldap_only_users:
   sthart:
     ensure: absent
     realname: STHart
-  hartman:
-    ensure: present
-    realname: Derk-Jan Hartman
-    email: djhartman@wikimedia.org
   vyuen:
     ensure: absent
     realname: Vanessa Yuen
@@ -8385,10 +8405,6 @@ ldap_only_users:
     ensure: present
     realname: Barbara Martinez
     email: bmartinezcalvo@wikimedia.org
-  aghirelli:
-    ensure: present
-    realname: Alex Ghirelli
-    email: aghirelli@wikimedia.org
   martynranyard:
     ensure: present
     realname: Martyn Ranyard
