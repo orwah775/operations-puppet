@@ -28,7 +28,7 @@ class wikistats::updates (
     # fetch new wiki data
     wikistats::job::update {
         'wp' : ensure => $ensure, hour => 0;                # Wikipedias
-        'si' : ensure => $ensure, hour => 7;                # Wikisite
+        'si' : ensure => 'absent', hour => 7;               # Wikisite, gone T111592
         'wt' : ensure => $ensure, hour => 1;                # Wiktionaries
         'ws' : ensure => $ensure, hour => 2;                # Wikisources
         'wn' : ensure => $ensure, hour => 3;                # Wikinews
@@ -52,9 +52,10 @@ class wikistats::updates (
         'mw' : ensure => $ensure, hour => 19;               # MediaWikis
         'sw' : ensure => $ensure, hour => 20;               # Shoutwikis
         'ro' : ensure => $ensure, hour => 21;               # Rodovid
-        'ga' : ensure => $ensure, hour => 22;               # Gamepedias
+        'ga' : ensure => 'absent', hour => 22;              # Gamepedias, moved to Fandom T377549
         'gp' : ensure => $ensure, hour => 23;               # Gyaanipedias
         'w3' : ensure => $ensure, hour => 23;               # W3C
+        'gg' : ensure => $ensure, hour => 22;               # wiki.gg T441509
     }
 
     # dump xml data
@@ -76,20 +77,24 @@ class wikistats::updates (
         'un' : ensure => $ensure, table => 'uncyclomedia',  minute => 43;
         'wf' : ensure => $ensure, table => 'wikifur',       minute => 45;
         'an' : ensure => $ensure, table => 'anarchopedias', minute => 47;
-        'si' : ensure => $ensure, table => 'wikisite',      minute => 51;
+        'si' : ensure => 'absent', table => 'wikisite',     minute => 51;
         'ne' : ensure => $ensure, table => 'neoseeker',     minute => 53;
         'wv' : ensure => $ensure, table => 'wikiversity',   minute => 34;
         'ro' : ensure => $ensure, table => 'rodovid',       minute => 1;
         'sw' : ensure => $ensure, table => 'shoutwiki',     minute => 36;
         'w3' : ensure => $ensure, table => 'w3cwikis',      minute => 27;
-        'ga' : ensure => $ensure, table => 'gamepedias',    minute => 29;
+        'ga' : ensure => 'absent', table => 'gamepedias',   minute => 29;
         'sf' : ensure => $ensure, table => 'sourceforge',   minute => 24;
         'mh' : ensure => $ensure, table => 'miraheze',      minute => 6;
+        'gg' : ensure => $ensure, table => 'wikigg',        minute => 49;
     }
 
     # imports (fetching lists of wikis itself)
     wikistats::job::import {
         'miraheze':  ensure => $ensure, weekday => 'Friday'; # https://phabricator.wikimedia.org/T153930
         'neoseeker': ensure => $ensure, weekday => 'Sunday'; # https://phabricator.wikimedia.org/T262113
+        'shoutwiki': ensure => $ensure, weekday => 'Wednesday'; # https://phabricator.wikimedia.org/T449802
+        'wikimedia': ensure => $ensure, weekday => 'Tuesday'; # https://phabricator.wikimedia.org/T345235
+        'wikigg':    ensure => $ensure, weekday => 'Thursday'; # https://phabricator.wikimedia.org/T441509
     }
 }
